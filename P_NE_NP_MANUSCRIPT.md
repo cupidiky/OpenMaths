@@ -1087,6 +1087,25 @@ lemma simultaneous (T : ℕ → List Bool × List Bool → Bool) (P : ℕ → Po
 
 First dominate a polynomial on powers of two by 2^((t+1)c) by induction on polynomials. For t sufficiently large, (t+1)c ≤ t² ≤ 2^t. Thus at arbitrarily large n the input slice has enough distinct rows. Use the exact finite mean of §51 H2 to select a labeling whose score is no greater than the mean. Choose a fresh length for each index, strictly larger than the preceding one. The strict increase makes the labeling at any scheduled length unambiguous. The proof is nonconstructive. The statement permits any prescribed sequence of tests and polynomials. It does not assert an enumeration of polynomial-time machines or NP membership.
 
+The auxiliary statements in namespace `OMA.Slice` are
+
+```lean
+lemma room (q : Polynomial ℕ) (N : ℕ) : ∃ n : ℕ, N ≤ n ∧ q.eval n ≤ 2 ^ n
+
+lemma words (n : ℕ) : ∃ Y : Finset (List Bool),
+    (∀ y, y ∈ Y ↔ y.length = n) ∧ Y.card = 2^n
+
+lemma pool (z : ℕ) : ∃ U : Finset (List Bool),
+    (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1)
+
+lemma fresh (test : List Bool × List Bool → Bool) (p : Polynomial ℕ) (N : ℕ) :
+    ∃ n : ℕ, ∃ F : DecisionProblem, N ≤ n ∧ Fits test p n F
+```
+
+The input sets for `words` are obtained by prepending a bit to the previous exact-length set. `pool` takes the union of the preceding pool and the next exact length. The bound uses `Finset.card_union_le`, so disjointness is unnecessary there. The growth estimate in `room` uses `Polynomial.induction_on'` and `Nat.le_induction` on t ≥ 4. In `fresh`, apply it to (6(X+1))²((p+2)²+1), then use `Finset.exists_subset_card_eq`. Were every labeling above the mean, `Finset.sum_lt_sum` would contradict the equality for the sum over all labelings. The last step uses `choose`, `Nat.rec`, `strictMono_nat_of_lt_succ` and extensionality of the two finite aggregation operations to transport scores across assignments that agree at the selected length.
+
+**Quantifier check.** The proposed language depends on the entire prescribed sequence. The order cannot simply be reversed for arbitrary Boolean tests. For any proposed fixed language L, the unrestricted test that returns L(y) for every advice word earns (m + 1)^|B| for every column. Its aggregate exceeds the mean |U|m^|B| because both B and U are nonempty. Using that test in the actual problem would require a polynomial-time implementation. Thus this observation does not refute §51 H1.
+
 ## Appendix A. Reduction inventory
 
 Snapshot [`0ef96307bebb`](https://github.com/lefttosolve2/open-math-agents/tree/0ef96307bebb118f2886696a0620199afdf0c5dc). Each linked route contains the precise definitions of its children and the conditional main theorem. A row requires all its children. Sibling reductions of one goal are alternatives. The columns reflect file presence, without asserting acceptance or transitive closure. The index checks R1 through R50 at each node in the local problem checkout. It excludes local additions in both the proof and reduction directories.
