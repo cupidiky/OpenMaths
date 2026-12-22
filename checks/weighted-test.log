@@ -1,0 +1,5 @@
+n=16, k=2, m=102, inputs=52020, columns=31
+correct votes per column range from 25992 to 26028
+minimum errors=25992, strict cutoff=25500
+All integer error inequalities and the final potential bound passed.
+An extra column containing this finite table has zero errors on all 52020 rows.

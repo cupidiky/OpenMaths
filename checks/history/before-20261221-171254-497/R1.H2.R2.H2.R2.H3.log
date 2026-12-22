@@ -1,0 +1,4 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=2.08 prepare=2.81 stage=23.06 build=1201.12 total=1229.07
+FAULT: could not build imported module OMAReductions.R_ComplexityTheory_P_ne_NP_R1_H2_R2_H2_R2
+

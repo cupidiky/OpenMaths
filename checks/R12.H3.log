@@ -1,0 +1,3 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=0.97 prepare=1.80 stage=10.14 build=444.26 lean=671.97 audit=1.78 total=1130.92
+ACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound

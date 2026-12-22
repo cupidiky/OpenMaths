@@ -1,0 +1,32 @@
+[
+  {
+    "step": "R1.H2.R2.H2.R2.H2",
+    "sha256": "607e3c9c364f29f2e1ecdc327c02f5f9e1b736660660792416d7e1b67844d27b",
+    "warnings": 36,
+    "diagnostic": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "step": "R1.H2.R2.H2.R2.H3",
+    "sha256": "a9bc52c9d3dfbf13051efc0e802d6aeed22e9e05a4c4d2268d441f3f4c2e87e2",
+    "warnings": 35,
+    "diagnostic": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "step": "R12.H2",
+    "sha256": "9df630f2543ce90fbe26eddd73e5944ed65e4df7a123d7cc1d6b9cbf72d40b5d",
+    "warnings": 35,
+    "diagnostic": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "step": "R12.H3",
+    "sha256": "bc1e84f26c48d1954bc7bf5c8d2ce33e804669b1d561cffc65c299e99ed3df8b",
+    "warnings": 6,
+    "diagnostic": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  },
+  {
+    "step": "R18.H2",
+    "sha256": "a16e2f1fa9e5267c752d6c1c26bac28a302ddcd5adc63fcfd7f5d5363ebdba55",
+    "warnings": 35,
+    "diagnostic": "'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]"
+  }
+]

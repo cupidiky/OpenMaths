@@ -1,0 +1,2 @@
+'_private.transitions.0.OpenMaths.PrefixIteration.run' depends on axioms: [propext, Quot.sound]
+'_private.transitions.0.OpenMaths.SatPrefix.pin_spec' depends on axioms: [propext, Classical.choice, Quot.sound]

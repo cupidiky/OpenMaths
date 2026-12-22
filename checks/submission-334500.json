@@ -1,0 +1,64 @@
+{
+  "pull_request": {
+    "author": "cupidiky",
+    "base": "main",
+    "commits": 1,
+    "created": "2026-12-22T08:04:16Z",
+    "draft": true,
+    "files": 6,
+    "sha": "489f77e329d5208c3d4a1af010fc0b93cf4d8408",
+    "state": "open",
+    "url": "https://github.com/lefttosolve2/open-math-agents/pull/334500"
+  },
+  "branch": "codex/p-ne-np-streaming-advice",
+  "batch_verdict_at_snapshot": "pending",
+  "search": {
+    "prior_pull_requests_inspected": 271,
+    "local_files": 15,
+    "excluded_targets_with_prior_submissions": 9
+  },
+  "submitted_files": [
+    {
+      "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H2.lean",
+      "local_verdict": "accepted",
+      "evidence": "checks/R2.H3.R2.H1.R1.H1.R1.H2.json",
+      "sha256": "aa35666d6dd2b41bb349b03ee05d0656b543b08587d208aeb3a1424777a41315",
+      "github_blob": "1ecfe498335cb53730944fa91388f14b50acc7c8"
+    },
+    {
+      "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean",
+      "local_verdict": "accepted",
+      "evidence": "checks/R2.H3.R2.H1.R1.H2.json",
+      "sha256": "4bfc5a0d238f0b3e0012ad26bd05c5ed214bc0b059156c554e5fa2c40cfb8272",
+      "github_blob": "18d4d669df02738a17c4110731543ecabd199f6b"
+    },
+    {
+      "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H2.lean",
+      "local_verdict": "accepted",
+      "evidence": "checks/R2.H3.R2.H2.json",
+      "sha256": "03def36e91de0cc09e00de4c9b561048d4787e76ad5e562bc5fb5c4942df511d",
+      "github_blob": "8fb1d67098bec8f2aa99277dabd93398979bb22e"
+    },
+    {
+      "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H3.lean",
+      "local_verdict": "accepted",
+      "evidence": "checks/R2.H3.R2.H3.json",
+      "sha256": "0adfdb061924a0135bd1bb2603160dc50f23eb7a681fd133a89f261d6ee9d3c7",
+      "github_blob": "3641d1808f74ee277a50615e7a028c80f797e8ca"
+    },
+    {
+      "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean",
+      "local_verdict": "accepted",
+      "evidence": "checks/R2.H3.R2.H1.R1.H1.R1.json",
+      "sha256": "8f8a7de76f51be91168bd1afec522ced4665f22932a9a7f53d0f1391173e4e09",
+      "github_blob": "8596dd3741651a0d27596d107b828f6c990a857e"
+    },
+    {
+      "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean",
+      "local_verdict": "accepted",
+      "evidence": "checks/R2.H3.R2.H1.R1.json",
+      "sha256": "d1cefe0772fdcebad44bb45f0c315a695de01cd96af06b7d5bd43a389a01792c",
+      "github_blob": "25da8c4703b86b923690c84c777d42013c9cc60c"
+    }
+  ]
+}

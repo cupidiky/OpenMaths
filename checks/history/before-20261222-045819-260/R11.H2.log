@@ -1,0 +1,73 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=1.81 prepare=1.14 stage=6.88 build=377.02 lean=556.85 audit=1.74 total=945.44
+REJECTED: does not compile
+
+OMASubmission_1244.lean:4876:23: warning: This simp argument is unused:
+  Prod.snd
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Prod.fst, split_encoded_end]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+OMASubmission_1244.lean:5173:31: error: unsolved goals
+case this
+p : Polynomial ℕ
+R : W × W → Bool
+hr : IsPolyTime R
+y : IsPolyTime Prod.fst
+w : IsPolyTime Prod.snd
+parseTime : IsPolyTime fun x => decode x.1
+first : IsPolyTime fun x => (decode x.1).1
+pad : IsPolyTime fun x => (decode x.1).2
+padSize : IsPolyTime fun x => List.length (decode x.1).2
+target : IsPolyTime fun x => 2 ^ Polynomial.eval (List.length (decode x.1).1) p
+equal :
+  IsPolyTime fun x =>
+    decide
+      ((List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).1 =
+        (List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).2)
+bits : IsPolyTime fun x => allOnes (decode x.1).2
+ok :
+  IsPolyTime fun x =>
+    (decide
+            ((List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).1 =
+              (List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).2),
+          allOnes (decode x.1).2).1 &&
+      (decide
+            ((List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).1 =
+              (List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).2),
+          allOnes (decode x.1).2).2
+⊢ ?m.147
+
+p : Polynomial ℕ
+R : W × W → Bool
+hr : IsPolyTime R
+y : IsPolyTime Prod.fst
+w : IsPolyTime Prod.snd
+parseTime : IsPolyTime fun x => decode x.1
+first : IsPolyTime fun x => (decode x.1).1
+pad : IsPolyTime fun x => (decode x.1).2
+padSize : IsPolyTime fun x => List.length (decode x.1).2
+target : IsPolyTime fun x => 2 ^ Polynomial.eval (List.length (decode x.1).1) p
+equal :
+  IsPolyTime fun x =>
+    decide
+      ((List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).1 =
+        (List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).2)
+bits : IsPolyTime fun x => allOnes (decode x.1).2
+ok :
+  IsPolyTime fun x =>
+    (decide
+            ((List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).1 =
+              (List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).2),
+          allOnes (decode x.1).2).1 &&
+      (decide
+            ((List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).1 =
+              (List.length (decode x.1).2, 2 ^ Polynomial.eval (List.length (decode x.1).1) p).2),
+          allOnes (decode x.1).2).2
+this : ?m.147
+⊢ IsPolyTime (verify p R)
+OMASubmission_1244.lean:5184:7: error: unexpected token 'over'; expected command
+OMA guard: ok
+OMA_AUDIT_7973e2c235572ed77c722bd7804c4948
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

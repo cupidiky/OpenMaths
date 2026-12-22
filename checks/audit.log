@@ -1,0 +1,22 @@
+R1.H2.R2.H2.R2.H2 accepted, guard ok, matched dependencies and SHA-256, 18 warnings
+R1.H2.R2.H2.R2.H3 accepted, guard ok, matched dependencies and SHA-256, 18 warnings
+R11.H2 accepted, guard ok, matched dependencies and SHA-256, 20 warnings
+R12.H2 accepted, guard ok, matched dependencies and SHA-256, 18 warnings
+R12.H3 accepted, guard ok, matched dependencies and SHA-256, 6 warnings
+R13.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R13.H3 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R15.H1 accepted, guard ok, matched dependencies and SHA-256, 5 warnings
+R18.H2 accepted, guard ok, matched dependencies and SHA-256, 18 warnings
+R2.H3.R2.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R2.H3.R2.H1.R1.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R2.H3.R2.H1.R1.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 19 warnings
+R2.H3.R2.H2 accepted, guard ok, matched dependencies and SHA-256, 20 warnings
+R2.H3.R2.H3 accepted, guard ok, matched dependencies and SHA-256, 18 warnings
+R2 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R2.H1 accepted, guard ok, matched dependencies and SHA-256, 18 warnings
+R2.H2 accepted, guard ok, matched dependencies and SHA-256, 20 warnings
+R2.H3.R2 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+19/19 saved results verified
+Open on selected R2 route: ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1
+This traces conditional dependencies. It does not compile a root proof.

@@ -1,0 +1,58 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=1.31 prepare=1.52 stage=12.04 build=645.13 lean=737.29 audit=1.04 total=1398.33
+REJECTED: does not compile
+OMASubmission_912.lean:3:0: warning: This file has more than one module docstring (`/-! ... -/`). Only the first one is treated as module documentation; convert additional ones to regular comments (`/- ... -/`).
+
+Note: This linter can be disabled with `set_option linter.style.moduleDocstring false`
+OMASubmission_912.lean:52:24: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  k - 1 + 1
+in the target expression
+  k * (k - 1).succ = k ^ 2
+
+L : DecisionProblem
+mem : L ∈ NP
+hard :
+  ∀ (test : List Bool × List Bool → Bool),
+    IsPolyTime test →
+      ∀ (p : Polynomial ℕ),
+        ∃ n,
+          ∀ (s : List (List Bool)),
+            s.length = 6 * (n + 1) →
+              (∀ a ∈ s, a.length ≤ (Polynomial.eval n p + 2) ^ 2) →
+                ∃ y, y.length = n ∧ s.length ≤ 2 * (List.filter (fun a => test (a, y) != L y) s).length
+amplify : H2
+test : List Bool × List Bool → Bool
+ht : IsPolyTime test
+p : Polynomial ℕ
+n : ℕ
+lose :
+  ∀ (s : List (List Bool)),
+    s.length = 6 * (n + 1) →
+      (∀ a ∈ s, a.length ≤ (Polynomial.eval n p + 2) ^ 2) →
+        ∃ y, y.length = n ∧ s.length ≤ 2 * (List.filter (fun a => test (a, y) != L y) s).length
+x✝² : List (List Bool)
+x✝¹ : x✝².length < 3 * (Polynomial.eval n p + 2 + 1)
+x✝ : ∀ x ∈ x✝², x.length = n
+A : Finset (List Bool)
+pool :
+  ∀ (a : List Bool),
+    a ∈ A ↔
+      a.length ≤ (Polynomial.eval n p + 2) * (Polynomial.eval n p + 2 - 1) + (Polynomial.eval n p + 2) ∧
+        ∀ x ∈ x✝², test (a, x) = L x
+large : 2 ^ ((Polynomial.eval n p + 2) * (Polynomial.eval n p + 2 - 1)) < A.card
+k : ℕ := Polynomial.eval n p + 2
+d : ℕ := k * (k - 1)
+noCut : ¬∃ y, y.length = n ∧ 4 * {a ∈ A | test (a, y) = L y}.card ≤ 3 * A.card
+margin : ∀ (y : List Bool), y.length = n → 3 * A.card < 4 * {a ∈ A | test (a, y) = L y}.card
+pos : A.Nonempty
+s : List (List Bool)
+size : s.length = 6 * (n + 1)
+inside : ∀ a ∈ s, a ∈ A
+vote : ∀ (y : List Bool), y.length = n → 2 * (List.filter (fun a => test (a, y) != L y) s).length < s.length
+⊢ k * (k - 1).succ = k ^ 2
+OMA guard: ok
+OMA_AUDIT_9077b9c5af9b13af40b5e1fd2c6041db
+'OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1.main' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
