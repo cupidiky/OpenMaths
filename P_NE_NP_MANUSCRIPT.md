@@ -1067,6 +1067,26 @@ The local evidence parser initially flagged this run because Lean wrapped the de
 
 **Voting H2.** The [sampling proof](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.json) was accepted on its first official run with no warnings. The [log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.log) records 720.06 s building the import, 209.08 s checking the proof and 936.87 s total. The evidence audit passed for both §46 files. The sampling theorem has no unproved complexity assumption. It holds for n = 0 as well. A member may appear more than once. The remaining premise of that implication is exactly §46 H1.
 
+**Weighted reduction and H2.** Both official checks succeeded without warnings. The [weighted implication](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.json) used 349.47 s for its import and 2,313.25 s for Lean, 2,670.90 s total ([log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.log)). These are the times reported across an interruption of the monitoring connection. The [double-counting theorem](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) used 948.93 s for its import and 171.63 s in Lean, 1,130.43 s total ([log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.log)). Thus only §48 H1 remains in this reduction.
+
+**Comparison with the mean.** The [reduction](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) passed with no warnings. The [timings](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) were 366.45 s for the import, 612.40 s for Lean and 1,024.45 s overall. The first [column sum check](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) reported 674.22 s for its import and 145.71 s for Lean, 827.52 s total, with zero warnings.
+
+**Recovery of the final score estimate.** After the app interruption, the first six JSON reports and digests were in place. The official [H3 verdict](checks/history/initial-score-bound/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) was present at `.oma-upstream/.oma/verdict.json`, accepted with the guard and standard dependencies. Its [original console log](checks/history/initial-score-bound/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) contained only the opening line. The wrapper had not saved the paired digest. The candidate, checker input and earlier diagnostic copy all had digest `E6DBA7DD58EE3E6B8E6FE2BA98F25A2075CB3D64BD2A629FA7F9D700D76CEF47` and predated the run. To recover full before-and-after evidence, the original verdict was archived byte for byte and a fresh H3 check started. The checker reported that selective staging fell back to a full copy.
+
+### 53. One language for a sequence of tests without a verifier
+
+Position is the uniformity hypothesis `R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1` in §51. This separates two issues. Arbitrary choices of finite labels for different tests need not conflict if assigned different lengths. That observation supplies no bound on the resources required to recognize the resulting language.
+
+The proposed companion lemmas use `OMA.Slice.Fits` for the inner length condition of §51 H1, including the entire advice pool, the input cardinality, and the comparison of the label score with the mean. The intended final statement is
+
+```lean
+lemma simultaneous (T : ℕ → List Bool × List Bool → Bool) (P : ℕ → Polynomial ℕ) :
+    ∃ L : DecisionProblem, ∃ len : ℕ → ℕ, StrictMono len ∧
+      ∀ i : ℕ, Fits (T i) (P i) (len i) L
+```
+
+First dominate a polynomial on powers of two by 2^((t+1)c) by induction on polynomials. For t sufficiently large, (t+1)c ≤ t² ≤ 2^t. Thus at arbitrarily large n the input slice has enough distinct rows. Use the exact finite mean of §51 H2 to select a labeling whose score is no greater than the mean. Choose a fresh length for each index, strictly larger than the preceding one. The strict increase makes the labeling at any scheduled length unambiguous. The proof is nonconstructive. The statement permits any prescribed sequence of tests and polynomials. It does not assert an enumeration of polynomial-time machines or NP membership.
+
 ## Appendix A. Reduction inventory
 
 Snapshot [`0ef96307bebb`](https://github.com/lefttosolve2/open-math-agents/tree/0ef96307bebb118f2886696a0620199afdf0c5dc). Each linked route contains the precise definitions of its children and the conditional main theorem. A row requires all its children. Sibling reductions of one goal are alternatives. The columns reflect file presence, without asserting acceptance or transitive closure. The index checks R1 through R50 at each node in the local problem checkout. It excludes local additions in both the proof and reduction directories.

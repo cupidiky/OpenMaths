@@ -1,1 +1,2 @@
 oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+Selective library staging fell back to the full copy: 
