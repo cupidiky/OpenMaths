@@ -1164,6 +1164,146 @@ The choice of q, R and L precedes every test and p. There is no verified constru
 
 **Reproducibility.** Use the workspace setup in §44 and run `python -X utf8 tools/audit-local.py --with-upstream`. To check a new proof of this leaf, use the relative step `R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1` in §44. Its parent import was built successfully. The current evidence establishes the component statements. A complete proof would still have to apply all the implications to closed proofs and check the resulting term against `type_of% @ComplexityTheory.P_ne_NP`.
 
+### 56. The verifier question from §55
+
+The first question is whether the language in §53 belongs to NP. That lemma is existential, and its construction depends on the test sequence. It supplies neither a designated uniform algorithm nor an NP certificate system. I will distinguish membership for finite restrictions of that same language from membership for its entire infinite table.
+
+The prerequisite check on 22 December 2026 confirmed Git 2.52.0, Python 3.12.10, authenticated GitHub CLI 2.108.0, Git Bash 5.2.37, elan 4.5.0 and default Lean 4.37.1. The project toolchain remains Lean 4.33.1. The root brief obtained via `bash tools/oma.sh brief` listed P ≠ NP as open. The exact local child returned “No problem” because the latest local reductions have not been submitted. The work uses the checked local definition in §51.
+
+**Proposed split.** The next reduction is `R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1`. A request t is a test and a polynomial bound. The predicate `wins` requires the §51 score inequality on some input length for that request. The same definition is used in both children. The Lean statements are
+
+```lean
+def H1 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  ∃ V : List (Polynomial ℕ × (List Bool × List Bool → Bool)),
+    (∀ v ∈ V, IsPolyTime v.2) ∧
+    ∀ S : List ((List Bool × List Bool → Bool) × Polynomial ℕ),
+      S.length ≤ V.length → (∀ t ∈ S, IsPolyTime t.1) →
+      (∃ F : DecisionProblem, F ∈ NP ∧ ∀ t ∈ S, wins F t) →
+      ∃ v ∈ V, ∃ G : DecisionProblem,
+        (∀ x, G x ↔ ∃ w : List Bool, w.length ≤ v.1.eval x.length ∧ v.2 (x,w)) ∧
+        ∀ t ∈ S, wins G t
+
+/-- Finite feasibility. Even unrestricted tests on a finite list can be
+handled by one NP language. Its verifier may depend on the entire list. -/
+def H2 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  ∀ S : List ((List Bool × List Bool → Bool) × Polynomial ℕ),
+    ∃ F : DecisionProblem, F ∈ NP ∧ ∀ t ∈ S, wins F t
+
+lemma finite_cover {α β : Type} (V : List α) (eligible : β → Prop) (Q : α → β → Prop)
+    (localWin : ∀ S : List β, S.length ≤ V.length → (∀ t ∈ S, eligible t) →
+      ∃ v ∈ V, ∀ t ∈ S, Q v t) :
+    ∃ v ∈ V, ∀ t, eligible t → Q v t
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
+```
+
+H2 asks for an NP language for every finite list, including lists of unrestricted tests. The verifier may vary with the list. H1 asks for one fixed finite family V of polynomial-time verifiers and bounds that suffices for feasible lists of eligible requests of length at most |V|. This is the unresolved uniformity condition. In the other direction a single NP solution to §51 would give a singleton family. Merely constructing increasingly large machines for longer lists does not yield such a family.
+
+**Reason for the list-length cutoff.** If each candidate fails somewhere, select one failure per family member. The resulting list has length |V|, leaving no candidate that succeeds on the whole list. The induction in `finite_cover` uses `List.mem_cons` and `List.forall_mem_cons` and also handles V empty. In `main`, associate to v the Boolean decision problem defined by existence of a bounded accepting witness. `decide_eq_true_iff`, `funext` and `Bool.eq_iff_iff` identify this canonical language with the one supplied for each list. The chosen v supplies the fixed verifier and witness polynomial in the definition of NP. The reduction and both children are initially unverified.
+
+### 57. A finite verifier for each cutoff
+
+The [new proof file](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) addresses §56 H2. It includes the checked §53 construction, then works in `OMA.FiniteVerifier`. The cutoff theorem concerns **every** decision problem L, including the particular simultaneous language selected in §53. Define `truncated L N x` to equal L(x) on lengths at most N and false otherwise. The verifier `checkPair L N t` returns L(t.1) when the canonical encoded pair t has length at most 6N + 1 and false otherwise. The central declarations are
+
+```lean
+private lemma scanned (d : ℕ) (P : DecisionProblem) (w : List Bool) (v : Option Bool) :
+    TM2.stepAux (scan d P) v (mkStk w []) =
+      { l := some true, var := none,
+        stk := mkStk (w.drop d) [if w.length ≤ d then P w else false] }
+
+private noncomputable def run (d : ℕ) (P : DecisionProblem) (w : List Bool) :
+    TM2OutputsInTime (M d P) w (some [if w.length ≤ d then P w else false])
+      ((X + 2).eval w.length)
+
+lemma fast (L : DecisionProblem) (N : ℕ) : IsPolyTime (checkPair L N)
+
+lemma emptyWitness (L : DecisionProblem) (N : ℕ) (x : List Bool) :
+    checkPair L N (x,[]) = truncated L N x
+
+lemma truncated_mem_NP (L : DecisionProblem) (N : ℕ) : truncated L N ∈ NP
+```
+
+The finite machine has two stacks, a Boolean control label and an optional bit of state. For an arbitrary Boolean function on raw input bits, build a decision tree of fixed depth d. At depth zero the instruction peeks at the stack. If any input remains, it rejects. Otherwise it emits the prescribed bit. At depth d + 1, pop one bit, branch into the corresponding subtree or emit the empty-word answer. Every branch pushes exactly one answer and transfers control to the same cleanup state. The construction is finite even if the starting function on all words is noncomputable. Each leaf needs just one Boolean value. The number of instructions in the tree can grow exponentially with the cutoff.
+
+In the pinned TM2 semantics `stepAux` executes this finite tree up to a jump in a single step. The second state drains the remaining stack, using one transition per symbol and a final transition on the empty stack. The run is bounded by X + 2 on raw encoded input length X. This is a separate machine for each fixed N. The drain argument adapts the two-stack convention in §40, with the original credit retained in the source. The tree and its correctness proof are new.
+
+For an empty witness the length of the pair encoding is exactly 6|x| + 1. This follows by induction from the three-bit encoding of each input bit and `length_delimit`. The polynomial witness bound is the zero polynomial. Completeness uses the empty word. Soundness follows since any admissible witness has length zero and is empty. The proof does not put an unbounded table into a single finite state.
+
+**Compiler record.** The reduction passed lint and isolated elaboration with the three standard dependencies. The first verifier diagnostic found that `update` could mean either `Polynomial.update` or `Function.update`. It also left two stack equalities after cleanup. The proof now qualifies the function and uses `congr`, `funext` and cases on the Boolean stack index. Rewriting an inequality under an `if` failed with “motive is not type correct” because the old `Decidable` argument depended on that inequality. The repair splits on `x.length ≤ N` and uses `if_pos`, `if_neg` and `omega`. The full finite-list diagnostic then passed for the machine, NP membership, the uniformity criterion, score transfer, sequence prefixes and the candidate H2 theorem. Official results are recorded separately.
+
+### 58. Exact criterion for NP membership and transfer to finite lists
+
+The following statements are in namespace `OMA.FiniteVerifier`. The [first diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.initial-diagnostic.log) records the errors in §57. The [reduction diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.diagnostic.log) and the [complete verifier diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.diagnostic.log) retain the dependency output from the corrected candidates.
+
+```lean
+lemma mem_NP_iff_finite_verifiers (L : DecisionProblem) :
+    L ∈ NP ↔ ∃ V : List (Polynomial ℕ × (List Bool × List Bool → Bool)),
+      (∀ v ∈ V, IsPolyTime v.2) ∧
+      ∀ N : ℕ, ∃ v ∈ V, ∀ x : List Bool, x.length ≤ N →
+        (L x ↔ ∃ w : List Bool, w.length ≤ v.1.eval x.length ∧ v.2 (x,w))
+
+lemma fits_truncated (test : List Bool × List Bool → Bool) (p : Polynomial ℕ)
+    (n N : ℕ) (L : DecisionProblem) (h : n ≤ N) (win : OMA.Slice.Fits test p n L) :
+    OMA.Slice.Fits test p n (truncated L N)
+
+lemma sequence_prefix (T : ℕ → List Bool × List Bool → Bool) (P : ℕ → Polynomial ℕ) :
+    ∃ L : DecisionProblem, ∃ len : ℕ → ℕ, StrictMono len ∧
+      (∀ i, OMA.Slice.Fits (T i) (P i) (len i) L) ∧
+      ∀ k : ℕ, truncated L (len k) ∈ NP ∧
+        ∀ i ≤ k, OMA.Slice.Fits (T i) (P i) (len i) (truncated L (len k))
+
+theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2
+```
+
+**The criterion concerns one fixed L.** A genuine verifier and polynomial give a singleton family. Conversely, suppose the same finite family contains a successful verifier for each cutoff, allowing the chosen member to vary. Every finite list of words is contained in some cutoff, by induction using `max`. Apply `finite_cover` with words as requests and agreement on each individual word as the predicate. One verifier must agree on all inputs. Its polynomial and machine then witness membership of the original L in NP. There is no assumption that the witness word itself is the same on different inputs.
+
+**The partial NP result concerns the actual §53 construction.** Given any sequence, `sequence_prefix` chooses one L and one sequence of lengths. For each k, restrict this same L to words of length at most len(k). The proof `truncated_mem_NP` gives an NP language and `fits_truncated` preserves every earlier score inequality. It uses `Finset.sum_congr` and `Finset.prod_congr` because every input in the score has the specified length. To handle a list S, extend it to a sequence by defaulting missing indices to the constantly false test and polynomial zero. The cutoff len(S.length) suffices, including for S empty. `List.getElem_of_mem` recovers an index for each member, then the corresponding score proof gives the required finite-list result.
+
+The order is important. The construction gives ∀ k, ∃ verifier. The criterion would require one finite family chosen before k. Bounding the witness length by zero and using the same run-time polynomial for every finite machine does not give a bound on the number of distinct programs.
+
+### 59. Why a bounded set of truncations cannot suffice
+
+A separate test rules out a proposed way to discharge §56 H1. The exact companion statements are
+
+```lean
+lemma false_time : IsPolyTime (fun _ : List Bool × List Bool => false)
+
+lemma beyond_cutoff (L : DecisionProblem) (N n : ℕ)
+    (hit : OMA.Slice.Fits (fun _ => false) (C (2^N)) n L) :
+    ∃ y : List Bool, N < y.length ∧ L y = true
+
+lemma truncation_fails (L : DecisionProblem) (N K : ℕ) (h : K ≤ N) :
+    ¬ ∃ n, OMA.Slice.Fits (fun _ => false) (C (2^N)) n (truncated L K)
+```
+
+Fix N and use the all-false test with the constant polynomial p = 2^N. The test is polynomial time by specializing `fast` to constant false. With z = (2^N + 2)² and m = 6(n + 1), the required m²(z + 1) rows outnumber all words at each length at most N. Thus n > N. If L has no positive answer beyond N, every advice word earns (m + 1)^|B|. The mean per advice word is m^|B| by `column_mean`. Both the input set and advice pool are nonempty, so the score is strictly above the mean. In Lean the key steps are `Finset.card_le_card`, `Nat.pow_le_pow_right`, `Finset.sum_comm`, `Finset.prod_congr` and cancellation of a positive multiplier.
+
+Consequently a single admissible request defeats all truncations with cutoff K ≤ N, even if they truncate different languages. For a nonempty finite collection take the largest cutoff. This rules out using those finite languages themselves as the family in §56 H1. It does not exclude other NP verifiers with unbounded positive support.
+
 ## Appendix A. Reduction inventory
 
 Snapshot [`0ef96307bebb`](https://github.com/lefttosolve2/open-math-agents/tree/0ef96307bebb118f2886696a0620199afdf0c5dc). Each linked route contains the precise definitions of its children and the conditional main theorem. A row requires all its children. Sibling reductions of one goal are alternatives. The columns reflect file presence, without asserting acceptance or transitive closure. The index checks R1 through R50 at each node in the local problem checkout. It excludes local additions in both the proof and reduction directories.
