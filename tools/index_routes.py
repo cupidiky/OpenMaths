@@ -4,22 +4,24 @@ import re
 import subprocess
 
 root = Path(__file__).resolve().parents[1]
-source = root / ".oma-upstream"
+source = root / ".local/current"
 target = "ComplexityTheory.P_ne_NP"
 revision = subprocess.check_output(["git", "-C", str(source), "rev-parse", "HEAD"], text=True).strip()
 rows = []
 observed = set()
-local_candidates = {p.stem for p in (root / "proofs").glob("ComplexityTheory.P_ne_NP.*.lean")}
-local_reductions = {p.stem for p in (root / "reductions").glob("ComplexityTheory.P_ne_NP.*.lean")}
+snapshot = subprocess.check_output(["git", "-C", str(source), "ls-tree", "-r", "--name-only",
+                                    revision, "--", "proofs/", "reductions/"], text=True)
+tracked = {path for path in snapshot.splitlines() if path.split("/")[-1].startswith(target + ".")}
+if revision != "41d1bcab644d6c4e55896fe5f5b63046b409dfcb":
+    raise ValueError("Review new public tree before refreshing Appendix A")
+subprocess.run(["git", "-C", str(source), "diff", "--exit-code", "--quiet", revision, "--", "reductions/"], check=True)
 
 
 def visit(parent):
     available = False
-    for number in range(1, 51):
-        name = f"{parent}.R{number}"
+    for name in sorted(Path(p).stem for p in tracked if p.startswith("reductions/")
+                       and Path(p).stem.rsplit(".", 1)[0] == parent):
         path = source / "reductions" / (name + ".lean")
-        if not path.is_file() or name in local_reductions:
-            continue
         available = True
         content = path.read_text(encoding="utf-8")
         hypotheses = list(dict.fromkeys(re.findall(r"(?m)^\s*(?:def|abbrev)\s+(H\d+)\b", content)))
@@ -30,7 +32,7 @@ def visit(parent):
             child = name + "." + h
             proof = source / "proofs" / (child + ".lean")
             subroutes = visit(child)
-            if proof.is_file() and child not in local_candidates:
+            if proof.relative_to(source).as_posix() in tracked:
                 observed.add(child)
                 groups[0].append(f"[{h}](https://github.com/lefttosolve2/open-math-agents/blob/{revision}/proofs/{child}.lean)")
             else:
@@ -40,6 +42,10 @@ def visit(parent):
 
 
 visit(target)
+unseen = tracked - {f"reductions/{target}.{name}.lean" for name, _ in rows} - {
+    f"proofs/{child}.lean" for child in observed}
+if unseen:
+    raise ValueError(f"Manually inspect {len(unseen)} unreachable paths including {sorted(unseen)[:3]}")
 lines = [
     "## Appendix A. Reduction inventory",
     "",
@@ -47,7 +53,7 @@ lines = [
     "Each linked route contains the precise definitions of its children and the conditional main theorem. "
     "A row requires all its children. Sibling reductions of one goal are alternatives. "
     "The columns reflect file presence, without asserting acceptance or transitive closure. "
-    "The index checks R1 through R50 at each node in the local problem checkout. "
+    "The index follows every tracked reduction in the pinned Git tree. "
     "It excludes local additions in both the proof and reduction directories.",
     "",
     f"Found {len(rows)} reductions and {len(observed)} direct proof files.",
@@ -90,13 +96,39 @@ lines += [
     "are definitions of propositions. Each main theorem takes proofs of all the "
     "listed hypotheses. The remainder of each proof is in the linked source.",
 ]
-for route in ("R2", "R2.H3.R2"):
+for route in ("R2", "R2.H3.R2", "R2.H3.R2.H1.R1"):
     rel = f"reductions/{target}.{route}.lean"
     parent = (source / rel).read_text(encoding="utf8")
     ns = parent.split("namespace ", 1)[1].splitlines()[0]
     sig = parent[parent.index("def H1 :"):parent.index(" := by", parent.index("theorem main :"))]
+    if route.endswith(".H1.R1"):
+        sig = sig.split("\nlemma eval_mono_nat")[0] + "\n" + sig[sig.index("theorem main :"):]
     url = f"https://github.com/lefttosolve2/open-math-agents/blob/{revision}/{rel}"
     lines += ["", f"### [{route}]({url})", "", f"Namespace `{ns}`", "", "```lean", sig, "```"]
+lines += ["", "## Appendix D. Active counting route", "",
+          "Each local main theorem discharges the previous H1 when all its own children hold. "
+          "Links identify the corresponding step sources. See §80 and subsequent checks for verification status."]
+for depth in range(7):
+    route = "R2.H3.R2.H1.R4" + ".H1.R1" * depth
+    rel = f"reductions/{target}.{route}.lean"
+    body = (root / rel).read_text(encoding="utf8")
+    ns = body.split("namespace ", 1)[1].splitlines()[0]
+    main = body.index("theorem main :")
+    defs = body[body.index("def H1 :"):main].split("\nlemma ", 1)[0]
+    if defs.rfind("/--") > defs.rfind("\ndef H"):
+        defs = defs[:defs.rfind("/--")]
+    sig = defs.rstrip() + "\n\n" + body[main:body.index(" := by", main)]
+    links = []
+    for h in re.findall(r"^def (H\d+) :", defs, flags=re.M):
+        if h == "H1":
+            links.append("H1 continues below" if depth < 6 else "**H1 open**")
+        else:
+            proof = f"proofs/{target}.{route}.{h}.lean"
+            if not (root / proof).is_file():
+                raise ValueError(proof)
+            links.append(f"[{h}]({proof})")
+    lines += ["", f"### [{route}]({rel})", "", " · ".join(links), "",
+              f"Namespace `{ns}`", "", "```lean", sig, "```"]
 book = root / "P_NE_NP_MANUSCRIPT.md"
 prefix = book.read_text(encoding="utf-8").split("## Appendix A. Reduction inventory")[0].rstrip()
 book.write_text(prefix + "\n\n" + "\n".join(lines) + "\n", encoding="utf-8")

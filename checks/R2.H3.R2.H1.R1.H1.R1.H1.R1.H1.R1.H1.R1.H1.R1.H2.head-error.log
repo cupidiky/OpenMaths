@@ -1,0 +1,59 @@
+FullVerifier.lean:1394:4: error: Type mismatch: After simplification, term
+  congrArg some h
+ has type
+  @Eq (Option (TM2.Cfg (fun x => Bool) Bool (Option Bool)))
+    (some (TM2.stepAux (scan 2 secondBit) (some false) (mkStk w [])))
+    (some { l := some true, var := none, stk := mkStk (List.drop 2 w) [secondBit (List.take 2 w)] })
+but is expected to have type
+  @Eq (Option (TM2.Cfg (fun x => Bool) Bool (Option Bool)))
+    (some (TM2.stepAux (scan 2 secondBit) (some false) (mkStk w [])))
+    (some { l := some true, var := none, stk := mkStk (List.drop 2 w) [secondBit (List.take 2 w)] })
+FullVerifier.lean:1400:83: error: unsolved goals
+w : List Bool
+b : Bool
+u : List Bool
+ih :
+  (flip bind (machine skipAdvice).step)^[u.length + 1]
+      (some { l := some false, var := none, stk := mkStk (delimit u ++ w) [] }) =
+    some { l := some true, var := none, stk := mkStk (List.drop 2 w) [secondBit (List.take 2 w)] }
+⊢ some
+      { l := some false, var := none,
+        stk :=
+          Function.update (Function.update (mkStk (true :: b :: (delimit u ++ w)) []) false (b :: (delimit u ++ w)))
+            false
+            (Function.update (mkStk (true :: b :: (delimit u ++ w)) []) false (b :: (delimit u ++ w)) false).tail } =
+    some { l := some false, var := none, stk := mkStk (delimit u ++ w) [] }
+FullVerifier.lean:1402:22: warning: This simp argument is unused:
+  putInput
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [flip, Bind.bind, Option.bind, machine, FinTM2.step, TM2.step, skipAdvice, TM2.stepAux, delimit, mkStk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+FullVerifier.lean:1470:4: error: No goals to be solved
+'OMA.FiniteVerifier.fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.emptyWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.truncated_mem_NP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.mem_NP_iff_finite_verifiers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.fits_truncated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.sequence_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.false_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.beyond_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.truncation_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.prefix_fast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.splice_mem_NP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countPolys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.enumerate_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.exhaustive_prefixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.exhaustive_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.cannot_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.unrestricted_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.scores_outside_NP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.fits_splice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.finite_plus_decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.readHead_time' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.FiniteVerifier.splice_fails' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

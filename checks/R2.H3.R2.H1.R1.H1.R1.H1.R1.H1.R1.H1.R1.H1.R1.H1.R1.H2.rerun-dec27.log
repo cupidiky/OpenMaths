@@ -1,0 +1,7 @@
+'OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countPolys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countNP' depends on axioms: [propext, Classical.choice, Quot.sound]

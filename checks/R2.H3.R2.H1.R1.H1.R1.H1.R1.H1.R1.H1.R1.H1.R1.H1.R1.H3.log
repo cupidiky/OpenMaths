@@ -1,0 +1,4 @@
+oma: compiling without a sandbox (bubblewrap not available); merged files are linted first
+check times: lint=1.16 prepare=4.13 stage=12.49 build=963.32 lean=1094.76 audit=1.93 total=2077.79
+ACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound
+tools/oma-local.sh: line 60: syntax error near unexpected token `)'

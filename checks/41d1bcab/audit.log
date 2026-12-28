@@ -1,0 +1,19 @@
+Verified 16 source pairs, checker 41d1bcab644d6c4e55896fe5f5b63046b409dfcb, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53
+R2.H3.R2.H1.R4 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R2.H3.R2.H1.R4.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R2.H3.R2.H1.R4.H1.R1.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 1 warning
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H1.R1.H2 accepted, guard ok, matched dependencies and SHA-256, 0 warnings
+R2.H3.R2.H1.R4.H2 accepted, guard ok, matched dependencies and SHA-256, 19 warnings
+16/16 saved results verified
+Remaining premise of the audited R4 route: ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1

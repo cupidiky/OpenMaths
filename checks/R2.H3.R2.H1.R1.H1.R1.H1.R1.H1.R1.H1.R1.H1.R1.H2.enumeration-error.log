@@ -1,0 +1,40 @@
+CountPrograms.lean:430:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  seq i
+in the target expression
+  (fun i => ↑(seq i).1) i = test
+
+x✝² : Countable { f // IsPolyTime f } := countTests
+x✝¹ : Countable (Polynomial ℕ) := countPolys
+f : Test
+hf : IsPolyTime f
+x✝ : Nonempty { f // IsPolyTime f } := Nonempty.intro ⟨f, hf⟩
+seq : ℕ → { f // IsPolyTime f } × Polynomial ℕ
+onto : Surjective seq
+test : Test
+ht : IsPolyTime test
+p : Polynomial ℕ
+i : ℕ
+hi : seq i = (⟨test, ht⟩, p)
+⊢ (fun i => ↑(seq i).1) i = test
+CountPrograms.lean:430:29: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  seq i
+in the target expression
+  (fun i => (seq i).2) i = p
+
+x✝² : Countable { f // IsPolyTime f } := countTests
+x✝¹ : Countable (Polynomial ℕ) := countPolys
+f : Test
+hf : IsPolyTime f
+x✝ : Nonempty { f // IsPolyTime f } := Nonempty.intro ⟨f, hf⟩
+seq : ℕ → { f // IsPolyTime f } × Polynomial ℕ
+onto : Surjective seq
+test : Test
+ht : IsPolyTime test
+p : Polynomial ℕ
+i : ℕ
+hi : seq i = (⟨test, ht⟩, p)
+⊢ (fun i => (seq i).2) i = p
+'OMA.ProgramCount.countTests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countPolys' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.countNP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.ProgramCount.enumerate_tests' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

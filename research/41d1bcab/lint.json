@@ -1,0 +1,209 @@
+{
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H3",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1.H3",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "let wins := fun (L : DecisionProblem)\n      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>\n    ∃ n : ℕ,\n      let m := 6 * (n+1)\n      let z := (t.2.eval n + 2)^2\n      ∃ U B : Finset (List Bool),\n        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧\n        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧\n        let score := fun (f : DecisionProblem) =>\n          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1\n        B.powerset.card * score L ≤\n          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))\n  ∀ code : {L : DecisionProblem // L ∈ NP} → ℕ, Function.Injective code →\n    ∃ d : ℕ, 2 ≤ d ∧\n      let K := ∑ i ∈ Finset.range d, d / (i+1)\n      ∀ S : ℕ → (List Bool × List Bool → Bool) × Polynomial ℕ,\n        (∀ j < K, IsPolyTime (S j).1) →\n        ∃ G : {L : DecisionProblem // L ∈ NP}, ∃ E : Finset ℕ,\n          (code G + 1) * (E.card + 1) ≤ d ∧\n          ∀ j < K, j ∉ E → wins G.val (S j)",
+      "Countable {L : DecisionProblem // L ∈ NP}",
+      "∀ d : ℕ,\n    let K := ∑ i ∈ Finset.range d, d / (i+1)\n    ∃ owner : ℕ → ℕ, ∀ i < d,\n      ∃ J : Finset ℕ, (∀ j ∈ J, j < K ∧ owner j = i) ∧\n        d < (i+1) * (J.card+1)"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "let wins := fun (L : DecisionProblem)\n      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>\n    ∃ n : ℕ,\n      let m := 6 * (n+1)\n      let z := (t.2.eval n + 2)^2\n      ∃ U B : Finset (List Bool),\n        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧\n        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧\n        let score := fun (f : DecisionProblem) =>\n          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1\n        B.powerset.card * score L ≤\n          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))\n  ∃ V : List (Polynomial ℕ × (List Bool × List Bool → Bool)),\n    (∀ v ∈ V, IsPolyTime v.2) ∧\n    ∀ S : List ((List Bool × List Bool → Bool) × Polynomial ℕ),\n      S.length ≤ V.length → (∀ t ∈ S, IsPolyTime t.1) →\n      (∃ F : DecisionProblem, F ∈ NP ∧ ∀ t ∈ S, wins F t) →\n      ∃ v ∈ V, ∃ G : DecisionProblem,\n        (∀ x, G x ↔ ∃ w : List Bool, w.length ≤ v.1.eval x.length ∧ v.2 (x,w)) ∧\n        ∀ t ∈ S, wins G t",
+      "let wins := fun (L : DecisionProblem)\n      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>\n    ∃ n : ℕ,\n      let m := 6 * (n+1)\n      let z := (t.2.eval n + 2)^2\n      ∃ U B : Finset (List Bool),\n        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧\n        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧\n        let score := fun (f : DecisionProblem) =>\n          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1\n        B.powerset.card * score L ≤\n          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))\n  ∀ S : List ((List Bool × List Bool → Bool) × Polynomial ℕ),\n    ∃ F : DecisionProblem, F ∈ NP ∧ ∀ t ∈ S, wins F t"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "∃ L : DecisionProblem, L ∈ NP ∧\n    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →\n    ∀ p : Polynomial ℕ, ∃ n : ℕ,\n      let m := 6 * (n + 1)\n      let z := (p.eval n + 2) ^ 2\n      ∃ U B : Finset (List Bool),\n        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2 ^ (z + 1) ∧\n        (∀ y ∈ B, y.length = n) ∧ B.card = m * m * (z + 1) ∧\n        let score := fun (f : DecisionProblem) =>\n          ∑ a ∈ U, ∏ y ∈ B, if test (a,y) = f y then m + 1 else m - 1\n        B.powerset.card * score L ≤\n          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))",
+      "∀ m : ℕ, 1 ≤ m → ∀ (B : Finset (List Bool)) (f : DecisionProblem),\n    (∑ D ∈ B.powerset, ∏ y ∈ B,\n      if f y = decide (y ∈ D) then m + 1 else m - 1) = (2 * m) ^ B.card",
+      "∀ b u c e : ℕ, 1 ≤ b →\n    let m := 2 * b\n    c + e = m * m * u →\n    m * e ≤ (b - 1) * (m * m * u) →\n    2 ^ u * m ^ (m * m * u) ≤ (m + 1) ^ c * (m - 1) ^ e"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "∃ L : DecisionProblem, L ∈ NP ∧\n    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →\n    ∀ p : Polynomial ℕ, ∃ n : ℕ,\n      ∃ B : Finset (List Bool), (∀ y ∈ B, y.length = n) ∧\n      ∃ w : List Bool → ℕ, 0 < ∑ y ∈ B, w y ∧\n      ∀ a : List Bool, a.length ≤ (p.eval n + 2) ^ 2 →\n        (3 * (n + 1) - 1) * (∑ y ∈ B, w y) <\n          6 * (n + 1) * (∑ y ∈ B, if test (a,y) = L y then 0 else w y)",
+      "∀ (s : List (List Bool)) (B : Finset (List Bool)) (w : List Bool → ℕ)\n    (test : List Bool × List Bool → Bool) (L : DecisionProblem) (b : ℕ),\n    0 < s.length →\n    (∀ y ∈ B, (s.filter (fun a => test (a,y) != L y)).length ≤ b) →\n    ∃ a ∈ s, s.length * (∑ y ∈ B, if test (a,y) = L y then 0 else w y) ≤\n      b * (∑ y ∈ B, w y)"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "∃ L : DecisionProblem, L ∈ NP ∧\n    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →\n    ∀ p : Polynomial ℕ, ∃ n : ℕ,\n      ∀ s : List (List Bool), s.length = 6 * (n + 1) →\n        (∀ a ∈ s, a.length ≤ (p.eval n + 2) ^ 2) →\n        ∃ y : List Bool, y.length = n ∧\n          s.length ≤ 2 * (s.filter (fun a => test (a,y) != L y)).length",
+      "∀ (n : ℕ) (A : Finset (List Bool)), A.Nonempty →\n    ∀ (test : List Bool × List Bool → Bool) (L : DecisionProblem),\n      (∀ y : List Bool, y.length = n →\n        3 * A.card < 4 * (A.filter (fun a => test (a,y) = L y)).card) →\n      ∃ s : List (List Bool), s.length = 6 * (n + 1) ∧ (∀ a ∈ s, a ∈ A) ∧\n        ∀ y : List Bool, y.length = n →\n          2 * (s.filter (fun a => test (a,y) != L y)).length < s.length"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "∃ L : DecisionProblem, L ∈ NP ∧\n    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →\n    ∀ p : Polynomial ℕ, ∃ n : ℕ,\n      let k := p.eval n + 2\n      let d := k * (k - 1)\n      ∀ h : List (List Bool), h.length < 3 * (k + 1) → (∀ x ∈ h, x.length = n) →\n      ∀ A : Finset (List Bool),\n        (∀ a, a ∈ A ↔ a.length ≤ d + k ∧ ∀ x ∈ h, test (a,x) = L x) →\n        2 ^ d < A.card →\n        ∃ y : List Bool, y.length = n ∧\n          4 * (A.filter (fun a => test (a,y) = L y)).card ≤ 3 * A.card",
+      "∀ m : ℕ, ∃ U : Finset (List Bool),\n    (∀ a, a ∈ U ↔ a.length ≤ m) ∧ U.card + 1 = 2 ^ (m + 1)"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4.main",
+    "errors": [],
+    "hypotheses": [
+      "∃ L : DecisionProblem, L ∈ NP ∧\n    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →\n    ∀ p : Polynomial ℕ, ∃ n : ℕ,\n      let k := p.eval n + 2\n      ∃ S : Finset (List Bool), S.card ≤ 2 ^ (k * (k - 1)) ∧\n        ∀ a : List Bool, a.length ≤ k * (k - 1) + k →\n          (∀ y : List Bool, y.length = n → (test (a,y) = true ↔ L y = true)) → a ∈ S",
+      "∀ test : List Bool × List Bool → Bool, IsPolyTime test →\n    ∃ (pack : List Bool × List Bool → List Bool) (run : List Bool × List Bool → Bool),\n      IsPolyTime run ∧ ∀ a s : List Bool,\n        (pack (a,s)).length = 3 * a.length + 1 + s.length ∧\n        (∀ t : List Bool, pack (a,s) = pack (a,t) → s = t) ∧\n        ∀ y : List Bool, run (pack (a,s),y) = test (a,y)"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2.H3",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.main",
+    "errors": [],
+    "hypotheses": [
+      "∃ L : DecisionProblem, L ∈ NP ∧ ¬ ∃ (test : (List Bool × List Bool) → Bool)\n      (advice : ℕ → List Bool) (b : Polynomial ℕ),\n    IsPolyTime test ∧ (∀ m, (advice m).length ≤ b.eval m) ∧\n    ∀ y : List Bool, test (advice y.length, y) = true ↔ L y = true",
+      "∀ L : DecisionProblem, L ∈ NP →\n    ∃ (q : Polynomial ℕ) (eval : (List Bool × List Bool) → Bool), IsPolyTime eval ∧\n      (∀ m : ℕ, m + 1 ≤ 2 ^ q.eval m) ∧\n      ∀ y : List Bool,\n        let n := q.eval y.length\n        let table := (List.replicate (2 ^ n - (y.length + 1)) false ++ [true]) ++ y\n        L y = true ↔ ∃ code : List Bool, code.length ≤ (n + 1) ^ 4 ∧\n          ∀ addr : List Bool, addr.length = n →\n            eval (code, addr) =\n              (table[addr.foldl (fun j bit => 2 * j + cond bit 1 0) 0]?).getD false",
+      "∀ (step : (List Bool × Bool) → List Bool) (out : List Bool → Bool) (b : Polynomial ℕ),\n    IsPolyTime step → IsPolyTime out →\n    ∃ replay : (List Bool × List Bool) → Bool, IsPolyTime replay ∧\n      ∀ s bits : List Bool,\n        (∀ pre rest : List Bool, pre ++ rest = bits →\n          (pre.foldl (fun st bit => step (st, bit)) s).length ≤ b.eval bits.length) →\n        replay (s, bits) = out (bits.foldl (fun st bit => step (st, bit)) s)"
+    ]
+  },
+  "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2",
+    "theorem": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1.main",
+    "errors": [],
+    "hypotheses": [
+      "∀ (p : Polynomial ℕ) (R : List Bool × List Bool → Bool),\n    IsPolyTime R →\n    IsPolyTime (fun us : List Bool × List Bool =>\n      match undelimit us.1 with\n      | none => false\n      | some (v, rest) =>\n        match undelimit rest with\n        | none => false\n        | some (pre, _) =>\n          decide ((pre ++ us.2).length ≤ p.eval v.length) && R (v, pre ++ us.2))",
+      "∀ (p : Polynomial ℕ) (R test : List Bool × List Bool → Bool),\n    IsPolyTime R → IsPolyTime test →\n    let Vpoly : Polynomial ℕ := Polynomial.C 2 * Polynomial.X + Polynomial.C 1 + p\n    let Ppoly : Polynomial ℕ := p.comp Vpoly\n    let Mpoly : Polynomial ℕ :=\n      Polynomial.C 2 * Vpoly + Polynomial.C 2 * Ppoly + Polynomial.C 4\n    let padQuery : ℕ → List Bool → List Bool → List Bool := fun M v pre =>\n      let core := delimit v ++ delimit pre\n      core ++ List.replicate (M - core.length) false\n    let greedyRun : ℕ → ℕ → List Bool → List Bool → List Bool := fun M steps a v =>\n      Nat.rec ([] : List Bool) (fun _ pre =>\n        if test (a, padQuery M v (pre ++ [true])) then pre ++ [true]\n        else if test (a, padQuery M v (pre ++ [false])) then pre ++ [false]\n        else pre) steps\n    IsPolyTime (fun uy : List Bool × List Bool =>\n      match undelimit uy.1 with\n      | none => false\n      | some (x, a) =>\n        if uy.2.length ≤ p.eval x.length then\n          let v := delimit x ++ uy.2\n          let M := Mpoly.eval x.length\n          let z := greedyRun M (p.eval v.length) a v\n          R (v, z)\n        else true)",
+      "∃ (L : DecisionProblem) (p : Polynomial ℕ) (R : List Bool × List Bool → Bool),\n    IsPolyTime R ∧\n    (∀ x : List Bool, L x = true ↔\n      ∀ y : List Bool, y.length ≤ p.eval x.length →\n        ∃ z : List Bool, z.length ≤ p.eval (delimit x ++ y).length ∧\n          R (delimit x ++ y, z) = true) ∧\n    ¬ ∃ (q : Polynomial ℕ) (S : List Bool × List Bool → Bool),\n      IsPolyTime S ∧\n      (∀ x : List Bool, L x = true ↔\n        ∃ a : List Bool, a.length ≤ q.eval x.length ∧\n          ∀ y : List Bool, y.length ≤ q.eval (delimit x ++ a).length →\n            S (delimit x ++ a, y) = true)"
+    ]
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H3.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H3",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1.H1",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  },
+  "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean": {
+    "ok": true,
+    "target": "OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1.H2",
+    "imports": "OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1",
+    "theorem": "OMA.solution",
+    "errors": [],
+    "hypotheses": null
+  }
+}

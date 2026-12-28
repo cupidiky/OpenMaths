@@ -1,0 +1,7 @@
+# Preserve exact verified bytes for both sides of the R4 migration.
+/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.*.lean -text
+/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean -text
+/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.*.lean -text
+/history/counting-r1/**/*.lean -text
+/checks/41d1bcab/** -text
+/research/41d1bcab/** -text

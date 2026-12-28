@@ -1,0 +1,98 @@
+[
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "original_sha256": "3bc11f94a7832168e4ef276a30442d337b3868eaca44dd40daaf4dd84a2ff019",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "sha256": "c487cd36a622d5bfa6c9acb5853189b384ae4d8622e3eca259dea7c915035711"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "original_sha256": "68fba6ca8cf8ab2792e1ffdd6a15f1fa352d0a7786e11daec022daf86898f867",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "sha256": "80f199432f9fd38ed6ad3eb494858a73e8183fa83093dced9340d2a4675b8311"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "original_sha256": "aae8cbbf4fd4beb96ae323c7249e760aa5cd6e3774491ea4938ed8d9625caab2",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "sha256": "e17643b8c8fed4d3aaa43209a243d238cff2ff41f8dace10181d4c376e24df0f"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "original_sha256": "7a64b4aaae94924555822d2d978c846cb7eab145150e12da921feef058872544",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "sha256": "ed9dafacd8d7c1a8b43ae2eaf638f94bf576f4f534eab536a7d746107aa61812"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "original_sha256": "e6dba7dd58ee3e6b8e6fe2ba98f25a2075cb3d64bd2a629fa7f9d700d76cef47",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean",
+    "sha256": "7d609226c88df44e2d3fe8427eb1c99a2e51204aac2d3429f62b79fc37a32756"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean",
+    "original_sha256": "2721cdbb6c47450e45e2ce1f3d97949c98183ed840a6b63e71c01345148ffa85",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2.lean",
+    "sha256": "b23667b0ab43ce1116203b7afab265c05238fece8ffd985e72cea7ebf2a54578"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.lean",
+    "original_sha256": "5ef8f76d046a8ceca2f16a4f65b1e9b74eeb208cc6b1789dc0d443bdc4c4aa0c",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H2.lean",
+    "sha256": "00b915f93a80cc7fa5a896441979ec6573ac4bdc53ffcf637037f87481b04a46"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H2.lean",
+    "original_sha256": "aa35666d6dd2b41bb349b03ee05d0656b543b08587d208aeb3a1424777a41315",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H2.lean",
+    "sha256": "c2e11558647a9ed6a278785ab9953e2705d2944a02555e7eacff76f608bb0f1b"
+  },
+  {
+    "source": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean",
+    "original_sha256": "4bfc5a0d238f0b3e0012ad26bd05c5ed214bc0b059156c554e5fa2c40cfb8272",
+    "path": "proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H2.lean",
+    "sha256": "655f8f5f8e6c8dba52c1e3a767899a6b45c865c358383c7566300e2e7116fdd4"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "original_sha256": "9a99072a07681d4a5ed2949060b90a495bb90e4abcb60e21899ec1f0630b0805",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "sha256": "1160397505857df25b505f4be232c74c9a2ffc16f6a53abb81304e6b1946652a"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "original_sha256": "95643da0f5696e33202cd0773a969a8258c178b5c38e628e6f9a3820aa8b56eb",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "sha256": "a63da9b2240bad7b68586c5025b884e5474a778e614e4cb57574660652499d52"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "original_sha256": "0abfe02bdd0c10ec2ee76c1852059bfa534887247630d37feb9930290b3387f6",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "sha256": "2ed353b1a53490aeb7958f18f3e200417ac27f71c6f57e7620b4728c207f9315"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.lean",
+    "original_sha256": "d2b69e5b1afa042b877b1b37a1212fd0d4ce76e057136f6f89b092aba419e497",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.lean",
+    "sha256": "ecbbd519f71926daa3393cdeb75ea9d3e2683f9c11164add9efd53c63e12357a"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.lean",
+    "original_sha256": "52300204ae30856f20b0ac20253ba0ecd8e6a3b85c4bb9d77e54c0f11d12e0c0",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.lean",
+    "sha256": "9078f0ae177a6093c4d0dec832be3f03c572a95bb00ac9fdfa48ab94d3916508"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean",
+    "original_sha256": "8f8a7de76f51be91168bd1afec522ced4665f22932a9a7f53d0f1391173e4e09",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.lean",
+    "sha256": "31d66a78cba1323c9d88901fad857b12c21362f3cab1a014ed6162a4d5b1a810"
+  },
+  {
+    "source": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean",
+    "original_sha256": "d1cefe0772fdcebad44bb45f0c315a695de01cd96af06b7d5bd43a389a01792c",
+    "path": "reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean",
+    "sha256": "1262a624cf1eb3feca51468542c93905f0e8be74ebfaa99b714108cf569ce7f8"
+  }
+]

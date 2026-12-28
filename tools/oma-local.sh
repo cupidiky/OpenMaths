@@ -25,14 +25,24 @@ python3() {
   command python -X utf8 "${args[@]}"
 }
 export -f python3
-cd .oma-upstream
+if [[ ${1:-} == current ]]; then
+  shift
+  export OMA_FC="$project/.oma-upstream/.oma/formal-conjectures"
+  cd .local/current
+  [[ $(git rev-parse HEAD) == 41d1bcab644d6c4e55896fe5f5b63046b409dfcb ]] || exit 2
+  export OMA_LINT_BASE="$(git rev-parse HEAD)"
+  git diff --quiet HEAD -- tools data reductions proofs || exit 2
+  [[ "$(git -C "$OMA_FC" rev-parse HEAD)" == "$(python3 -I -c 'import json; print(json.load(open("data/catalog.json"))["meta"]["upstreamCommit"])')" ]] || exit 2
+else
+  cd .oma-upstream
+fi
 case "${1:-}" in
   cache) cd .oma/formal-conjectures; lake exe cache get ;;
   prepare)
     # Use the original three imports by default, or name the reduction modules.
     # This never issues a proof verdict. The official check repeats these steps.
     upstream="$PWD"
-    cd .oma/formal-conjectures
+    cd "${OMA_FC:-.oma/formal-conjectures}"
     modules=(OMAReductions.R_ComplexityTheory_P_ne_NP_R1_H2_R2_H2_R2
              OMAReductions.R_ComplexityTheory_P_ne_NP_R12
              OMAReductions.R_ComplexityTheory_P_ne_NP_R18)
@@ -49,7 +59,7 @@ case "${1:-}" in
     fi
     for item in "${modules[@]}"; do
       lean --run "$upstream/tools/oma_stage.lean" "$upstream" "$item"
-      (cd "$upstream" && python3 -I tools/lint.py --merged "$upstream/.oma/formal-conjectures" "$item")
+      (cd "$upstream" && python3 -I tools/lint.py --merged "${OMA_FC:-$upstream/.oma/formal-conjectures}" "$item")
     done
     lake build "${modules[@]}"
     ;;

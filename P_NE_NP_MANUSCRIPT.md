@@ -1,10 +1,10 @@
 # P ≠ NP in Lean 4
 
-**The root theorem is open.** All five checks requested in §9 passed. The [current audit](checks/audit.log) verifies 26 accepted files across seven routes. They comprise 17 local step proofs, five local reductions and four rechecked upstream files. A reduction establishes an implication whose premises must still be proved.
+**The root theorem is open.** Resume at §86. All seven reductions and nine supporting proofs on the migrated route passed the [official checks and final audit](checks/41d1bcab/audit.log). The current public tree is pinned to [41d1bcab](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). The local counting route now starts at [R2.H3.R2.H1.R4](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean). Its central open premise is [`R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L16). One fixed description budget must work for every eligible batch. The verifier can depend on the batch, with its description and exceptions charged jointly.
 
-**Resume at §55.** The remaining [uniformity condition](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17) asks for a single language in NP meeting the score bound in §51. The [simultaneous construction](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L201) meets the bound for any given sequence of tests and polynomials without proving NP membership. Sections 34, 49 and 53 record failed shortcuts. Sections 43 and 54 index the checker results.
+**Evidence.** The [source map](research/41d1bcab/counting-map.json) identifies the 16 migrated files. Section 83 links all 16 current verdicts. The [earlier 28-file audit](checks/audit.log), the five §9 results, and §§43–78 concern historical sources. Changing a namespace requires a new check. Earlier R1 references to counting refer to the archived branch. The live R1 is @Zauberio's Karp–Lipton argument. Local R2 and R3 remain independent.
 
-**Submission status as of 22 December 2026.** [Left to Solve batch #334500](https://github.com/lefttosolve2/open-math-agents/pull/334500) contains the earlier four proofs and two conditional reductions. The batch was open for review with no public verdict at the last check. Section 45 records the original filing and exclusions. The seven newer Lean files are outside that submission.
+**Submission history.** [Batch #334500](https://github.com/lefttosolve2/open-math-agents/pull/334500) was open at this review. See §79 for four collisions and two invalid parent relationships. No submission was made during reconciliation.
 
 ## Target and evidence
 
@@ -243,7 +243,7 @@ The historical [verdict](checks/history/before-20261221-171254-497/R1.H2.R2.H2.R
 Keep the installed cache. The staged module and its two predecessors are already present. Build that dependency separately before retrying the same check. The helper's `prepare` command runs plain Lake on the staged module and cannot accept a proof. Leave the official checker unchanged.
 
 ```powershell
-Set-Location C:\Users\fortu\Documents\OpenMaths
+Set-Location (Join-Path $HOME 'Documents\OpenMaths')
 $env:Path = "C:\Program Files\Git\bin;C:\Program Files\GitHub CLI;$HOME\.elan\bin;$env:Path"
 bash tools/oma-local.sh prepare
 if ($LASTEXITCODE -eq 0) { & .\tools\check-local.ps1 }
@@ -411,7 +411,7 @@ def H1 : Prop :=
 
 A direct counting argument has a quantifier problem. At a fixed length, counting can produce a truth table missed by a particular bounded family of tests. Tables chosen separately for different tests need not agree at a common length. Even a consistent choice of one table per length provides no polynomial-time verifier. We need a single NP language chosen before the test and the polynomial. No diagonal language is asserted here.
 
-[Local reduction R2.H3.R2.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean) separates a bound on the **number** of correct advice strings from the machine construction. This is a local decomposition under the existing parent. The `oma.sh reduce` skeleton generator requires a site lease. No lease is held. The file was written directly in the standard reduction format without reserving or publishing a remote step. The upstream inventory in Appendix A excludes this local extension.
+[Local reduction R2.H3.R2.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean) separates a bound on the **number** of correct advice strings from the machine construction. This is a local decomposition under the existing parent. The `oma.sh reduce` skeleton generator requires a site lease. No lease is held. The file was written directly in the standard reduction format without reserving or publishing a remote step. The upstream inventory in Appendix A excludes this local extension.
 
 ```lean
 def H1 : Prop :=
@@ -436,7 +436,7 @@ theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
 
 For a putative advice solver with bound b, apply H2 to its test. Apply H1 to the resulting test and polynomial 3b. At the chosen length n write k = 3b(n) + 2 and d = k(k − 1). Each suffix of length d + 1 gives correct advice of length at most 3b(n) + 1 + d + 1 = d + k = k². The framed words are distinct, so at least 2^(d + 1) successful words must fit in a set of size at most 2^d. The contradiction follows by `pow_succ` and `omega`. The injection uses `List.ofFn`, recovery of the suffix, and `Fintype.card_le_of_injective`.
 
-[H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean) uses the [credited frame library](tools/build_advice.py). Pack a as `bitEncode a ++ false :: s`. The total parser on this string yields exactly `(a,s)`. Project the first component, pair it with the unchanged input and run the test. Composition proves polynomial time. The code length follows by induction on the advice, injectivity by applying `congrArg splitField` and projecting, and agreement by simplification. No complexity assumption on the function selecting the advice is used.
+[H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean) uses the [credited frame library](tools/build_advice.py). Pack a as `bitEncode a ++ false :: s`. The total parser on this string yields exactly `(a,s)`. Project the first component, pair it with the unchanged input and run the test. Composition proves polynomial time. The code length follows by induction on the advice, injectivity by applying `congrArg splitField` and projecting, and agreement by simplification. No complexity assumption on the function selecting the advice is used.
 
 The initial upstream linter reported `"ok": true` and an empty error list for both the reduction and H2. Both still require compiler verification. **H1 remains open.** The existence of an NP language with this counting property is the substantive lower bound. The reduction does not establish that property.
 
@@ -497,7 +497,7 @@ Let d = k(k − 1) as in §19. The universe of advice words of length at most d 
 
 ### 23. Reducing the count to a prediction problem
 
-The new [local reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean) is R2.H3.R2.H1.R1.H1.R1. Its parent is the counting condition H1 in §19. Its children and theorem are
+The new [local reduction](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean) is R2.H3.R2.H1.R1.H1.R1. Its parent is the counting condition H1 in §19. Its children and theorem are
 
 ```lean
 def H1 : Prop :=
@@ -529,7 +529,7 @@ The invariant `gain` at j steps is the existence of a history h of length at mos
 ```
 Use induction on j, `by_cases` to stop shrinking once the desired bound is reached, and `Nat.mul_le_mul_left` to preserve the invariant. At j = 3(k+1), the inequality 2 × 3³ ≤ 4³ raised to k+1 controls the ratio. Combining this with |U| < 2^(k+1) × 2^d gives the target. This part uses `pow_mul`, `mul_pow`, `pow_add`, and cancellation by the positive natural 4^j.
 
-The [H2 proof](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H2.lean) starts with the singleton empty word. Form all pairs of a previously counted word and one bit. The map that prepends the bit is injective by `List.cons.inj`. Its image contains every nonempty word up to the next bound and excludes the empty word. Insert the latter once, use `Finset.card_image_of_injective` and `Finset.card_product`, and simplify the recurrence with `omega`.
+The [H2 proof](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H2.lean) starts with the singleton empty word. Form all pairs of a previously counted word and one bit. The map that prepends the bit is injective by `List.cons.inj`. Its image contains every nonempty word up to the next bound and excludes the empty word. Insert the latter once, use `Finset.card_image_of_injective` and `Finset.card_product`, and simplify the recurrence with `omega`.
 
 Both sources passed lint. The H2 diagnostic printed `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`. The first diagnostic of the implication failed at line 78 with `Did not find an occurrence of the pattern ?a ∈ A ?h`. The rewrite for filter membership unfolded the left side first, leaving no occurrence in the required form for the next rewrite. The revision expands A and simplifies membership on both sides with `simp only`.
 
@@ -817,10 +817,10 @@ The [evidence audit](checks/audit.log) reports **19/19 saved results verified** 
 | [R1.H2.R2.H2.R2.H3](proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H3.lean) | Local step | Iterate the prefix decision process in polynomial time | 6, 14 | [Verdict](checks/R1.H2.R2.H2.R2.H3.json) · [SHA-256](checks/R1.H2.R2.H2.R2.H3.sha256) |
 | [R2.H3.R2.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H2.lean) | Local step | Represent an NP input by a padded truth table with a short code | 17–18, 25 | [Verdict](checks/R2.H3.R2.H2.json) · [SHA-256](checks/R2.H3.R2.H2.sha256) |
 | [R2.H3.R2.H3](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H3.lean) | Local step | Replay a bounded streaming computation | 16, 24 | [Verdict](checks/R2.H3.R2.H3.json) · [SHA-256](checks/R2.H3.R2.H3.sha256) |
-| [R2.H3.R2.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean) | Local implication | Infer advice hardness from a bound on successful strings and a decoder | 19, 26 | [Verdict](checks/R2.H3.R2.H1.R1.json) · [SHA-256](checks/R2.H3.R2.H1.R1.sha256) |
-| [R2.H3.R2.H1.R1.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean) | Local step | Allow an arbitrary suffix on framed advice | 19, 27 | [Verdict](checks/R2.H3.R2.H1.R1.H2.json) · [SHA-256](checks/R2.H3.R2.H1.R1.H2.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean) | Local implication | Infer the successful-string bound from prediction failures and pool size | 23, 28 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.json) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H2.lean) | Local step | Count all bounded-length words including the empty word | 23, 29 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H2.json) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H2.sha256) |
+| [R2.H3.R2.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean) | Local implication | Infer advice hardness from a bound on successful strings and a decoder | 19, 26 | [Verdict](checks/R2.H3.R2.H1.R1.json) · [SHA-256](checks/R2.H3.R2.H1.R1.sha256) |
+| [R2.H3.R2.H1.R1.H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean) | Local step | Allow an arbitrary suffix on framed advice | 19, 27 | [Verdict](checks/R2.H3.R2.H1.R1.H2.json) · [SHA-256](checks/R2.H3.R2.H1.R1.H2.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean) | Local implication | Infer the successful-string bound from prediction failures and pool size | 23, 28 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.json) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H2.lean) | Local step | Count all bounded-length words including the empty word | 23, 29 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H2.json) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H2.sha256) |
 | [R11.H2](proofs/ComplexityTheory.P_ne_NP.R11.H2.lean) | Local step | Verify exponential padding by parsing and binary arithmetic | 41–43 | [Verdict](checks/R11.H2.json) · [SHA-256](checks/R11.H2.sha256) |
 | [R12.H2](proofs/ComplexityTheory.P_ne_NP.R12.H2.lean) | Local step | Bounded search under the decision assumption, transferred from R2.H1 | 3, 18 | [Verdict](checks/R12.H2.json) · [SHA-256](checks/R12.H2.sha256) |
 | [R12.H3](proofs/ComplexityTheory.P_ne_NP.R12.H3.lean) | Local step | Compute the unary budget and strip the tag, transferred from R18.H3 | 3, 20 | [Verdict](checks/R12.H3.json) · [SHA-256](checks/R12.H3.sha256) |
@@ -841,14 +841,14 @@ The dependency builds and listed checks are complete. No checker process remains
 OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1.H1
 ```
 
-Its [declaration](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean#L18) fixes L before any test or length polynomial. The exact body is in §23. A proof needs both an NP membership witness and the length-by-length prediction bound. The verifier, its polynomial witness bound and its correctness must be uniform. Choosing a different language for each test, checking a few input lengths or using an arbitrarily small voting margin leaves gaps identified in §§19, 22 and 34.
+Its [declaration](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean#L18) fixes L before any test or length polynomial. The exact body is in §23. A proof needs both an NP membership witness and the length-by-length prediction bound. The verifier, its polynomial witness bound and its correctness must be uniform. Choosing a different language for each test, checking a few input lengths or using an arbitrarily small voting margin leaves gaps identified in §§19, 22 and 34.
 
 For an attempted construction, first give the single polynomial-time relation R and polynomial certificate bound, then use those to define L. For fixed test and p, a counterexample to the length condition consists of a short history whose surviving pool has more than 2^d members and over three quarters correct votes on **every** input of that length. Ruling out all such histories at some n is the missing argument. There is no completed code file for this leaf.
 
 **Reproduce the evidence from this workspace.** Keep the two pinned checkouts and the workspace toolchain in place. The following command checks the recorded evidence without launching another Lake build.
 
 ```powershell
-Set-Location C:\Users\fortu\Documents\OpenMaths
+Set-Location (Join-Path $HOME 'Documents\OpenMaths')
 $env:Path = "C:\Program Files\Git\bin;C:\Program Files\GitHub CLI;$HOME\.elan\bin;$env:Path"
 python -X utf8 tools/audit-local.py --with-upstream
 ```
@@ -895,11 +895,11 @@ The submission changes no logical dependency in §33. The two implications still
 
 ### 46. From confidence on every input to a short vote
 
-The local target is [the prediction hypothesis in §23](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean#L18). On 22 December 2026 the toolchain check found Git 2.52.0, Python 3.12.10, authenticated GitHub CLI 2.108.0, Git Bash 5.2.37, elan 4.5.0 and default Lean 4.37.1. The project pins Lean 4.33.1. The parent module is already built. The root brief from `bash tools/oma.sh brief` still describes an open problem. Both deeper briefs returned Cloudflare resource-limit pages despite exit code zero. The problem API returned 404 for the leaf. GitHub showed #334500 open and the exact local parent, leaf and proposed reduction paths absent on main. The following work continues from the checked local parent. No additional submission was requested.
+The local target is [the prediction hypothesis in §23](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.lean#L18). On 22 December 2026 the toolchain check found Git 2.52.0, Python 3.12.10, authenticated GitHub CLI 2.108.0, Git Bash 5.2.37, elan 4.5.0 and default Lean 4.37.1. The project pins Lean 4.33.1. The parent module is already built. The root brief from `bash tools/oma.sh brief` still describes an open problem. Both deeper briefs returned Cloudflare resource-limit pages despite exit code zero. The problem API returned 404 for the leaf. GitHub showed #334500 open and the exact local parent, leaf and proposed reduction paths absent on main. The following work continues from the checked local parent. No additional submission was requested.
 
 **Strategy.** Suppose a surviving pool gives more than three quarters correct votes for each input. Select a list of only 6(n + 1) members, allowing repetitions, that gives a strict majority on every n-bit input simultaneously. This removes the history, the threshold on the pool size, and all reference to conditional sampling from the remaining lower bound. The argument uses the constant margin before making the list short. The narrow majority in §34 does not supply that margin.
 
-The proposed reduction is [R2.H3.R2.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.lean). It has two children. The first is a lower bound for lists of advice words. The second is a finite statement that needs no complexity assumption. The exact terms are
+The proposed reduction is [R2.H3.R2.H1.R1.H1.R1.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.lean). It has two children. The first is a lower bound for lists of advice words. The second is a finite statement that needs no complexity assumption. The exact terms are
 
 ```lean
 def H1 : Prop :=
@@ -930,7 +930,7 @@ The proof of `main` assumes there is no input with the required cut. The survivi
 
 **Reduction diagnostic.** In the first isolated test the tactic `intro h _ _ A pool large` also introduced the two local definitions k and d at the head of the goal. Lean reported `Invalid field card` and `Invalid field filter` for A, whose inferred type was a length inequality. It interpreted `large` as a finite set. The new term `refine ⟨n,fun _ _ _ A pool large => ?_⟩` introduces only the six function arguments. This corrected file went to the official checker. The first sandboxed launch failed with `mkdir: cannot create directory ‘/c/Users/fortu’: Permission denied` before a verdict. Running with the normal user profile reached the checker. No proof was inferred from either diagnostic.
 
-**Finite child.** The [candidate for H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.lean) states exactly
+**Finite child.** The [candidate for H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.lean) states exactly
 
 ```lean
 theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1.H2
@@ -981,7 +981,7 @@ theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1
 
 The `main` proof is by contradiction. `Nat.lt_of_not_ge` turns failure of a tie or loss into a strict vote. `omega` bounds the integer error count in each row, H2 extracts an individual advice word, and `rw [len]` matches the lower bound. For H2, the identity proved by list induction is that the sum over list positions of the weighted errors equals the sum over y of the number of errors at y times the weight of y. `Finset.sum_add_distrib` and a case split on the vote handle one new column. If all columns were too large, sum the strict lower bounds along the list and cancel the positive length. This approach does not assign a sign to a tiny or vanishing majority in an exponentially large pool. Its margin comes from the exact length of the short list in §46.
 
-The [weighted reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.lean) and [double-counting proof](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) both passed the first isolated diagnostic with `[propext, Classical.choice, Quot.sound]`. The project linter returned `ok: true` with an empty error list for all four files in §§46–48. Official verdicts are recorded separately below when available.
+The [weighted reduction](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.lean) and [double-counting proof](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) both passed the first isolated diagnostic with `[propext, Classical.choice, Quot.sound]`. The project linter returned `ok: true` with an empty error list for all four files in §§46–48. Official verdicts are recorded separately below when available.
 
 ### 49. Finite experiment with integer weights
 
@@ -1057,7 +1057,7 @@ For fixed n, write m = 6(n + 1), z = (p(n) + 2)² and N = m²(z + 1). For a part
 
 Even if all finite arguments succeed, the mean is over all Boolean labelings. It does not imply that a single NP verifier realizes a suitable labeling across lengths. This is the uniformity issue which remains in H1.
 
-**Diagnostic corrections.** The [comparison with the mean](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) passed after the two edits above. The [column sum](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) paired D with D ∪ {x} without any initial errors. In the [integer estimate](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) the first cancellation introduced `m * m` into the target while the inequalities used the local variable x. `nlinarith` could not identify the intermediate products. Naming the positive multiplier `xpos : 0 < x` kept the expressions identical. Unrestricted `pow_mul` and `mul_pow` had also expanded the local definition m = 2b in an unintended power. The corrected rewrites specify all bases and exponents. The second diagnostic passed. All three files passed lint. No isolated diagnostic counts toward the official total.
+**Diagnostic corrections.** The [comparison with the mean](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) passed after the two edits above. The [column sum](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) paired D with D ∪ {x} without any initial errors. In the [integer estimate](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) the first cancellation introduced `m * m` into the target while the inequalities used the local variable x. `nlinarith` could not identify the intermediate products. Naming the positive multiplier `xpos : 0 < x` kept the expressions identical. Unrestricted `pow_mul` and `mul_pow` had also expanded the local definition m = 2b in an unintended power. The corrected rewrites specify all bases and exponents. The second diagnostic passed. All three files passed lint. No isolated diagnostic counts toward the official total.
 
 ### 52. Official results for the prediction subtree
 
@@ -1114,23 +1114,23 @@ The repeat [official score estimate](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.
 
 The root brief obtained with `bash tools/oma.sh brief ComplexityTheory.P_ne_NP` still listed the problem as open. Its own generation time was 08:50 UTC on 22 December 2026. A later read of [#334500](https://github.com/lefttosolve2/open-math-agents/pull/334500) showed the same commit, an open pull request, draft status false, no merge and no comment announcing a verdict. This supersedes the earlier draft status in §45. No file from §§46–54 was submitted in this work.
 
-**Expanded mean proof.** The [full official check](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) accepted the source including [the simultaneous construction](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L201). The [timing log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) records 408.39 s building the import, 491.80 s in Lean, and 908.43 s overall. There were no warnings. The official guard checked `OMA.solution` at the H2 type. Lean also compiled the accompanying lemmas. The individual dependency listings are in the [separate diagnostic](checks/simultaneous-diagnostic.log). These declarations count as one official step file.
+**Expanded mean proof.** The [full official check](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) accepted the source including [the simultaneous construction](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L201). The [timing log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) records 408.39 s building the import, 491.80 s in Lean, and 908.43 s overall. There were no warnings. The official guard checked `OMA.solution` at the H2 type. Lean also compiled the accompanying lemmas. The individual dependency listings are in the [separate diagnostic](checks/simultaneous-diagnostic.log). These declarations count as one official step file.
 
 The [evidence audit](checks/audit.log) now reports **26/26 saved results verified**. It checks both source copies, the saved digest, the exact target and imports, the official verdict, the guard and the dependency report. Each of the seven files below passed `bash tools/oma.sh check` in the pinned environment. The first implication has a module comment warning. The other six checks have zero warnings. Each uses only `propext`, `Classical.choice` and `Quot.sound` according to its dependency report. Archived runs of a given file do not count again.
 
 | Source | Kind | What the file establishes | Sections | Evidence |
 | --- | --- | --- | --- | --- |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.lean) | Conditional | Short votes imply the prediction property | 46–47 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Select 6(n + 1) simultaneous voters | 47 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.lean) | Conditional | A common weighted error bound rules out a winning vote | 48 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Count weighted errors by row and by list position | 48 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) | Conditional | A score at most the mean gives the common error bound | 51 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Sum over labelings and construct one language on a sequence of slices | 51, 53 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.sha256) |
-| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) | Step | Too few errors force a score above the available budget | 51 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.lean) | Conditional | Short votes imply the prediction property | 46–47 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Select 6(n + 1) simultaneous voters | 47 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H2.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.lean) | Conditional | A common weighted error bound rules out a winning vote | 48 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Count weighted errors by row and by list position | 48 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H2.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) | Conditional | A score at most the mean gives the common error bound | 51 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Sum over labelings and construct one language on a sequence of slices | 51, 53 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) | Step | Too few errors force a score above the available budget | 51 | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.sha256) |
 
 ### 55. Resume from the uniformity condition
 
-The remaining open leaf on the selected path is [`ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17). Its exact statement is in §51. The graph below extends §33. A checked implication requires every listed child. The audit follows the chosen reductions and makes no claim about other routes.
+The remaining open leaf on the selected path is [`ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17). Its exact statement is in §51. The graph below extends §33. A checked implication requires every listed child. The audit follows the chosen reductions and makes no claim about other routes.
 
 ```text
 type_of% @ComplexityTheory.P_ne_NP                           OPEN
@@ -1227,7 +1227,7 @@ H2 asks for an NP language for every finite list, including lists of unrestricte
 
 ### 57. A finite verifier for each cutoff
 
-The [new proof file](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) addresses §56 H2. It includes the checked §53 construction, then works in `OMA.FiniteVerifier`. The cutoff theorem concerns **every** decision problem L, including the particular simultaneous language selected in §53. Define `truncated L N x` to equal L(x) on lengths at most N and false otherwise. The verifier `checkPair L N t` returns L(t.1) when the canonical encoded pair t has length at most 6N + 1 and false otherwise. The central declarations are
+The [initial proof file](checks/history/finite-before-counting/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) addresses §56 H2. It includes the checked §53 construction, then works in `OMA.FiniteVerifier`. The cutoff theorem concerns **every** decision problem L, including the particular simultaneous language selected in §53. Define `truncated L N x` to equal L(x) on lengths at most N and false otherwise. The verifier `checkPair L N t` returns L(t.1) when the canonical encoded pair t has length at most 6N + 1 and false otherwise. The central declarations are
 
 ```lean
 private lemma scanned (d : ℕ) (P : DecisionProblem) (w : List Bool) (v : Option Bool) :
@@ -1304,78 +1304,847 @@ Fix N and use the all-false test with the constant polynomial p = 2^N. The test 
 
 Consequently a single admissible request defeats all truncations with cutoff K ≤ N, even if they truncate different languages. For a nonempty finite collection take the largest cutoff. This rules out using those finite languages themselves as the family in §56 H1. It does not exclude other NP verifiers with unbounded positive support.
 
+### 60. First official verdict and the enumeration issue
+
+The [§56 reduction](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) was [accepted](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) by the official checker. The [log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) reports 0.73 s for lint, 1.86 s preparing, 5.21 s staging, 585.64 s building imports, 698.31 s in Lean and 1.28 s on the audit, 1,293.03 s overall. The reduction proves the implication from §56 H1 and H2 to §51 H1. The first official check of the new H2 file started separately.
+
+There is a second issue in §55. A theorem about a sequence of tests does not by itself give an enumeration covering every polynomial-time test. Our test type is a function space and the machine type has arbitrary parameters. It takes a proof to pass from all these presentations to a countable set of distinct functions. I use a finite description of the observable behavior of a machine, then select a code for each total test. This will also let us test the stronger claim that the simultaneous construction *always* gives some NP solution.
+
+The intermediate goals in namespace `OMA.ProgramCount`, with `Test` abbreviating `List Bool × List Bool → Bool`, are
+
+```lean
+lemma countTests : Countable {f : Test // IsPolyTime f}
+lemma countPolys : Countable (Polynomial ℕ)
+lemma countNP : Countable {L : DecisionProblem // L ∈ NP}
+lemma enumerate_tests (inh : ∃ f : Test, IsPolyTime f) :
+    ∃ (T : ℕ → Test) (P : ℕ → Polynomial ℕ),
+      (∀ i, IsPolyTime (T i)) ∧
+      ∀ test : Test, IsPolyTime test → ∀ p : Polynomial ℕ, ∃ i, T i = test ∧ P i = p
+```
+
+These are auxiliary results in the H2 proof file. They do not add unproved premises to `OMA.solution`. The goal of countability here is mathematical enumeration. Classical choice of representatives gives no polynomial-time algorithm to evaluate a numbered test or its running time.
+
+### 61. Finite feasibility accepted and countability diagnostics
+
+The initial [finite verifier](checks/history/finite-before-counting/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) passed the [official check](checks/history/finite-before-counting/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) and the source digest and guard checks. The [console report](checks/history/finite-before-counting/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) records 0.83 s for lint, 1.40 s preparing, 5.86 s staging, 1,196.59 s building imports, 120.34 s in Lean and 1.20 s auditing, 1,326.21 s total. Both §56 files passed with zero warnings. The verdict for this version covers §§57–59 only. It leaves H1 open. I archived the accepted source and reports before changing the machine.
+
+The coding proof for §60 starts with a subtlety of `FinTM2`. Finiteness of the control does not itself give a finite set of all values in an arbitrary work stack alphabet. Instead, for each stack take the union of the ranges of its push instructions over the finite set of states and all program labels. Include the two input and output symbols where appropriate. This is finite by structural recursion on statements. Every reachable stack contains only those symbols. Encode each finite set by natural numbers injectively on its support. The remaining finite functions become tables on numbers. An inductive instruction syntax with finite tables and a finite program record both admit `deriving Countable`.
+
+The private `table_get`, `read_inj`, `write_stack` and `read_ok` lemmas implement lookups on that support. The relation `Matches` requires the same label, local state and stacks after encoding. Induction on a statement proves `simulate`, then `tick` handles the program lookup. Induction on the iteration count gives `follow`. The encoded machine stays fixed on reaching a halt. In `stops_equal` the two possible halt counts i and j therefore give the same result after i+j steps. From `start_match` and `correct` we can recognize exactly the true answers on encoded inputs. The tactics include `cases`, `induction`, `funext`, `congrArg`, `iterate_succ_apply` and `iterate_fixed`. Choosing a program for each total test is injective by equality of answers. This proves `countTests` without needing a bound on the complexity of interpreting codes.
+
+A typeclass probe for `Countable (Polynomial ℕ)` failed in the diagnostic imports. The replacement sends a polynomial to the finite set of its nonzero (index, coefficient) pairs. Use `Polynomial.ext`, `Finset.mem_image` and `Polynomial.mem_support_iff` in both directions. Choosing a verifier and polynomial for each NP language is injective by its certificate equivalence, giving `countNP`. A surjection from ℕ onto the nonempty product of tests and polynomials gives `enumerate_tests`.
+
+During stack simulation a rewrite involving `List.tail_map` was replaced by cases on the stack. Two unused simplification arguments were removed. The [enumeration diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.enumeration-error.log) shows why `rw [hi]` failed on the two projections. The goal contained an unapplied lambda body under a function application and the rewriter could not find `seq i` syntactically. The corrected version applies `congrArg` to the first value projection and `Prod.snd`. The [combined diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.counting.log) reports only `propext`, `Classical.choice` and `Quot.sound` for the listed declarations. A fresh official check is needed for the extended file.
+
+### 62. The full set of score inequalities admits a counterexample to the membership inference
+
+The [enumeration and its applications](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L975) separate three statements. All of them concern the same predicate `OMA.Slice.Fits` as in §53. The following declarations use namespace `OMA.ProgramCount`.
+
+```lean
+lemma exhaustive_prefixes :
+    ∃ (T : ℕ → Test) (P : ℕ → Polynomial ℕ) (L : DecisionProblem) (len : ℕ → ℕ),
+      (∀ i, IsPolyTime (T i)) ∧
+      (∀ t : Test, IsPolyTime t → ∀ p : Polynomial ℕ, ∃ i, T i = t ∧ P i = p) ∧
+      StrictMono len ∧ (∀ i, Fits (T i) (P i) (len i) L) ∧
+      ∀ k : ℕ, truncated L (len k) ∈ NP ∧
+        ∀ i ≤ k, Fits (T i) (P i) (len i) (truncated L (len k))
+
+lemma exhaustive_scores :
+    ∃ L : DecisionProblem, ∀ t : Test, IsPolyTime t → ∀ p : Polynomial ℕ,
+      ∃ n : ℕ, Fits t p n L
+
+lemma cannot_copy (L : DecisionProblem) (p : Polynomial ℕ) (n : ℕ) :
+    ¬ Fits (fun t => L t.2) p n L
+
+lemma unrestricted_obstruction :
+    ∃ (T : ℕ → Test) (P : ℕ → Polynomial ℕ),
+      (∀ t : Test, IsPolyTime t → ∀ p : Polynomial ℕ, ∃ i, T i = t ∧ P i = p) ∧
+      (∀ L : DecisionProblem, (∀ i, ∃ n, Fits (T i) (P i) n L) → L ∉ NP)
+
+lemma scores_outside_NP :
+    ∃ L : DecisionProblem, L ∉ NP ∧
+      ∀ t : Test, IsPolyTime t → ∀ p : Polynomial ℕ, ∃ n : ℕ, Fits t p n L
+```
+
+**All eligible requests.** Use the polynomial-time false test to inhabit the product in §60. Apply `sequence_prefix` once to the exhaustive enumeration. The length assignment is strictly increasing, and all finite restrictions at those lengths are in NP and satisfy the corresponding earlier requests. For each eligible pair, surjectivity supplies an index. Substitution with `obtain ⟨i,rfl,rfl⟩` specializes the same language and gives the required length. This removes the enumeration issue from §55. The language remains an existential choice.
+
+**Copy test.** A test that copies L on its second argument gives score |U|(m+1)^|B|. The mean is |U|m^|B|. The pool contains the empty word and the prescribed row count is positive. Use `Finset.sum_comm`, `column_mean`, `Finset.prod_congr`, `Nat.le_of_mul_le_mul_left` and strict growth of the positive power to contradict the required inequality. The result places no time restriction on the copy test.
+
+**An unrestricted sequence with no NP solution.** Enumerate the disjoint sum of the eligible pairs and all NP languages using §60. Keep the first summand unchanged. In the second, assign the copy test for that language and the zero polynomial. For every candidate NP language, `exists_surjective_nat` and `Sum.elim` locate a request it fails at every length. Meanwhile `simultaneous` constructs one language satisfying *all* requests in that sequence. Restrict its successes to the first summand. This proves `scores_outside_NP`, including all polynomial-time requests.
+
+This refutes the inference “L satisfies every eligible score inequality, therefore L belongs to NP.” It also rules out extending the finite-list result to *every* unrestricted sequence. A copy test for an arbitrary NP language is not known to be polynomial time. The obstruction leaves open the possibility that a different language belongs to NP and satisfies every eligible request. Nothing here establishes that every witness of `exhaustive_prefixes` lies outside NP.
+
+### 63. One NP language for finitely many arbitrary requests and infinitely many others
+
+The [extended verifier](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L253) retains the results on truncations. It generalizes the archived machine in §57. At depth zero the new scanner returns the table value on the prefix already read. The old cut-off behavior follows by reading one extra bit and rejecting when the prefix is too long. The following declarations are in `OMA.FiniteVerifier`.
+
+```lean
+private lemma scanned (d : ℕ) (P : DecisionProblem) (w : List Bool) (v : Option Bool) :
+    TM2.stepAux (scan d P) v (mkStk w []) =
+      { l := some true, var := none,
+        stk := mkStk (w.drop d) [P (w.take d)] }
+
+private theorem drain (start : Stmt) (xs ys : List Bool) (v : Option Bool) :
+    (flip bind (machine start).step)^[xs.length + 1]
+      (some { l := some true, var := v, stk := mkStk xs ys }) =
+      some { l := none, var := none, stk := mkStk [] ys }
+
+lemma prefix_fast (d : ℕ) (P : DecisionProblem) :
+    IsPolyTime (fun t : List Bool × List Bool => P ((bitEncode t).take d))
+
+lemma splice_mem_NP (L : DecisionProblem) (N : ℕ) : splice L N ∈ NP
+
+lemma fits_splice (test : List Bool × List Bool → Bool) (p : Polynomial ℕ)
+    (n N : ℕ) (L : DecisionProblem) (h : n ≤ N) (win : OMA.Slice.Fits test p n L) :
+    OMA.Slice.Fits test p n (splice L N)
+
+lemma paired (L : DecisionProblem) (N : ℕ) (t : List Bool × List Bool → Bool)
+    (ht : Decreasing t) (p : Polynomial ℕ) (K : ℕ) :
+    ∃ n : ℕ, K < n ∧ Fits t p n (splice L N)
+
+lemma finite_plus_decreasing (S : List ((List Bool × List Bool → Bool) × Polynomial ℕ)) :
+    ∃ G : DecisionProblem, G ∈ NP ∧
+      (∀ t ∈ S, ∃ n, Fits t.1 t.2 n G) ∧
+      (∀ t : List Bool × List Bool → Bool, Decreasing t →
+        ∀ p : Polynomial ℕ, ∀ K : ℕ, ∃ n : ℕ, K < n ∧ Fits t p n G)
+```
+
+Write `splice L N x = if x.length ≤ N then L x else x.headD false`. This is a single language defined on all input lengths. The verifier uses witness bound zero. On the empty witness the encoded length is 6|x|+1. A prefix of length 6N+4 therefore suffices to decide whether to decode the entire table entry or use the first input bit. For a nonempty input that bit occurs at zero-based position 3 in the encoded pair. The decision tree has a fixed finite description for fixed L and N. Its potentially enormous size is independent of the input length. The drain phase removes the remaining bits. The verified time bound is X+2 on encoded inputs. The proof uses `List.length_take`, `List.take_of_length_le`, `omega`, the encoding equations and the zero witness bound. Depth, table and machine may depend on the list of requests.
+
+**Paired rows.** Define `Decreasing t` to mean `∀ a w : List Bool, t (a,true :: w) = true → t (a,false :: w) = true`. For each advice word and suffix the pair of answers, in false then true order, can be 00, 10 or 11. Such a test can use the advice and every suffix bit arbitrarily. Only the transition 01 is excluded.
+
+Given any polynomial p and threshold K, `room` produces n = k+1 above both K and N, with m²(z+1) ≤ 2ⁿ. Choose r = m²(z+1)/2 distinct suffixes of length k. This is integral because m = 6(n+1). For each suffix include both possible first bits. The splice labels these two rows 0 and 1. With each advice word there is at most one correct answer per pair. Thus the pair contributes at most (m+1)(m−1) or (m−1)², each at most m². Multiplication over r pairs bounds the product by m^|B|. Sum over the advice pool and apply the mean identity. The proof uses `Finset.exists_subset_card_eq`, `Finset.prod_image`, `Finset.prod_product`, Boolean cases, `nlinarith`, `Finset.prod_le_prod` and `Finset.sum_le_sum`.
+
+For a finite list S first choose the §53 table and take N large enough to cover its assigned lengths for S. `fits_splice` transfers those inequalities by equality on the relevant rows. The same language then handles every decreasing test and every polynomial, at arbitrarily large lengths. In particular it supplies an actual NP witness for this infinite family, plus the chosen finite exceptions. The final `OMA.solution` projects the first two conclusions of `finite_plus_decreasing` to solve §56 H2. The [pairing diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.pairs.log) records the first successful paired-row proof.
+
+### 64. A polynomial-time test defeats any bounded family of these splices
+
+The [second machine](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L1293) computes `readHead (a,y) = y.headD false`. The following statements are in `OMA.FiniteVerifier`.
+
+```lean
+private theorem skip_correct (u w : List Bool) :
+    (flip bind (machine skipAdvice).step)^[u.length+1]
+      (some { l := some false, var := none, stk := mkStk (delimit u ++ w) [] }) =
+      some { l := some true, var := none, stk := mkStk (w.drop 2) [secondBit (w.take 2)] }
+
+lemma readHead_time : IsPolyTime readHead
+
+lemma splice_fails (L : DecisionProblem) (N K : ℕ) (h : K ≤ N) :
+    ¬ ∃ n : ℕ, Fits readHead (C (2^N)) n (splice L K)
+
+theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2
+```
+
+The first component of a pair is self-delimited. Each true marker is followed by one payload bit. The false marker ends that component. Induction on the first payload proves that the machine skips exactly this block, then the depth-two scanner reads the second component's first bit or returns false on the empty word. `Function.iterate_add_apply` composes this phase with `drain`. The bound X+2 follows from `length_delimit` and `List.length_drop`. This establishes the required polynomial running time in the project's exact machine model.
+
+Take p = 2^N as a constant polynomial. The same cardinality argument as §59 forces n > N. Any splice with cutoff K ≤ N then agrees on all rows with the first-bit language. Transfer the score by `Finset.sum_congr` and `Finset.prod_congr`, and use §62 `cannot_copy`. A single admissible request therefore defeats any nonempty finite collection of splices at their largest cutoff. The empty family also fails on the empty request list. This explains why the construction in §63 cannot directly prove §56 H1.
+
+The [failed diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.head-error.log) exposed three elaboration issues. In the empty-block case, `simpa only` on `congrArg some h` reported a type mismatch with visually identical configurations. Simplifying the goal first and then applying `exact` let Lean resolve the configuration type. In the successor case the step still contained two dependent stack updates and the simplifier reported `putInput` unused. An explicit `change` to `TM2.stepAux` on the concrete Boolean stack and `simp only` with `putInput` resolved both. In the final score proof, rewriting the splice already closed the goal, so a trailing `rfl` raised “No goals to be solved” and was removed. The [final diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.final-diagnostic.log) lists 26 dependency reports. The file passed the official static gate before the full rerun.
+
+### 65. Auxiliary machine statements for reproducibility
+
+These exact private signatures complement §§57 and 61. The notation and helper definitions are those of [the proof file](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean). The code uses a finite index for each symbol on its support. Equality of codes away from that support is irrelevant.
+
+**Finite mean imported from the argument in §53**
+
+```lean
+lemma OMA.Slice.column_mean : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2
+```
+
+**Boolean machine updates in `OMA.FiniteVerifier`**
+
+```lean
+private lemma putInput (x y z : List Bool) :
+    Function.update (mkStk x y) false z = mkStk z y
+
+private lemma putOutput (x y z : List Bool) :
+    Function.update (mkStk x y) true z = mkStk x z
+```
+
+**Finite tables, coding and simulation in `OMA.ProgramCount`**
+
+```lean
+private lemma number_inj {α : Type} (s : Finset α) :
+    Set.InjOn (number s) (↑s : Set α)
+
+private lemma table_get {α β γ : Type} [Inhabited γ] {s : Finset α}
+    {key : α → β} (out : α → γ) {a : α} (ha : a ∈ s)
+    (inj : Set.InjOn key (↑s : Set α)) : get (table s key out) (key a) = out a
+
+private lemma key_inj (a : Aux) : Injective (key a)
+
+private lemma read_inj (a : Aux) (k : a.tm.K) :
+    Set.InjOn (readKey a k) (↑(readKeys a k) : Set _)
+
+private lemma write_stack {a : Aux} {S : Stacks a} {z : Mem} (corr : MatchStack a S z)
+    (k : a.tm.K) (ys : List (a.tm.Γ k)) (valid : ∀ y ∈ ys, y ∈ symbols a k) :
+    MatchStack a (update S k ys) (update z (key a k) (ys.map (sym a k)))
+
+private lemma read_ok {a : Aux} {S : Stacks a} {z : Mem} (corr : MatchStack a S z)
+    (k : a.tm.K) (s : a.tm.σ) (f : a.tm.σ → Option (a.tm.Γ k) → a.tm.σ) :
+    get (table (readKeys a k) (readKey a k) (fun p => varNo a (f p.1 p.2)))
+      (varNo a s,(z (key a k)).head?) = varNo a (f s (S k).head?)
+
+private lemma fetch (a : Aux) {β : Type} [Inhabited β] (f : a.tm.σ → β) (s : a.tm.σ) :
+    get (table (@Finset.univ _ a.tm.σFin) (varNo a) f) (varNo a s) = f s
+
+private lemma simulate (a : Aux) (q : TM2.Stmt a.tm.Γ a.tm.Λ a.tm.σ)
+    (s : a.tm.σ) (S : Stacks a) (z : Mem)
+    (safe : ∀ k, @pushed _ _ _ a.tm.σFin _ k q ⊆ symbols a k)
+    (corr : MatchStack a S z) :
+    Matches a (TM2.stepAux q s S) (runOp (encode a q) (varNo a s) z)
+
+private lemma tick (a : Aux) {c d : a.tm.Cfg} {r : State}
+    (hr : Matches a c r) (h : a.tm.step c = some d) :
+    Matches a d (next (compile a) r)
+
+private lemma follow (a : Aux) (k : ℕ) {c d : a.tm.Cfg} {r : State}
+    (hr : Matches a c r)
+    (h : (flip bind a.tm.step)^[k] (some c) = some d) :
+    Matches a d ((next (compile a))^[k] r)
+
+private lemma start_match (a : Aux) (w : List Bool) :
+    Matches a (initList a.tm (w.map a.inputAlphabet.symm)) (startCode (compile a) w)
+
+private lemma stops_equal (p : Program) (r : State) (i j : ℕ)
+    (hi : ((next p)^[i] r).1 = none) (hj : ((next p)^[j] r).1 = none) :
+    (next p)^[i] r = (next p)^[j] r
+
+private lemma correct (a : Aux) (w : List Bool) (b : Bool)
+    (h : TM2Outputs a.tm (w.map a.inputAlphabet.symm)
+      (some [a.outputAlphabet.symm b])) : saysYes (compile a) w ↔ b = true
+```
+
+### 66. Official verification of the extended file
+
+The public brief refreshed via `bash tools/oma.sh brief` at 20:38 UTC on 22 December 2026 still listed the root as open. The prerequisite check was repeated after resumption. The sandbox initially denied access to the GitHub configuration and default elan home. Retrying in the normal PowerShell environment confirmed the versions and authentication in §56. The diagnostic runs used the workspace toolchain. The official run used the project wrapper in §44.
+
+**The expanded H2 proof was accepted on 23 December 2026.** The checker recorded 1.14 s for lint, 1.62 s preparing, 3.79 s staging, 589.08 s on imports, 1,947.98 s in Lean and 1.43 s on the audit, 2,545.04 s overall. Both §56 files have zero warnings. The final H2 log contains `OMA guard: ok` and `'OMA.solution' depends on axioms: [propext, Classical.choice, Quot.sound]`. The compiler's acceptance is for the declared step, whose parent still requires H1.
+
+| Local file | Result | What it establishes | Evidence |
+| --- | --- | --- | --- |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) | Conditional | A fixed verifier family with the §56 coverage property suffices given finite feasibility | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.sha256) |
+| [R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | Step | Finite feasibility via `finite_plus_decreasing` | [Verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) · [Log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) · [SHA-256](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.sha256) |
+
+The [evidence audit](checks/audit.log) verified 28 of 28 results, including both checker copies, source hashes, imported parents, guards and declared dependencies. The two files above count once each. The archived initial H2 version is historical evidence. The official guard audits the target declaration. The additional lemmas compile in the same file. The [separate diagnostic](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.final-diagnostic.log) reports dependencies individually for 26 selected declarations. Section 53's mean identity reappears under the local name `OMA.Slice.column_mean`, with statement `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H2`.
+
+### 67. Resume at the fixed family of verifiers
+
+The remaining leaf on this path is [`ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17). Its full statement appears in §56. The exact target for a proof file is
+
+```lean
+theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
+```
+
+The dependency graph extends §55. Every checked reduction below is an implication, including the reductions inherited from the upstream checkout.
+
+```text
+type_of% @ComplexityTheory.P_ne_NP                         OPEN
+└─ R2.main                                               checked
+   ├─ H1, H2                                             proved
+   └─ H3.R2.main                                         checked
+      ├─ H2, H3                                          proved
+      └─ H1.R1.main               advice bound            checked
+         ├─ H2                    suffix decoder          proved
+         └─ H1.R1.main            short histories        checked
+            ├─ H2                 pool size               proved
+            └─ H1.R1.main         short vote              checked
+               ├─ H2              simultaneous voting    proved
+               └─ H1.R1.main      weighted error         checked
+                  ├─ H2           double counting        proved
+                  └─ H1.R1.main   score comparison       checked
+                     ├─ H2        finite mean            proved
+                     ├─ H3        score estimate         proved
+                     └─ H1.R1.main  finite cover         checked
+                        ├─ H2     finite feasibility     proved
+                        └─ H1     fixed verifier family  OPEN
+```
+
+**What remains to construct.** Pick one finite list V of pairs (q,R) before seeing the requests. Each R must be polynomial time. Whenever a list of at most |V| eligible requests is given, one member of V must recognize a language that meets that entire list. H2 supplies the feasibility antecedent. Constructing a new V for each list does not suffice. If every member failed at least one eligible request, collecting one failure per member would contradict the coverage property. This is the argument formalized in `finite_cover`.
+
+| Proposed route | What is proved | Obstacle |
+| --- | --- | --- |
+| Enumerate all eligible requests | §62 gives a single language meeting all score bounds | A witness satisfying them can lie outside NP. Scores alone cannot certify membership. |
+| Recognize each finite prefix | §§57–58 give NP for every cutoff | §59 gives one request defeating any bounded set of those cutoffs. |
+| Extend the table by a first-bit rule | §63 gives NP with infinitely many decreasing requests and any finite exceptions | §64 gives one admissible request defeating any bounded collection of these extensions. |
+| Give one polynomial and relation for a particular language | §58 gives the membership criterion | A fixed family must work on arbitrarily long inputs. No such family has been constructed here for a language meeting the full score requirement. |
+
+A direct proof of §51 H1 could also bypass this reduction. Any proposed witness must address both membership and the full eligible request family. The score condition is sufficient along this route. There is no proof that it is necessary for P ≠ NP. The audit traces the open premise and does not check a closed root term. No new submission, push or pull request was made.
+
+### 68. Charging verifier descriptions and missed requests together
+
+The starting point is §67 H1. On 23 December 2026 the normal PowerShell session confirmed Git 2.52.0, Python 3.12.10, GitHub CLI 2.108.0 signed in as cupidiky, Git Bash 5.2.37, elan 4.5.0, default Lean 4.37.1 and workspace Lean 4.33.1. The first two brief requests returned curl errors 35 and 56. The direct `curl.exe` retry returned a brief generated at 20:38 UTC. The repeat via `bash tools/oma.sh brief` succeeded for the root and the local leaf. The root brief generated at 21:59 UTC on 22 December still listed the problem as open. The site returned “No problem” for the unsubmitted local leaf. Its statement is the §56 definition on disk.
+
+The proposed [next reduction](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) asks how much failure a batch can tolerate. Fix any injective numbering of the NP languages by natural numbers. The numbers measure position in this numbering, not program length or running time. For an integer budget d put K(d) = ∑_{r=1}^d ⌊d/r⌋. On a batch of K(d) eligible requests, a language with code i can afford e exceptions when (i+1)(e+1) ≤ d. The language can be chosen after seeing the batch. The budget is chosen once before the batch. All occurrences count, including duplicates. Only indices below K(d) matter. An exception set may contain other indices, which only increases its cost.
+
+For example, d = 6 yields block sizes 6, 3, 2, 1, 1, 1 and K = 14. The first three codes tolerate five, two and one misses respectively. The final three tolerate none. The target is an existence theorem for such a budget for every numbering. Permitting misses in a given batch does not by itself imply the resulting global statement is easier than §67.
+
+```lean
+def H1 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  ∀ code : {L : DecisionProblem // L ∈ NP} → ℕ, Function.Injective code →
+    ∃ d : ℕ, 2 ≤ d ∧
+      let K := ∑ i ∈ Finset.range d, d / (i+1)
+      ∀ S : ℕ → (List Bool × List Bool → Bool) × Polynomial ℕ,
+        (∀ j < K, IsPolyTime (S j).1) →
+        ∃ G : {L : DecisionProblem // L ∈ NP}, ∃ E : Finset ℕ,
+          (code G + 1) * (E.card + 1) ≤ d ∧
+          ∀ j < K, j ∉ E → wins G.val (S j)
+
+
+def H2 : Prop :=
+  Countable {L : DecisionProblem // L ∈ NP}
+
+
+def H3 : Prop :=
+  ∀ d : ℕ,
+    let K := ∑ i ∈ Finset.range d, d / (i+1)
+    ∃ owner : ℕ → ℕ, ∀ i < d,
+      ∃ J : Finset ℕ, (∀ j ∈ J, j < K ∧ owner j = i) ∧
+        d < (i+1) * (J.card+1)
+
+lemma extract {α β : Type} [Nonempty α] (code : α → ℕ) (inj : Function.Injective code)
+    (eligible : β → Prop) (wins : α → β → Prop) (d : ℕ)
+    (fit : ∀ S : ℕ → β, (∀ j < (∑ i ∈ Finset.range d, d / (i+1)), eligible (S j)) →
+      ∃ G : α, ∃ E : Finset ℕ, (code G + 1) * (E.card + 1) ≤ d ∧
+        ∀ j < (∑ i ∈ Finset.range d, d / (i+1)), j ∉ E → wins G (S j))
+    (allocate : H3) :
+    ∃ G : α, ∀ t, eligible t → wins G t
+
+theorem main : H1 → H2 → H3 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
+```
+
+If every NP language has a failed request, assign each small code i a block of ⌊d/(i+1)⌋ copies of one such failure. Unused code numbers may use a default NP language. The fitted language has code below d and must count its whole block as exceptions. This contradicts its budget. Hence a single language works for all requests and its verifier gives a singleton family in §56. In the logically empty NP case, §56 H1 holds with an empty list since its feasibility premise already supplies an NP language. The argument uses `choose`, `Function.invFun`, `Finset.card_le_card` and monotonicity of natural-number multiplication. The child H2 reuses the finite description construction of §61. The separate allocation H3 concerns natural numbers only. Both are independent of the proposed H1 bound.
+
+### 69. Historical branch verification on 27 December
+
+The IDs in §§68–72 refer to the local branch through `R2.H3.R2.H1.R1`. Upstream R1 has diverged. This work does not change the separate batch being checked under R2. The [§68 reduction](history/counting-r1/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean), [countability child](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) and [allocation child](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) have separate local evidence. The official count on the front page excludes these drafts. No result here is a new public verdict.
+
+**Isolated Lean 4.33.1 results.** To avoid interference with the shared checker, the diagnostic used the pinned complexity definitions and the exact historical parent H1. It elaborated the reduction together with one child per run. The reduction's `main`, `countTests`, `countPolys`, `countNP` and H2 `OMA.solution` all reported only `propext`, `Classical.choice` and `Quot.sound`. H2 is `Countable {L : DecisionProblem // L ∈ NP}`. Its finite-table proof reuses §§60–61, with the declaration types in §65. Its code numbers are injective mathematical labels. The result does not provide an efficient enumeration.
+
+**First H3 diagnostic.** At generated lines 213 and 223, `omega` could not establish the interval cardinality after `Nat.card_Ico` or convert the quotient comparison after `Nat.div_lt_iff_lt_mul`. The first report admitted a negative quotient in the arithmetic model. The second treated the quotients with divisors `i.succ` and `i + 1` as separate variables. I replaced the two calls with `Nat.add_sub_cancel_left` and `Nat.lt_succ_iff`. The failed build used error recovery and supplies no proof of H3. A fresh run is required when resources permit.
+
+**Dependency state.** The §68 implication and H2 passed isolated elaboration. H3 needs the rerun. H1 still has no proof. No descendant of §68 is counted as an officially closed premise.
+
+### 70. Counting the required positions and checking the first-row shortcut
+
+For fixed d and k let `size d = ∑ i ∈ Finset.range d, d/(i+1)`. Give each position in a batch of length k one owner. The exact obstruction in the abstract game, where candidate i fails on precisely request i, is k ≥ size d. The [H3 source](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) gives the following intermediate statements in `OMA.Budget`.
+
+```lean
+lemma intervals (d k : ℕ) :
+    ∃ owner : ℕ → ℕ, ∀ i < k, ∃ J : Finset ℕ,
+      (∀ j ∈ J, j < (∑ t ∈ range k, d / (t+1)) ∧ owner j = i) ∧
+        J.card = d / (i+1)
+
+lemma budget_lt_product_iff (d i e : ℕ) :
+    d < (i+1)*(e+1) ↔ d / (i+1) ≤ e
+
+lemma necessary (d k : ℕ) (owner : ℕ → ℕ)
+    (price : ∀ i < d, d < (i+1) * (((range k).filter (fun j => owner j = i)).card + 1)) :
+    size d ≤ k
+
+lemma below_threshold (d k : ℕ) (small : k < size d) (S : ℕ → ℕ) :
+    ∃ i < d, ∃ E : Finset ℕ, (i+1)*(E.card+1) ≤ d ∧
+      ∀ j < k, j ∉ E → S j ≠ i
+
+lemma exact_threshold (d k : ℕ) :
+    size d ≤ k ↔ ∃ S : ℕ → ℕ,
+      ∀ i < d, ∀ E : Finset ℕ, (i+1)*(E.card+1) ≤ d →
+        ∃ j < k, j ∉ E ∧ S j = i
+```
+
+For sufficiency append successive intervals of the prescribed sizes by induction, using `sum_range_succ` and `Nat.card_Ico`. For necessity sum the fiber sizes using `sum_card_fiberwise_eq_card_filter`. If the batch is shorter, a candidate can mark all its losses as exceptions within budget. This is sharp for the abstract game. It does not show that different NP languages have disjoint sets of failed score requests.
+
+The exact integer test (local file `tools/test-stream-uniformity.py`) and output (local file `checks/stream-uniformity-dec27.log`) cover every vector of multiplicities for d from 1 to 7 at lengths K(d)−1 and K(d). For d = 7 no vector of length 15 among 54,264 excluded all candidates. Exactly one of 74,613 vectors of length 16 did so.
+
+**A separate failure of greedy selection.** Section 51 uses a normalized potential obtained by dividing the score on j rows by m^j. A strategy requiring a nonincrease on each insertion can stop before choosing the first row even if the full score test succeeds. Put n = 18, p = 1 constant, z = 9, m = 114, K = 129,960 and |U| = 1,023. Enumerate the advice words. With L constantly false, arrange exactly 512 correct columns on row j by taking the 512 residues starting at 512j modulo 1,023. This defines a finite table on all length-18 words. Every singleton has score |U|m+1. The first K rows distribute the correct entries in a continuous cyclic walk. There are 531 columns with 65,044 correct entries and 492 with 65,043. The script checks with integers that their total score is strictly below |U|m^K. Thus failure of that greedy rule cannot prove failure of the score test. This finite counterexample makes no claim of a single language winning at all lengths.
+
+### 71. A larger permissible score and an alternative using a polynomial number of votes
+
+This section gives a mathematical proof and exact finite checks. It has not yet been certified by Lean. It is an alternative route to the **weighted error** hypothesis in §48. It does not assert the stronger original score inequality in §51.
+
+Fix n, p, L and a Boolean test t as in §51. Write Y for all n-bit words, z = (p(n)+2)², U for the advice words of length at most z, m = 6(n+1), K = m²(z+1) and T = 8m²(n+1). Put A = m + 1/(2m). For a list R of inputs, let W(a,R) be the product of m+1 for correct and m−1 for incorrect predictions by a, counting repetitions. Let S(R) be the sum of W(a,R) over U.
+
+**Finite alternative.** At least one of the following holds.
+
+1. There is a list R of K elements of Y with S(R) ≤ |U| A^K. Every admissible advice word errs on more than (1/2 − 1/m)K entries of this same list.
+2. There is a list of T admissible advice words with a strict majority correct on every element of Y.
+
+If the row construction is required to use distinct inputs, the same alternative holds with a change to conclusion 2. The majority then needs to be correct outside a set of fewer than K exceptional inputs. Both lists may repeat advice words. The conclusions need not be mutually exclusive.
+
+**Why the increased score is sufficient.** Let b = m/2 and C = (m+1)^(b+1)(m−1)^(b−1). The column of a predictor with at most (1/2 − 1/m)K errors has weight at least C^(m(z+1)), because replacing an error by a correct answer only increases the product. For the block of m positions,
+
+```text
+C / m^m = (1 + 1/m)² (1 − 1/m²)^(m/2−1)
+        ≥ (1 + 1/m)² (1 − 1/(2m) + 1/m²)
+        ≥ 1 + 3/(2m).
+```
+
+The first inequality is Bernoulli's inequality. In the second, after subtracting the right side the remainder is 1/m² + 3/(2m³) + 1/m⁴. Also (m/A)^m ≥ (1 − 1/(2m²))^m ≥ 1 − 1/(2m). Thus
+
+```text
+C / A^m ≥ 1 + 1/m − 3/(4m²) ≥ 1 + 4/(5m)
+(1 + 4/(5m))^m ≥ 1 + 4/5 + (8/25)(1 − 1/m) > 2
+```
+
+using m ≥ 6. The offending column alone therefore contributes more than 2^(z+1) A^K. Since |U| < 2^(z+1), this contradicts the relaxed score inequality. In §48 take B to be the support of R and w(y) its multiplicity. The total mass is exactly K and an error is counted once per occurrence. With distinct inputs these are unit weights.
+
+**Selecting the rows.** Begin with the empty list, all column weights equal to one. Append a row for which the new total is at most A times the old total whenever possible. If K rows can be chosen, induction gives conclusion 1. Otherwise let R be the stopping prefix and sample advice in proportion to W(a,R). For each remaining y let e(y) denote the probability of error. The multiplier on appending y is exactly m+1−2e(y). Since it exceeds A, we have e(y) < 1/2 − 1/(4m). With repetition every y remains available. Without repetition the unavailable words are the fewer than K previously chosen rows.
+
+**Turning the margin into a short list.** Set h = 2m and q = h², so T = 2q(n+1). Draw T independent advice words from the fixed distribution just described. For one remaining row, charge h+1 per error and h−1 per correct prediction. The expected one-step factor is at most h−1/h. Having at least T/2 errors forces the product to be at least (q−1)^(T/2). By Markov's inequality the chance of this event is at most
+
+```text
+(h−1/h)^T / (q−1)^(T/2) = ((q−1)/q)^(q(n+1)) < 2^−(n+1).
+```
+
+Indeed q^q ≥ (q−1)^q + q(q−1)^(q−1) > 2(q−1)^q. Summing over at most 2^n remaining rows gives probability less than one. Hence a single list of length T succeeds on them all. This argument is only over finite sets. It can equivalently be written with integer weights on lists and without probability measures.
+
+**Numerical checks.** The script in §70 compares the block inequalities by cross multiplication for 0 ≤ n ≤ 128. It also tests the row selection and the stopping margin for all 64 Boolean matrices with two rows and three columns using the artificial z = 1. There were 27 runs with a full row list and 37 with a stopping margin. The finite experiments are separate from the general proof.
+
+### 72. Two ways to allow a candidate to depend on a request
+
+Here the target is the exact advice leaf `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1` from the [streaming reduction](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean#L20). This bypasses §§51–68, which impose stronger sufficient conditions. The two implications below are mathematical arguments with Lean drafts. Neither draft has a compiler verdict. Both use the closure and encoding lemmas from the previously checked [embedding proof](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H2.lean). No previous proof file has been edited.
+
+**A single request per test and polynomial suffices for any fixed finite family.** Suppose V is a finite list of NP languages. For each polynomial-time test f and polynomial p suppose some L in V defeats all length-dependent advice functions of length ≤ p(n). The choice of L may depend on both f and p. Then one member of V defeats all tests with polynomial advice.
+
+Assume instead every member has its own successful test and bound. Merge any two tests f and g by reading the first advice bit and applying the chosen test to the tail and the unchanged input. Prefix an old advice word by true for f or false for g. The bound p+q+1 suffices for either choice. The total test also handles empty advice. Its running time follows from the checked head and tail operations, composition, product and conditional combinators. Induction on V supplies one polynomial-time test and one polynomial covering the whole family. The advice still depends on the member. Apply the single-request assumption to this very test and polynomial to get a contradiction.
+
+The finite-family draft (local file `tools/stream-finite.lean.inc`) defines `answers f p L` and constructs `taggedChoice_time`, `answers_left`, `answers_right`, `merge_answers` and `finite_advice`. In particular the conclusion of the merge lemma is
+
+```lean
+∃ f : W × W → Bool, IsPolyTime f ∧ ∃ p, ∀ L ∈ V, answers f p L
+```
+
+where W is `List Bool`. This quantifier change relies on closure under tagged dispatch. It does not apply directly to scores, which sum over all advice words and change when the advice bound changes.
+
+**An unbounded set of tags with one certificate checker.** Fix a polynomial-time predicate R on ((tag,input),witness) and a polynomial q. Put `pack v x = bitEncode v ++ false :: x`. Its length is N = 3|v|+1+|x|. Let the language for tag v accept x when some witness of length at most q(N) passes R. The following is sufficient for the same advice leaf.
+
+```lean
+∀ f : Test, IsPolyTime f → ∀ b : Polynomial ℕ,
+  ∃ v : W, ∃ n : ℕ, ∀ u : W, u.length ≤ b.eval (3*v.length+1+n) →
+    ∃ x : W, x.length = n ∧ ¬ (f (u,x) = true ↔ accepts R q v x)
+```
+
+Test abbreviates `W × W → Bool`. Here the tag may be chosen after f and b. The tagged draft (local file `tools/stream-tagged.lean.inc`) defines a single language on arbitrary words s using the total `splitField s` operation and witness bound q(|s|). Its verifier is the composition of that parser with R. The parser is specified even on malformed inputs. It recovers exactly (v,x) on a packed input.
+
+If the joined language has a polynomial advice predictor t with advice a(N) and bound p(N), define a new test on (u,x) by splitting u into (v,a) and evaluating t(a,pack v x). For fixed v and n choose u = pack v a(N). Its length is at most p(N)+N. The new test is polynomial time by the parser, pairing, append and composition lemmas. The same test and bound therefore work for every tag, contradicting the displayed property. Charging the full length N is essential. A description that itself lists the answers cannot be treated as cost-free.
+
+**Remaining obstruction.** The finite argument still requires a family that defeats every individual test and bound. The tagged argument still requires a single polynomial-time certificate checker with the displayed resistance property. Neither the finite table construction nor the score experiments supply one. In §71, the second alternative is also possible. A proof that for a fixed NP language every test and polynomial fails the cubic-size vote at some length would give §48 by the repeated-row version. There is no such proof here.
+
+### 73. Resuming the historical checks after the resource pause
+
+At the resumption on 27 December the separate batch marker was absent. The existing desk status returned no current team members. No reservation was obtained. Git, Python, authenticated GitHub CLI, Git Bash, elan and the pinned Lean 4.33.1 were checked again. The parent chain through §56 still matched the historical checkout. The three §68 sources passed the static gate there. These names are local to the historical branch and distinct from the separate upstream remapping.
+
+The corrected [H3 log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.rerun-dec27.log) records the reduction, `intervals`, `over`, `necessary`, `below_threshold`, `exact_threshold` and `OMA.solution`. The [initial error report](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.initial-dec27.log) corresponds to the failures in §69. After the arithmetic corrections Lean accepted all those declarations. The diagnostic harness initially flagged `over` for using **only** `propext`. I changed the local diagnostic to accept a subset of the three permitted dependencies and to keep rejecting any unexpected dependency. This did not change the official checker. The [H2 rerun](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.rerun-dec27.log) accepted the §68 countability proof. Both successful diagnostics used the isolated runner (local file `tools/diagnose-stream.py`).
+
+**What the allocation theorem does and does not change.** On the historical path the §68 H1 condition follows from §51 H1 as well. For any injective numbering, take the language from §51, budget max(2, its code + 1), and the empty exception set for every batch. In the other direction §68 extraction uses the countability and allocation theorems to yield one universal language. This identifies the exact cost of the abstract counterexample construction. It does not establish that the required budget exists for the NP predicates. The open mathematical problem persists.
+
+### 74. Tagged verifier equivalence and a combined finite family
+
+**Isolated results for §72.** The first transfer diagnostic (local file `checks/stream-transfer.initial-dec27.log`) exposed three application mismatches and one missing instance. Expected-type inference treated the partially applied list constructor as the outer function instead of the pair-to-list map. The final test composition likewise tried to use the routed predicate as the original test, then inferred the wrong projection. Giving the argument pair its own type and elaborating each composition in a local `have` before `exact` fixed these errors. The `joined_spec` proof needed `classical` to match the existential decision instance used in the definition. The corrected diagnostic (local file `checks/stream-transfer.isolated-dec27.log`) reports only the standard three dependencies on all twelve named declarations. The 39 diagnostic warnings are in the reused prefix. The finite and tagged proofs themselves elaborated without warnings.
+
+**Reverse direction.** There is now a Lean proof in the tagged section (local file `tools/stream-tagged.lean.inc`) of
+
+```lean
+theorem hardSlices_iff :
+    HardSlices ↔ OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+```
+
+Given a hard NP language with polynomial q and verifier t, ignore the tag and reject witnesses longer than q(|x|) inside the new verifier. The outer bound q(3|v|+1+|x|) may be larger. The inner check prevents new false positives. The proof uses the time bounds for list length, unary polynomial evaluation, numerical comparison and conditional choice. Monotonicity of q keeps all old witnesses available. If any single predictor and polynomial b fit every tag and length, specialize to the empty tag and choose one advice word per length. The resulting bound is b composed with 1+X, contradicting the original resistance to length advice. This establishes equivalence. It does not prove the existence of a resistant checker. The small tests (local file `checks/stream-uniformity-dec27.log`) additionally verified the packing and routing identities on 29,791 input triples of length at most four.
+
+**Combining the two arguments.** The local alternative R3 (local file `reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R3.lean`) is a sibling of the historical R1 and the separately managed R2. It aims at the same advice leaf and does not assume any of the downstream score conditions. The new H2 proof (local file `proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R3.H2.lean`) uses the original embedding source through the bit-reader theorem, keeping the original credits. The builder (local file `tools/build-stream-menu.py`) checks the original source digest before taking this prefix. The new code is in finite dispatch (local file `tools/stream-finite.lean.inc`), tagged verifiers (local file `tools/stream-tagged.lean.inc`) and assembly (local file `tools/stream-compile.lean.inc`). The first static gate rejected the helper definitions `Checker`, `Entry`, `Predictor` and `accepts` in a reduction. They were expanded in H1 and H2. Both files then passed the static gate.
+
+```lean
+def H1 : Prop :=
+  ∃ V : List ((((List Bool × List Bool) × List Bool) → Bool) × Polynomial ℕ), (∀ e ∈ V, IsPolyTime e.1) ∧
+    ∀ f : (List Bool × List Bool → Bool), IsPolyTime f → ∀ b : Polynomial ℕ,
+      ∃ e ∈ V, ∃ v : List Bool, ∃ n : ℕ, ∀ u : List Bool,
+        u.length ≤ b.eval (3*v.length+1+n) →
+        ∃ x : List Bool, x.length = n ∧ ¬ (f (u,x) = true ↔
+            ∃ w : List Bool, w.length ≤ e.2.eval (3*v.length+1+x.length) ∧ e.1 ((v,x),w))
+
+
+def H2 : Prop :=
+  ∀ V : List ((((List Bool × List Bool) × List Bool) → Bool) × Polynomial ℕ), (∀ e ∈ V, IsPolyTime e.1) →
+    ∃ F : List DecisionProblem, (∀ L ∈ F, L ∈ NP) ∧
+      ((∀ L ∈ F, ∃ (t : (List Bool × List Bool → Bool)) (a : ℕ → List Bool) (p : Polynomial ℕ),
+        IsPolyTime t ∧ (∀ n, (a n).length ≤ p.eval n) ∧
+          ∀ x : List Bool, t (a x.length,x) = true ↔ L x = true) →
+      ∃ f : (List Bool × List Bool → Bool), IsPolyTime f ∧ ∃ b : Polynomial ℕ,
+        ∀ e ∈ V, ∀ v : List Bool, ∀ n : ℕ, ∃ u : List Bool,
+          u.length ≤ b.eval (3*v.length+1+n) ∧
+          ∀ x : List Bool, x.length = n → (f (u,x) = true ↔
+            ∃ w : List Bool, w.length ≤ e.2.eval (3*v.length+1+x.length) ∧ e.1 ((v,x),w)))
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+```
+
+Map each checker in V to the language obtained by parsing its tag and input before checking a certificate. The new list F is finite and consists entirely of NP languages. If each has its own exact advice decider, `merge_answers` gives one common polynomial-time test t with one polynomial p. The advice may still depend on the member of F. Applying the routing construction to t gives a predictor for all entries and tags with common bound p+X. The extra X accounts for the whole tag field. This contradicts H1. The argument uses one failing request at a time, without a common score or batch. It still needs a list V for which no predictor with a polynomial bound can cover all the tagged inputs.
+
+### 75. Exact declarations for the two advice arguments
+
+These signatures use the notation of the local R3 proof (local file `proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R3.H2.lean`). W abbreviates a bit list. Test takes an advice word and an input. Check takes a tag, an input and a certificate. The finite merge chooses separate advice for different languages even after it fixes the predictor and the polynomial. The tagged transfer may also use different advice for different tags. Neither argument asserts an efficient algorithm for finding the advice.
+
+**Finite family in `OpenMaths.Embedding`**
+
+```lean
+lemma taggedChoice_time {f g : W × W → Bool} (hf : IsPolyTime f) (hg : IsPolyTime g) :
+    IsPolyTime (taggedChoice f g)
+
+lemma answers_left {L : DecisionProblem} {f : W × W → Bool} {p : Polynomial ℕ}
+    (ok : answers f p L) (g : W × W → Bool) (q : Polynomial ℕ) :
+    answers (taggedChoice f g) (p + q + 1) L
+
+lemma answers_right {L : DecisionProblem} {g : W × W → Bool} {q : Polynomial ℕ}
+    (ok : answers g q L) (f : W × W → Bool) (p : Polynomial ℕ) :
+    answers (taggedChoice f g) (p + q + 1) L
+
+lemma merge_answers (V : List DecisionProblem)
+    (easy : ∀ L ∈ V, ∃ f : W × W → Bool, IsPolyTime f ∧ ∃ p, answers f p L) :
+    ∃ f : W × W → Bool, IsPolyTime f ∧ ∃ p, ∀ L ∈ V, answers f p L
+
+theorem finite_advice (V : List DecisionProblem) (mem : ∀ L ∈ V, L ∈ NP)
+    (single : ∀ f : W × W → Bool, IsPolyTime f → ∀ p : Polynomial ℕ,
+      ∃ L ∈ V, ∀ a : ℕ → W, (∀ n, (a n).length ≤ p.eval n) →
+        ∃ x : W, f (a x.length,x) ≠ L x) :
+    OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+```
+
+**Tagged transfer in `OpenMaths.TaggedSlices`**
+
+```lean
+lemma unpack (v x : W) : splitField (pack v x) = (v,x)
+
+lemma pack_size (v x : W) : (pack v x).length = 3 * v.length + 1 + x.length
+
+lemma pack_time : IsPolyTime (fun t : W × W => pack t.1 t.2)
+
+lemma route_time (t : Test) (ht : IsPolyTime t) : IsPolyTime (route t)
+
+lemma route_pack (t : Test) (v a x : W) : route t (pack v a,x) = t (a,pack v x)
+
+lemma joined_spec (R : Check) (q : Polynomial ℕ) (x : W) :
+    joined R q x = true ↔ ∃ w : W, w.length ≤ q.eval x.length ∧ R (splitField x,w)
+
+lemma joined_np (R : Check) (hR : IsPolyTime R) (q : Polynomial ℕ) :
+    joined R q ∈ NP
+
+lemma joined_pack (R : Check) (q : Polynomial ℕ) (v x : W) :
+    joined R q (pack v x) = true ↔ accepts R q v x
+
+lemma transfer (R : Check) (q : Polynomial ℕ) (t : Test) (ht : IsPolyTime t)
+    (a : ℕ → W) (p : Polynomial ℕ) (small : ∀ n, (a n).length ≤ p.eval n)
+    (ok : ∀ x, t (a x.length,x) = true ↔ joined R q x = true) :
+    ∃ f : Test, IsPolyTime f ∧ ∃ b : Polynomial ℕ,
+      ∀ v : W, ∀ n : ℕ, ∃ u : W, u.length ≤ b.eval (3*v.length+1+n) ∧
+        ∀ x : W, x.length = n → (f (u,x) = true ↔ accepts R q v x)
+
+theorem to_streaming_advice (h : HardSlices) :
+    OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+
+lemma guarded_time (t : Test) (ht : IsPolyTime t) (q : Polynomial ℕ) :
+    IsPolyTime (guarded t q)
+
+lemma guarded_spec (t : Test) (q : Polynomial ℕ) (v x : W) :
+    accepts (guarded t q) q v x ↔
+      ∃ w : W, w.length ≤ q.eval x.length ∧ t (x,w) = true
+
+theorem of_streaming_advice (h : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1) :
+    HardSlices
+
+theorem hardSlices_iff :
+    HardSlices ↔ OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+```
+
+**Application to the local R3.H2 target**
+
+```lean
+theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R3.H2
+```
+
+### 76. Official checks on the historical branch
+
+The [§68 reduction verdict](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) is **accepted**. The [timing report](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) records 855.16 s on imports, 966.39 s in Lean and 1,835.03 s overall. The guard passed. The dependency output for `main` contains only `propext`, `Classical.choice`, and `Quot.sound`. This certifies the implication, with its H1, H2 and H3 still required.
+
+The [first H3 attempt](checks/history/before-20261227-175225-024/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) returned a checker fault. The [timing log](checks/history/before-20261227-175225-024/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) reports 1,202.29 s building the import, reaching the 1,200 s build timeout before the candidate was checked. The recovery was to run the workspace `prepare` wrapper on the §68 parent. The [prebuild](checks/prebuild-R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) completed successfully with 8,996 jobs. The official rerun kept the submitted-to-checker source unchanged. No remote submission was made.
+
+### 77. Full-import parser mismatch on the allocation child
+
+The checker left a [full verdict](checks/history/paused-20261227-184153/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) for H3 dated 18:41 EAT on 27 December. It was recovered on resumption. The summary said `timeout: over 30 minutes`, but the compiler log also showed a parse error at line 43. In the official import environment `over` is a token and the parser expected an identifier. The bare lemma name and its uses at lines 57 and 95 accounted for the subsequent parser and unresolved-goal messages. The minimal §69 diagnostic did not load that notation.
+
+The [earlier source](checks/history/paused-20261227-184153/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) was preserved before replacing the identifier and its three uses by `budget_lt_product_iff`. The statement in §70 now reflects this spelling. The proof terms and mathematical content are unchanged. The official static gate accepted the revised file. An isolated success by itself cannot settle this import issue.
+
+### 78. Combined verifier proof and verification checkpoint
+
+On 27 December the combined isolated run (local file `checks/stream-menu.isolated-dec27.log`) passed against the historical R2.H3.R2 advice definition. This adds the actual R3 reduction (local file `reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R3.lean`) and R3.H2 assembly (local file `proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R3.H2.lean`) to the two separate transfer arguments checked in §74. Lean reported only `propext`, `Classical.choice` and `Quot.sound` for each of the following four declarations.
+
+```text
+OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R3.main
+OpenMaths.Embedding.merge_answers
+OpenMaths.TaggedSlices.hardSlices_iff
+OMA.solution
+```
+
+The command was `python -X utf8 tools/diagnose-stream.py Menu`. The generated module's SHA-256 was `984ba187698165cdb6e8f68106128ceeaf1eca002337b9f632d8ff76ad056b4f`. The combined run elaborated the implication and the second child in the same module. It cannot certify either file under the official import environment.
+
+**Current dependency graph.** Both approaches below target the advice premise of R2.H3.R2. Solving either would suffice with the other proved children of that parent.
+
+```text
+R2.H3.R2.H1                       open
+├─ historical R1 subtree          conditional, §§55 and 67
+│  └─ §68 main                    official acceptance
+│     ├─ H1  budget existence     open
+│     ├─ H2  countability         isolated pass
+│     └─ H3  allocation           old name rejected, see §77
+└─ local R3 main                  isolated pass
+   ├─ H1  resistant family        open
+   └─ H2  advice transfer         isolated pass
+```
+
+The tagged proof supplies a fixed NP language for each certificate checker. Its equivalence in §74 explains the limit of the construction. A fixed verifier and an arbitrary tag can express the original problem. To settle R3.H1, a family of checkers must still resist **every** polynomial-time predictor with every polynomial advice bound after the full tag cost has been charged. The §70 example and §71 argument do not supply such a family.
+
+### 79. Public tree and the counting namespace, 27 December 2026
+
+The [pinned revision](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb) was main by both the GitHub commits API and Git ls-remote. Both it and ae9790b275f46bcf980db0120611d4fb79b98195 were fetched. A Git diff for this problem's proofs and reductions between those two commits is empty. The [wiki](https://wiki.lefttosolve.com/api/problem/ComplexityTheory.P_ne_NP) reported 335 files and 7006 declarations. Its returned files array has only 100 entries. All 100 are present in Git. Absence in that array is inconclusive.
+
+Write S for R2.H3.R2. The public S.H1.R1 belongs to @Zauberio. It uses the closure of the extension predicate (H1) and the greedy verifier (H2) with a bounded second-level hierarchy separation (H3). The two public child proofs by @Zauberio name exactly those two closure predicates. Neither implies H3. The two other public proof files target S.H2 and S.H3 of @gearashi's reduction directly. Both individual Left to Solve pages said settled on main with credit being recorded. These are different implementations from our historical embedding and replay. The source audit below and new local compiler results are separate evidence.
+
+The [pending index](https://lefttosolve.com/api/pending) at 19:02:33 UTC and the submission queue each returned an empty earliest map for three batches covering 48 paths using by=cupidiky. This filter excludes our own submissions. A first query without by gave HTTP 400. The broad tokenized GitHub search returned thousands of unrelated records and was stopped. The [open PR](https://github.com/lefttosolve2/open-math-agents/pull/334500) was inspected separately at head 489f77e329d5208c3d4a1af010fc0b93cf4d8408. Availability is advisory. No reservation or external edit was made.
+
+**Migration.** Local S.H1.R2 is a shorter, separately drafted route starting at short votes. S.H1.R3 is the tagged verifier route. S.H1.R4 now denotes the full counting argument of the former local S.H1.R1. Only the first conflicting prefix changes. The [source map](research/41d1bcab/counting-map.json) records both hashes for seven reductions and nine step files, including the rank drafts. [The migration](tools/migrate-counting.py) checked the original checker copies, target names, imports, namespace declarations, prohibited tokens and exact reversibility. It printed `Checked 16 reversible source mappings and corresponding checker copies.` These are source checks. No old verdict transfers to a changed input.
+
+**PR review.** Four of six paths already exist on main. Drop S.H2 and S.H3 from any replacement. The two paths S.H1.R1 and S.H1.R1.H2 now mean different propositions. The remaining two names S.H1.R1.H1.R1 and its H2 sit below an already proved extension predicate. Move all four counting files together to the corresponding R4 paths and refresh imports, namespaces, target types and checks against main before considering any replacement. No PR was changed. Earlier sections use R1 historically for the counting argument unless explicitly marked public.
+
+### 80. Active route and verification procedure
+
+[Appendix D](#appendix-d-active-counting-route) gives all seven new main signatures and their exact H definitions in dependency order. Starting from the nonuniform advice lower bound S.H1, the R4 route asks successively for a counting bound, a bound using examples, a short-vote bound, weighted error, a score comparison, a finite verifier family, and finally a uniform description budget. Nine auxiliary step files cover the remaining children. In the last H1, the injective numbering comes first. One d ≥ 2 must suffice for every sequence of K requests, where K is the sum of floor(d/(i+1)) for i < d. After seeing that sequence one can choose an NP language G and a finite exception set E. Their cost (code G + 1)(|E| + 1) must be at most d, and every unexcepted request must pass the finite score test. This quantifier order rules out choosing the budget after the batch. Finite feasibility from §63 does not give the required bound.
+
+[Current inventory](research/41d1bcab/git-tree.json) and [cross-check](research/41d1bcab/cross-check.json) record the Git blob IDs, 100 visible wiki entries, PR source identities and both queue checks. Appendix A was regenerated by following tracked Git paths only. No tracked file was unreachable. Git contains 142 reductions and 193 proof files. The wiki's separate progress counts were 156 open and 191 solved, with the root marked open. These counts refer to different units.
+
+[The source audit](tools/audit-current.py) ran the pinned project's own linter for all 16 migrated inputs, S, the Karp–Lipton reduction and the four public proofs. The first attempt using Python isolation without explicit UTF-8 stopped printing Unicode after nine successes. Using `python -X utf8 -I` fixed that output error. Final output was `335 Git paths. 22 / 22 lint passes. Lean not run.` [Results](research/41d1bcab/lint.json) include each exact parent projection. The public closures can be used in S.main and S.H1.R1.main at their stated positions. They do not discharge any R4 child. No public solution text was substituted into our own decoder, sampling or finite verifier files.
+
+Use [check-counting.ps1](tools/check-counting.ps1) with `list` to inspect the 16 hashes and their reports, `prepare` for the complete dependency build, or `next` for one official check in dependency order. The wrapper selects the separate pinned checkout and the same formal-conjectures commit after verifying its identity. Current and historical runs share the compilation cache, so run them sequentially. The final audit is `python tools/audit-local.py --current`. A successful preparation or linter pass does not confer an official verdict.
+
+### 81. Allocation verdict and archival boundary
+
+The historical §68 allocation child [H3](history/counting-r1/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) was [accepted](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) with zero warnings after renaming the reserved identifier (§77). Its [log](checks/R2.H3.R2.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) reports `lint=1.16 prepare=4.13 stage=12.49 build=963.32 lean=1094.76 audit=1.93 total=2077.79` and `ACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound`. The wrapper was edited during this run. After that verdict Bash reported an unexpected closing parenthesis on line 60 and the wrapper returned 1. A fresh syntax check of the saved wrapper passed. The original verdict, guard, dependencies and input hash passed the historical audit both before and after archiving the files. This records a historical kernel acceptance with a wrapper error. R4 still needs its own check.
+
+All 16 original inputs are now under [history/counting-r1](history/counting-r1), with unchanged bytes in the original checker checkout and unchanged report paths. The historical links point to the archived copies. Rechecking the old root and allocation child returned `2/2 saved results verified`. The active sources are R4 only for counting. Existing R2 and R3 alternatives were left intact. All relative manuscript links resolved at this checkpoint.
+
+At 22:29 EAT the [current build](checks/41d1bcab/prepare-20261227-222916.log) staged the deepest R4 reduction. Merged lint returned true with no errors for all seven migrated reductions and both public parents. The build uses the unmodified pinned project checker and a single Lean worker.
+
+### 82. Successful build of all seven R4 reductions
+
+At 23:17 EAT on 27 December 2026, `./tools/check-counting.ps1 prepare` finished with exit code 0. The [build log](checks/41d1bcab/prepare-20261227-222916.log) ends with `Build completed successfully (8996 jobs).` Lake replayed the two public parents and compiled the seven migrated reductions from the shallowest to the deepest in 582, 121, 115, 114, 497, 349 and 370 seconds respectively. All seven module outputs were present. The log contains 74 copyright-header warnings and eight missing module docstring warnings including repeated diagnostics. There were no errors.
+
+This checks the seven conditional main proofs against their imports. It does not apply the nine auxiliary proofs or supply the final H1. The separate project checker must still verify each input's target and permitted dependencies. The first such check started with S.H1.R4.
+
+### 83. Official checks of migrated files
+
+The following results apply only to the new R4 inputs. Times are seconds reported by the project checker. Appendix D contains the exact targets. The original proof strategies, tactics and earlier failed attempts are in §§43–78. File changes are limited to the first conflicting ID and its Lean namespace.
+
+| Target | Verdict | Total | Compiler and guard output |
+| --- | --- | ---: | --- |
+| [R2.H3.R2.H1.R4](checks/41d1bcab/R2.H3.R2.H1.R4.json) | accepted | 1572.21 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.log) |
+| [R2.H3.R2.H1.R4.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H2.json) | accepted | 1253.02 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.json) | accepted | 1686.01 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H2.json) | accepted | 1080.61 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.json) | accepted | 1283.52 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H2.json) | accepted | 1103.62 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.json) | accepted | 2280.48 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2.json) | accepted | 1141.95 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.json) | accepted | 1367.75 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) | accepted | 1150.30 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) | accepted | 1178.99 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) | accepted | 1253.93 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) | accepted | 1161.91 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) | accepted | 1124.00 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) | accepted | 1094.81 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) |
+| [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) | accepted | 1162.85 | [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) |
+
+Official acceptances recorded for 16/16 migrated inputs. A successful main theorem has exactly the premises printed in Appendix D. The last description-budget H1 is still open.
+
+### 84. Allowance checkpoint on 28 December 2026
+
+Research paused when the five-hour window reached 19% remaining. A single active device reminder in this chat is set for **04:44 EAT on 28 December 2026**. Recheck the allowance before doing any work. No Lake or Lean process remained at 01:44 EAT.
+
+All seven migrated reductions built successfully. The first four have separate accepted verdicts and passed the saved-result audit. The [fifth attempt](checks/41d1bcab/history/before-20261228-013414-271/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.json) was a checker **fault** after 1203.75 seconds in the 1200-second import build step, 1220.87 seconds total. No Lean proof diagnostic was produced. A retry was interrupted for the allowance pause. The archived fault remains the latest complete report for this step. No acceptance is inferred from the interrupted run.
+
+Resume with `./tools/check-counting.ps1 next` on the fifth file and check each result against the new input hashes and pinned 41d1bcab checkout. Update §83 without deleting later entries. After all 16 pass, audit them together. The user authorized committing and pushing the verified migration and supporting records to cupidiky/OpenMaths only after those checks. Inspect the remote branch and staged changes first, exclude unrelated and scratch work, push without force and verify the remote commit. No commit or push has yet been made. Continue the final Appendix D H1 after verification.
+
+### 85. Resumed verification after the reset
+
+The rescheduled check-in ran on 28 December at 02:45 EAT after the allowance reset. The [verification script](tools/audit-local.py) now checks the full checker HEAD, tracked checker changes, the formal-conjectures revision, the exact list of 16 files, both migrated input copies and all 16 historical hashes before accepting a saved report. It printed `Verified 16 source pairs, checker 41d1bcab644d6c4e55896fe5f5b63046b409dfcb, formal-conjectures 9097e2f90e66d2f6244209cb1c07f7120d17ec53` and `4/4 saved results verified` on the four prior acceptances. Two historical inputs use CRLF line endings. The corresponding R4 files preserve those bytes outside the namespace change. Repository attributes now prevent automatic line-ending conversion of the archive, the migrated Lean inputs and their evidence. The fifth attempt uses the original checker and its unchanged time limits.
+
+### 86. Final audit of the migration
+
+On 28 December 2026 the fifth check succeeded on unchanged inputs after the reset. It used 674.01 seconds for the dependency build and 632.09 seconds for Lean. All subsequent checks succeeded. The [final audit](checks/41d1bcab/audit.log) printed `16/16 saved results verified`. Each result names the expected theorem, import, target and source, contains an accepting guard report, and lists only `propext`, `Classical.choice` and `Quot.sound`. The 22 warnings consist of 16 unused simplifier arguments, three suggestions to simplify tactic sequencing and three repeated module docstrings. None is an unresolved proof obligation.
+
+The seven conditional main theorems and nine step proofs together leave one premise in this particular subtree. In tracing it, the checker JSON's hypotheses list contains **statements**, so the child names must be reconstructed by position, starting with H1. A first diagnostic using statements as names gave spurious nodes. The [audit](tools/audit-local.py) now tests the arity, the attached step proofs and the unique remaining child. Its result is [`ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L16). This is a conditional chain to S.H1. No unconditional proof of S.H1 or the root follows from the 16 files.
+
+For reproduction, the pinned checker checkout under `.local/current` contains the public tools, data/catalog.json, data/statements.json, data/placeholders.json and this problem's reduction files, along with the public proofs used for source comparison. The formal-conjectures checkout and its build cache remain under `.oma-upstream/.oma/formal-conjectures`. With those checkouts and the local Lean toolchain available, `python tools/migrate-counting.py` reconstructs checker copies from the archive and verifies round trips. The [official wrapper](tools/check-local.ps1) accepts `-Current -Steps` with one or more relative IDs for fresh checks. The [saved-result audit](tools/audit-local.py) takes `--current`. Unpublished R2 and R3 experiments are independent of the R4 inputs.
+
 ## Appendix A. Reduction inventory
 
-Snapshot [`0ef96307bebb`](https://github.com/lefttosolve2/open-math-agents/tree/0ef96307bebb118f2886696a0620199afdf0c5dc). Each linked route contains the precise definitions of its children and the conditional main theorem. A row requires all its children. Sibling reductions of one goal are alternatives. The columns reflect file presence, without asserting acceptance or transitive closure. The index checks R1 through R50 at each node in the local problem checkout. It excludes local additions in both the proof and reduction directories.
+Snapshot [`41d1bcab644d`](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). Each linked route contains the precise definitions of its children and the conditional main theorem. A row requires all its children. Sibling reductions of one goal are alternatives. The columns reflect file presence, without asserting acceptance or transitive closure. The index follows every tracked reduction in the pinned Git tree. It excludes local additions in both the proof and reduction directories.
 
-Found 64 reductions and 61 direct proof files.
+Found 142 reductions and 193 direct proof files.
 
 | Reduction | Proof file present | Further reductions only | No local proof or reduction |
 | --- | --- | --- | --- |
-| [R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H1.lean) | H2 | — |
-| [R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H2.lean) | H3 | — |
-| [R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R3.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R3.H2.lean) | H3 | — |
-| [R4](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H2.lean) | H1 | — |
-| [R5](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R5.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R5.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R5.H2.lean) | H3 | — |
-| [R6](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R6.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R6.H1.lean) | H2 | — |
-| [R7](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R7.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R7.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R7.H2.lean) | — | H3 |
-| [R9](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R9.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R9.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R9.H2.lean) | — | H3 |
-| [R11](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R11.lean) | [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R11.H3.lean) | — | H1, H2 |
-| [R12](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R12.lean) | — | — | H1, H2, H3 |
-| [R13](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R13.lean) | — | — | H1, H2, H3 |
-| [R15](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R15.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R15.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R15.H3.lean) | — | H1, H4 |
-| [R16](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R16.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R16.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R16.H2.lean) | — | H3 |
-| [R17](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R17.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R17.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R17.H3.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R17.H4.lean) | — | H1 |
-| [R18](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R18.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R18.H1.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R18.H3.lean) | — | H2, H4 |
-| [R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H1.lean) | H2 | — |
-| [R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H1.lean) | H2 | — |
-| [R1.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H3.lean) | H1 | — |
-| [R2.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H1.lean) | H2 | — |
-| [R2.H3.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean) | — | — | H1, H2, H3 |
-| [R2.H3.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H3.lean) | H1 | — |
-| [R2.H3.R4](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.lean) | — | H1 | H2 |
-| [R3.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R3.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R3.H2.R1.H1.lean) | — | H2 |
-| [R3.H3.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R3.H3.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R3.H3.R2.H2.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R3.H3.R2.H4.lean) | — | H1, H3 |
-| [R4.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R1.H1.lean) | H2 | — |
-| [R4.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H2.lean) | H1 | — |
-| [R4.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R3.H2.lean) | — | H1 |
-| [R4.H1.R4](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H1.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H3.lean) | H2 | — |
-| [R5.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R5.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R5.H3.R1.H1.lean) | — | H2 |
-| [R6.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R6.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R6.H2.R1.H1.lean) | H2 | — |
-| [R1.H2.R1.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R3.lean) | — | — | H1, H2, H3 |
-| [R1.H2.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H1.lean) | H2 | — |
-| [R1.H2.R2.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.lean) | — | — | H1, H2, H3 |
-| [R1.H2.R3.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R2.lean) | — | H1 | H2 |
-| [R1.H2.R3.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.lean) | — | H1 | H2 |
-| [R2.H3.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.H1.lean) | — | H2 |
-| [R2.H3.R3.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H1.lean) | H2 | — |
-| [R2.H3.R3.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R2.lean) | — | H1 | H2 |
-| [R2.H3.R4.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H2.lean) | H1 | — |
-| [R4.H1.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R1.H2.R2.lean) | — | — | H1, H2, H3 |
-| [R4.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H1.lean) | H2 | — |
-| [R4.H1.R2.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H1.lean) | H2 | — |
-| [R4.H1.R4.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H2.lean) | H1 | — |
-| [R4.H1.R4.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R3.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R3.H2.lean) | — | H3 |
-| [R6.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.H1.lean) | H2 | — |
-| [R1.H2.R2.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1.lean) | H2 | — |
-| [R1.H2.R3.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R2.H1.R1.lean) | — | — | H1, H2 |
-| [R1.H2.R3.H1.R3.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R1.lean) | — | — | H1, H2, H3 |
-| [R2.H3.R3.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R1.H2.lean) | — | H3 |
-| [R2.H3.R3.H1.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R2.H1.lean) | — | H2 |
-| [R2.H3.R3.H1.R1.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R3.lean) | — | — | H1, H2, H3 |
-| [R2.H3.R3.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R2.H1.R1.lean) | — | — | H1, H2 |
-| [R2.H3.R4.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.lean) | — | H2 | H1 |
-| [R4.H1.R2.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.lean) | — | H2 | H1 |
-| [R4.H1.R2.H1.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.H1.lean) | H2 | — |
-| [R4.H1.R4.H2.R2.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R2.H1.lean) | — | H2 |
-| [R4.H1.R4.H2.R2.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R3.lean) | — | — | H1, H2 |
-| [R6.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.H2.R1.H1.lean) | — | H2 |
-| [R1.H2.R2.H2.R1.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1.R1.H2.lean) | — | H1 |
-| [R1.H2.R2.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.lean) | H2 | — |
-| [R2.H3.R4.H1.R1.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H2.R1.lean) | — | — | H1, H2, H3, H4 |
-| [R4.H1.R2.H1.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.lean) | — | — | H1, H2, H3, H4 |
-| [R4.H1.R2.H1.R2.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.H2.R1.lean) | — | — | H1, H2, H3 |
-| [R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean) | — | H3 |
+| [R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H1.lean) | H2 | — |
+| [R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H2.lean) | H3 | — |
+| [R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R3.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R3.H2.lean) | H3 | — |
+| [R4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H2.lean) | H1 | — |
+| [R5](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R5.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R5.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R5.H2.lean) | H3 | — |
+| [R6](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R6.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R6.H1.lean) | H2 | — |
+| [R7](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R7.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R7.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R7.H2.lean) | — | H3 |
+| [R8](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R8.lean) | — | — | H1, H2 |
+| [R9](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R9.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R9.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R9.H2.lean) | H3 | — |
+| [R11](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R11.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R11.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R11.H3.lean) | H1 | — |
+| [R12](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R12.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H3.lean) | H1 | — |
+| [R13](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H3.lean) | H1 | — |
+| [R15](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R15.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R15.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R15.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R15.H3.lean) | H4 | — |
+| [R16](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R16.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H2.lean) | H3 | — |
+| [R17](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R17.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R17.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R17.H3.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R17.H4.lean) | H1 | — |
+| [R18](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R18.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H3.lean) | H4 | — |
+| [R20](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R20.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R20.H1.lean) | — | H2 |
+| [R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H1.lean) | H2 | — |
+| [R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H1.lean) | H2 | — |
+| [R1.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H3.lean) | H1 | — |
+| [R2.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H1.lean) | H2 | — |
+| [R2.H3.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H3.lean) | H1 | — |
+| [R2.H3.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H3.lean) | H1 | — |
+| [R2.H3.R4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H2.lean) | H1 | — |
+| [R3.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R3.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R3.H2.R1.H1.lean) | — | H2 |
+| [R3.H3.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R3.H3.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R3.H3.R2.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R3.H3.R2.H3.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R3.H3.R2.H4.lean) | — | H1 |
+| [R4.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R1.H1.lean) | H2 | — |
+| [R4.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H2.lean) | H1 | — |
+| [R4.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R3.H2.lean) | — | H1 |
+| [R4.H1.R4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H1.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H3.lean) | H2 | — |
+| [R5.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R5.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R5.H3.R1.H1.lean) | H2 | — |
+| [R6.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R6.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R6.H2.R1.H1.lean) | H2 | — |
+| [R9.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R9.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R9.H3.R1.H1.lean) | H2 | — |
+| [R11.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R11.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R11.H1.R1.H2.lean) | H1 | — |
+| [R12.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R12.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H1.R1.H1.lean) | H2 | — |
+| [R12.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R12.H1.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H1.R2.H1.lean) | H2 | — |
+| [R12.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R12.H1.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H1.R3.H1.lean) | — | H2 |
+| [R13.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H2.lean) | H3 | — |
+| [R15.H4.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R15.H4.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R15.H4.R1.H1.lean) | H2 | — |
+| [R16.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R16.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H3.lean) | H4 | — |
+| [R17.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R17.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R17.H1.R1.H1.lean) | H2 | — |
+| [R18.H4.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R18.H4.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R1.H1.lean) | H2 | — |
+| [R18.H4.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R18.H4.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R2.H1.lean) | H2 | — |
+| [R1.H2.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R2.H2.lean) | — | H1 |
+| [R1.H2.R1.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R3.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R3.H3.lean) | H1 | — |
+| [R1.H2.R1.H2.R4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R4.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R4.H1.lean) | — | H2 |
+| [R1.H2.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H1.lean) | H2 | — |
+| [R1.H2.R2.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R2.H3.lean) | — | H1 |
+| [R1.H2.R2.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R3.H1.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R3.H3.lean) | — | H2 |
+| [R1.H2.R3.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R1.H3.lean) | H1 | — |
+| [R1.H2.R3.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R2.H2.lean) | H1 | — |
+| [R1.H2.R3.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H2.lean) | H1 | — |
+| [R2.H3.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.H1.lean) | H2 | — |
+| [R2.H3.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R2.H1.lean) | — | H2 |
+| [R2.H3.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.H2.lean) | — | H3 |
+| [R2.H3.R3.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H1.lean) | H2 | — |
+| [R2.H3.R3.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R2.H2.lean) | H1 | — |
+| [R2.H3.R4.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H2.lean) | H1 | — |
+| [R2.H3.R4.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H1.lean) | H2 | — |
+| [R2.H3.R4.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H2.lean) | H3 | — |
+| [R4.H1.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R1.H2.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R1.H2.R2.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R1.H2.R2.H3.lean) | — | H1 |
+| [R4.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H1.lean) | H2 | — |
+| [R4.H1.R2.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H1.lean) | H2 | — |
+| [R4.H1.R4.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R1.H2.lean) | H1 | — |
+| [R4.H1.R4.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H2.lean) | H1 | — |
+| [R4.H1.R4.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R3.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R3.H2.lean) | — | H3 |
+| [R5.H3.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R5.H3.R1.H2.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R5.H3.R1.H2.R1.H2.lean) | — | H1 |
+| [R6.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.H1.lean) | H2 | — |
+| [R9.H3.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R9.H3.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R9.H3.R1.H2.R1.H1.lean) | H2 | — |
+| [R11.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R11.H1.R1.H1.R1.lean) | — | — | H1, H2 |
+| [R12.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R12.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H1.R1.H2.R1.H1.lean) | — | H2 |
+| [R12.H1.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R12.H1.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R12.H1.R2.H2.R1.H1.lean) | — | H2 |
+| [R13.H1.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H2.lean) | H3 | — |
+| [R15.H4.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R15.H4.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R15.H4.R1.H2.R1.H1.lean) | — | H2 |
+| [R16.H3.R1.H4.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R16.H3.R1.H4.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H4.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H4.R1.H2.lean) | H3 | — |
+| [R17.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R17.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R17.H1.R1.H2.R1.H1.lean) | — | H2 |
+| [R18.H4.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R18.H4.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R1.H2.R1.H1.lean) | — | H2 |
+| [R18.H4.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R18.H4.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R2.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R2.H2.R1.H2.lean) | H3 | — |
+| [R1.H2.R1.H2.R3.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R3.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R1.H2.R3.H1.R1.H2.lean) | — | H1 |
+| [R1.H2.R2.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1.lean) | H2 | — |
+| [R1.H2.R3.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R1.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R1.H1.R1.H2.lean) | — | H1 |
+| [R1.H2.R3.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R2.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R2.H1.R1.H2.lean) | — | H1 |
+| [R1.H2.R3.H1.R3.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R1.H3.lean) | H1 | — |
+| [R1.H2.R3.H1.R3.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H3.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H4.lean) | H1 | — |
+| [R2.H3.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R1.H2.R1.H2.R1.H2.lean) | — | H3 |
+| [R2.H3.R3.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R1.H2.lean) | — | H3 |
+| [R2.H3.R3.H1.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R2.H1.lean) | — | H2 |
+| [R2.H3.R3.H1.R1.H2.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R3.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R1.H2.R3.H2.lean) | — | H3 |
+| [R2.H3.R3.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R2.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R3.H1.R2.H1.R1.H2.lean) | — | H1 |
+| [R2.H3.R4.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.lean) | — | H1, H2 | — |
+| [R2.H3.R4.H1.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H2.R1.H2.lean) | H3 | — |
+| [R2.H3.R4.H1.R3.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H3.R1.H2.lean) | H3 | — |
+| [R4.H1.R2.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H1.lean) | H2 | — |
+| [R4.H1.R2.H1.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.H1.lean) | H2 | — |
+| [R4.H1.R4.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R1.H1.R1.lean) | [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R1.H1.R1.H3.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R1.H1.R1.H4.lean) | — | H1, H2 |
+| [R4.H1.R4.H2.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R1.H2.lean) | H3 | — |
+| [R4.H1.R4.H2.R2.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R2.H1.lean) | — | H2 |
+| [R4.H1.R4.H2.R2.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R3.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R3.H1.lean) | — | H2 |
+| [R6.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R6.H2.R1.H2.R1.H2.R1.H1.lean) | — | H2 |
+| [R9.H3.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R9.H3.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R9.H3.R1.H2.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R9.H3.R1.H2.R1.H2.R1.H2.lean) | — | H3 |
+| [R13.H1.R1.H3.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H2.lean) | H3 | — |
+| [R16.H3.R1.H4.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R16.H3.R1.H4.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H4.R1.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R16.H3.R1.H4.R1.H3.R1.H2.lean) | — | H3 |
+| [R18.H4.R2.H2.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R18.H4.R2.H2.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R2.H2.R1.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R18.H4.R2.H2.R1.H3.R1.H2.lean) | — | H3 |
+| [R1.H2.R2.H2.R1.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H1.R1.H2.lean) | — | H1 |
+| [R1.H2.R2.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H1.lean) | H2 | — |
+| [R1.H2.R3.H1.R3.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R1.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R1.H1.R1.H2.lean) | — | H1 |
+| [R1.H2.R3.H1.R3.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R1.H3.lean) | — | H1 |
+| [R1.H2.R3.H1.R3.H1.R2.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R2.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R2.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R2.H3.lean) | — | H1 |
+| [R1.H2.R3.H1.R3.H1.R2.H1.R3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R3.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R3.H1.R3.H1.R2.H1.R3.H2.lean) | — | H1 |
+| [R2.H3.R4.H1.R1.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H1.R1.H2.lean) | — | H3 |
+| [R2.H3.R4.H1.R1.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H2.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H2.R1.H3.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R1.H1.R1.H2.R1.H4.lean) | — | — |
+| [R2.H3.R4.H1.R2.H2.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H2.R1.H3.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H2.R1.H3.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R2.H2.R1.H3.R1.H3.lean) | — | H1 |
+| [R2.H3.R4.H1.R3.H3.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H3.R1.H3.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H3.R1.H3.R1.H2.lean), [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R2.H3.R4.H1.R3.H3.R1.H3.R1.H3.lean) | — | H1 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H1.lean), [H4](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H4.lean) | H2, H3 | — |
+| [R4.H1.R2.H1.R2.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R2.H2.R1.H2.R1.H2.lean) | — | H3 |
+| [R4.H1.R4.H2.R2.H1.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R1.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R4.H2.R2.H1.R1.H3.R1.H2.lean) | — | H3 |
+| [R13.H1.R1.H3.R1.H3.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H2.lean) | H3 | — |
+| [R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H2.lean) | H3 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.lean) | H1, H3 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H3.R1.lean) | [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H3.R1.H2.lean) | — | H1 |
+| [R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H1.lean) | H2 | — |
+| [R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R1.H2.R2.H2.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.lean) | — | H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R1.lean) | — | — | H1, H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.lean) | — | H1, H2 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H2.R1.lean) | — | — | H1, H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.lean) | — | H1, H2 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean) | [H3](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H3.R1.H2.R1.H3.lean) | — | H1, H2 |
+| [R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H1.lean) | H2 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.lean) | — | H1, H2 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.lean) | — | H1, H2 | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H1.R1.lean) | — | — | H1, H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H3.R1.H2.R1.lean) | — | — | H1, H2 |
+| [R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H2.R1.lean) | — | H1 | H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H1.R1.H2.lean) | — | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H2.lean) | — | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H2.lean) | — | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H2.lean) | — | — |
+| [R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H2.R1.H1.R1.lean) | [H1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H2.R1.H1.R1.H1.lean), [H2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/proofs/ComplexityTheory.P_ne_NP.R13.H1.R1.H3.R1.H3.R1.H3.R1.H3.R1.H2.R2.H2.R1.H1.R1.H2.lean) | — | — |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H1.R1.H1.R1.lean) | — | — | H1, H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H1.R1.H2.R1.H1.R1.lean) | — | — | H1, H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H1.R1.H1.R1.lean) | — | — | H1, H2 |
+| [R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R4.H1.R2.H1.R1.H2.R1.H2.R1.H2.R1.H1.R2.H2.R1.H2.R1.H1.R1.lean) | — | — | H1, H2 |
 
 ## Appendix B. Lean statements of the new machine lemmas
 
@@ -1598,7 +2367,7 @@ theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R11.H2
 
 These declarations come from the pinned upstream reductions. The hypotheses are definitions of propositions. Each main theorem takes proofs of all the listed hypotheses. The remainder of each proof is in the linked source.
 
-### [R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.lean)
+### [R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.lean)
 
 Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2`
 
@@ -1655,7 +2424,7 @@ def H3 : Prop :=
 theorem main : H1 → H2 → H3 → type_of% @ComplexityTheory.P_ne_NP
 ```
 
-### [R2.H3.R2](https://github.com/lefttosolve2/open-math-agents/blob/0ef96307bebb118f2886696a0620199afdf0c5dc/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean)
+### [R2.H3.R2](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean)
 
 Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2`
 
@@ -1693,4 +2462,322 @@ def H3 : Prop :=
         replay (s, bits) = out (bits.foldl (fun st bit => step (st, bit)) s)
 
 theorem main : H1 → H2 → H3 → OMA.R_ComplexityTheory_P_ne_NP_R2.H3
+```
+
+### [R2.H3.R2.H1.R1](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1`
+
+```lean
+def H1 : Prop :=
+  ∀ (p : Polynomial ℕ) (R : List Bool × List Bool → Bool),
+    IsPolyTime R →
+    IsPolyTime (fun us : List Bool × List Bool =>
+      match undelimit us.1 with
+      | none => false
+      | some (v, rest) =>
+        match undelimit rest with
+        | none => false
+        | some (pre, _) =>
+          decide ((pre ++ us.2).length ≤ p.eval v.length) && R (v, pre ++ us.2))
+
+/-- Greedy self-reduction `Σ₂ᴾ` verifier closure: given a polynomial `p` and polynomial-time
+predicates `R` and `test`, unpacking `x` and candidate advice `a` from `delimit x ++ a`, checking
+`|y| ≤ p |x|`, running `p |delimit x ++ y|` greedy extension steps via `test` on fixed-length
+padded queries of length `M(|x|)`, and evaluating `R (delimit x ++ y, z)` preserves `IsPolyTime`. -/
+def H2 : Prop :=
+  ∀ (p : Polynomial ℕ) (R test : List Bool × List Bool → Bool),
+    IsPolyTime R → IsPolyTime test →
+    let Vpoly : Polynomial ℕ := Polynomial.C 2 * Polynomial.X + Polynomial.C 1 + p
+    let Ppoly : Polynomial ℕ := p.comp Vpoly
+    let Mpoly : Polynomial ℕ :=
+      Polynomial.C 2 * Vpoly + Polynomial.C 2 * Ppoly + Polynomial.C 4
+    let padQuery : ℕ → List Bool → List Bool → List Bool := fun M v pre =>
+      let core := delimit v ++ delimit pre
+      core ++ List.replicate (M - core.length) false
+    let greedyRun : ℕ → ℕ → List Bool → List Bool → List Bool := fun M steps a v =>
+      Nat.rec ([] : List Bool) (fun _ pre =>
+        if test (a, padQuery M v (pre ++ [true])) then pre ++ [true]
+        else if test (a, padQuery M v (pre ++ [false])) then pre ++ [false]
+        else pre) steps
+    IsPolyTime (fun uy : List Bool × List Bool =>
+      match undelimit uy.1 with
+      | none => false
+      | some (x, a) =>
+        if uy.2.length ≤ p.eval x.length then
+          let v := delimit x ++ uy.2
+          let M := Mpoly.eval x.length
+          let z := greedyRun M (p.eval v.length) a v
+          R (v, z)
+        else true)
+
+/-- `Π₂ᴾ ⊄ Σ₂ᴾ`: some language in `Π₂ᴾ` does not lie in `Σ₂ᴾ`. -/
+def H3 : Prop :=
+  ∃ (L : DecisionProblem) (p : Polynomial ℕ) (R : List Bool × List Bool → Bool),
+    IsPolyTime R ∧
+    (∀ x : List Bool, L x = true ↔
+      ∀ y : List Bool, y.length ≤ p.eval x.length →
+        ∃ z : List Bool, z.length ≤ p.eval (delimit x ++ y).length ∧
+          R (delimit x ++ y, z) = true) ∧
+    ¬ ∃ (q : Polynomial ℕ) (S : List Bool × List Bool → Bool),
+      IsPolyTime S ∧
+      (∀ x : List Bool, L x = true ↔
+        ∃ a : List Bool, a.length ≤ q.eval x.length ∧
+          ∀ y : List Bool, y.length ≤ q.eval (delimit x ++ a).length →
+            S (delimit x ++ a, y) = true)
+
+theorem main : H1 → H2 → H3 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+```
+
+## Appendix D. Active counting route
+
+Each local main theorem discharges the previous H1 when all its own children hold. Links identify the corresponding step sources. See §80 and subsequent checks for verification status.
+
+### [R2.H3.R2.H1.R4](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean)
+
+H1 continues below · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H2.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4`
+
+```lean
+def H1 : Prop :=
+  ∃ L : DecisionProblem, L ∈ NP ∧
+    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →
+    ∀ p : Polynomial ℕ, ∃ n : ℕ,
+      let k := p.eval n + 2
+      ∃ S : Finset (List Bool), S.card ≤ 2 ^ (k * (k - 1)) ∧
+        ∀ a : List Bool, a.length ≤ k * (k - 1) + k →
+          (∀ y : List Bool, y.length = n → (test (a,y) = true ↔ L y = true)) → a ∈ S
+
+/-- Decode a framed advice string and ignore a freely chosen suffix. -/
+def H2 : Prop :=
+  ∀ test : List Bool × List Bool → Bool, IsPolyTime test →
+    ∃ (pack : List Bool × List Bool → List Bool) (run : List Bool × List Bool → Bool),
+      IsPolyTime run ∧ ∀ a s : List Bool,
+        (pack (a,s)).length = 3 * a.length + 1 + s.length ∧
+        (∀ t : List Bool, pack (a,s) = pack (a,t) → s = t) ∧
+        ∀ y : List Bool, run (pack (a,s),y) = test (a,y)
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+```
+
+### [R2.H3.R2.H1.R4.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.lean)
+
+H1 continues below · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H2.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1`
+
+```lean
+def H1 : Prop :=
+  ∃ L : DecisionProblem, L ∈ NP ∧
+    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →
+    ∀ p : Polynomial ℕ, ∃ n : ℕ,
+      let k := p.eval n + 2
+      let d := k * (k - 1)
+      ∀ h : List (List Bool), h.length < 3 * (k + 1) → (∀ x ∈ h, x.length = n) →
+      ∀ A : Finset (List Bool),
+        (∀ a, a ∈ A ↔ a.length ≤ d + k ∧ ∀ x ∈ h, test (a,x) = L x) →
+        2 ^ d < A.card →
+        ∃ y : List Bool, y.length = n ∧
+          4 * (A.filter (fun a => test (a,y) = L y)).card ≤ 3 * A.card
+
+/-- A finite initial pool for the halving argument, including the empty word. -/
+def H2 : Prop :=
+  ∀ m : ℕ, ∃ U : Finset (List Bool),
+    (∀ a, a ∈ U ↔ a.length ≤ m) ∧ U.card + 1 = 2 ^ (m + 1)
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4.H1
+```
+
+### [R2.H3.R2.H1.R4.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.lean)
+
+H1 continues below · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H2.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1`
+
+```lean
+def H1 : Prop :=
+  ∃ L : DecisionProblem, L ∈ NP ∧
+    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →
+    ∀ p : Polynomial ℕ, ∃ n : ℕ,
+      ∀ s : List (List Bool), s.length = 6 * (n + 1) →
+        (∀ a ∈ s, a.length ≤ (p.eval n + 2) ^ 2) →
+        ∃ y : List Bool, y.length = n ∧
+          s.length ≤ 2 * (s.filter (fun a => test (a,y) != L y)).length
+
+/-- Finite amplification. Repeated words are allowed in the sample. -/
+def H2 : Prop :=
+  ∀ (n : ℕ) (A : Finset (List Bool)), A.Nonempty →
+    ∀ (test : List Bool × List Bool → Bool) (L : DecisionProblem),
+      (∀ y : List Bool, y.length = n →
+        3 * A.card < 4 * (A.filter (fun a => test (a,y) = L y)).card) →
+      ∃ s : List (List Bool), s.length = 6 * (n + 1) ∧ (∀ a ∈ s, a ∈ A) ∧
+        ∀ y : List Bool, y.length = n →
+          2 * (s.filter (fun a => test (a,y) != L y)).length < s.length
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1.H1
+```
+
+### [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.lean)
+
+H1 continues below · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H2.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1`
+
+```lean
+def H1 : Prop :=
+  ∃ L : DecisionProblem, L ∈ NP ∧
+    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →
+    ∀ p : Polynomial ℕ, ∃ n : ℕ,
+      ∃ B : Finset (List Bool), (∀ y ∈ B, y.length = n) ∧
+      ∃ w : List Bool → ℕ, 0 < ∑ y ∈ B, w y ∧
+      ∀ a : List Bool, a.length ≤ (p.eval n + 2) ^ 2 →
+        (3 * (n + 1) - 1) * (∑ y ∈ B, w y) <
+          6 * (n + 1) * (∑ y ∈ B, if test (a,y) = L y then 0 else w y)
+
+/-- A list with at most b errors per row has a member with weighted
+error at most the b/s.length fraction of the total weight. -/
+def H2 : Prop :=
+  ∀ (s : List (List Bool)) (B : Finset (List Bool)) (w : List Bool → ℕ)
+    (test : List Bool × List Bool → Bool) (L : DecisionProblem) (b : ℕ),
+    0 < s.length →
+    (∀ y ∈ B, (s.filter (fun a => test (a,y) != L y)).length ≤ b) →
+    ∃ a ∈ s, s.length * (∑ y ∈ B, if test (a,y) = L y then 0 else w y) ≤
+      b * (∑ y ∈ B, w y)
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1.H1
+```
+
+### [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.lean)
+
+H1 continues below · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) · [H3](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1`
+
+```lean
+def H1 : Prop :=
+  ∃ L : DecisionProblem, L ∈ NP ∧
+    ∀ test : List Bool × List Bool → Bool, IsPolyTime test →
+    ∀ p : Polynomial ℕ, ∃ n : ℕ,
+      let m := 6 * (n + 1)
+      let z := (p.eval n + 2) ^ 2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2 ^ (z + 1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m * m * (z + 1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if test (a,y) = f y then m + 1 else m - 1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+
+/-- Sum over every labeling of a finite set of inputs. -/
+def H2 : Prop :=
+  ∀ m : ℕ, 1 ≤ m → ∀ (B : Finset (List Bool)) (f : DecisionProblem),
+    (∑ D ∈ B.powerset, ∏ y ∈ B,
+      if f y = decide (y ∈ D) then m + 1 else m - 1) = (2 * m) ^ B.card
+
+/-- Too few errors on the slice force one column alone to exceed
+the budget available for all columns. -/
+def H3 : Prop :=
+  ∀ b u c e : ℕ, 1 ≤ b →
+    let m := 2 * b
+    c + e = m * m * u →
+    m * e ≤ (b - 1) * (m * m * u) →
+    2 ^ u * m ^ (m * m * u) ≤ (m + 1) ^ c * (m - 1) ^ e
+
+theorem main : H1 → H2 → H3 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1.H1
+```
+
+### [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean)
+
+H1 continues below · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1`
+
+```lean
+def H1 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  ∃ V : List (Polynomial ℕ × (List Bool × List Bool → Bool)),
+    (∀ v ∈ V, IsPolyTime v.2) ∧
+    ∀ S : List ((List Bool × List Bool → Bool) × Polynomial ℕ),
+      S.length ≤ V.length → (∀ t ∈ S, IsPolyTime t.1) →
+      (∃ F : DecisionProblem, F ∈ NP ∧ ∀ t ∈ S, wins F t) →
+      ∃ v ∈ V, ∃ G : DecisionProblem,
+        (∀ x, G x ↔ ∃ w : List Bool, w.length ≤ v.1.eval x.length ∧ v.2 (x,w)) ∧
+        ∀ t ∈ S, wins G t
+
+/-- Finite feasibility. Even unrestricted tests on a finite list can be
+handled by one NP language. Its verifier may depend on the entire list. -/
+def H2 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  ∀ S : List ((List Bool × List Bool → Bool) × Polynomial ℕ),
+    ∃ F : DecisionProblem, F ∈ NP ∧ ∀ t ∈ S, wins F t
+
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1.H1
+```
+
+### [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean)
+
+**H1 open** · [H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) · [H3](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean)
+
+Namespace `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1`
+
+```lean
+def H1 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  ∀ code : {L : DecisionProblem // L ∈ NP} → ℕ, Function.Injective code →
+    ∃ d : ℕ, 2 ≤ d ∧
+      let K := ∑ i ∈ Finset.range d, d / (i+1)
+      ∀ S : ℕ → (List Bool × List Bool → Bool) × Polynomial ℕ,
+        (∀ j < K, IsPolyTime (S j).1) →
+        ∃ G : {L : DecisionProblem // L ∈ NP}, ∃ E : Finset ℕ,
+          (code G + 1) * (E.card + 1) ≤ d ∧
+          ∀ j < K, j ∉ E → wins G.val (S j)
+
+/-- An injective natural-number description of the NP languages exists. -/
+def H2 : Prop :=
+  Countable {L : DecisionProblem // L ∈ NP}
+
+/-- Allocate enough positions to each possible small code to exceed
+its exception allowance. -/
+def H3 : Prop :=
+  ∀ d : ℕ,
+    let K := ∑ i ∈ Finset.range d, d / (i+1)
+    ∃ owner : ℕ → ℕ, ∀ i < d,
+      ∃ J : Finset ℕ, (∀ j ∈ J, j < K ∧ owner j = i) ∧
+        d < (i+1) * (J.card+1)
+
+theorem main : H1 → H2 → H3 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
 ```

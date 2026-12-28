@@ -3,13 +3,13 @@ from pathlib import Path
 import re
 
 root = Path(__file__).resolve().parents[1]
-upstream = root / ".oma-upstream"
-target = "ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R1"
+upstream = root / ".local/current"
+target = "ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4"
 reduction = Path("reductions") / (target + ".lean")
 if (root / reduction).read_bytes() != (upstream / reduction).read_bytes():
     raise ValueError("Different reduction sources")
-src = (upstream / "proofs/ComplexityTheory.P_ne_NP.R2.H2.lean").read_text(encoding="utf8")
-header = """import OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1
+src = (root / ".oma-upstream/proofs/ComplexityTheory.P_ne_NP.R2.H2.lean").read_text(encoding="utf8")
+header = """import OMAReductions.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4
 
 -- Ignoring an arbitrary advice suffix. Library from @NotoriousPyro's
 -- ComplexityTheory.P_ne_NP.R2.H2, lefttosolve2/open-math-agents commit
@@ -21,7 +21,7 @@ assert src.startswith("import OMAReductions.R_ComplexityTheory_P_ne_NP_R2\nimpor
 library = src.split("\n", 2)[2].split("end PnpFrames", 1)[0] + "end PnpFrames\n\n"
 assert "theorem split_encoded " in library and "theorem isPolyTime_splitField " in library
 app = """open ComplexityTheory BitstringEncoding OMA.PolyTimeLib PnpFrames in
-theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1.H2 := by
+theorem OMA.solution : OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4.H2 := by
   intro test ht
   let pack : List Bool × List Bool → List Bool := fun t => bitEncode t.1 ++ (false :: t.2)
   let run : List Bool × List Bool → Bool := fun t => test ((splitField t.1).1,t.2)

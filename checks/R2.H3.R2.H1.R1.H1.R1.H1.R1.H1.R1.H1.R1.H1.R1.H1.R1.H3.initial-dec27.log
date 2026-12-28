@@ -1,0 +1,28 @@
+RankH3.lean:213:8: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  c ≤ -1
+  c ≤ -1
+  a ≥ 0
+where
+ a := ↑k
+ c := ↑d / ↑(k + 1)
+ e := ↑(∑ t ∈ range k, d / (t + 1))
+RankH3.lean:223:2: error: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  a ≥ 0
+  a - b ≥ 0
+  a - c ≤ -1
+where
+ a := ↑e
+ b := ↑d / ↑i.succ
+ c := ↑d / ↑(i + 1)
+'OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.main' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'OMA.Budget.intervals' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Budget.over' depends on axioms: [propext, sorryAx]
+'OMA.Budget.necessary' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Budget.below_threshold' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.Budget.exact_threshold' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'OMA.solution' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
