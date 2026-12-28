@@ -1,6 +1,6 @@
 # P ≠ NP in Lean 4
 
-**The root theorem is open.** Resume at §86. All seven reductions and nine supporting proofs on the migrated route passed the [official checks and final audit](checks/41d1bcab/audit.log). The current public tree is pinned to [41d1bcab](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). The local counting route now starts at [R2.H3.R2.H1.R4](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean). Its central open premise is [`R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L16). One fixed description budget must work for every eligible batch. The verifier can depend on the batch, with its description and exceptions charged jointly.
+**The root theorem is open.** Resume at §98. The [migration audit](checks/41d1bcab/audit.log) verifies the original 16 files. The [extended audit](checks/41d1bcab/audit-paired.log) verifies 23 files including the stopping-prefix, partial-cover and matched-pair arguments. The selected counting route begins at [R2.H3.R2.H1.R4](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean) on [41d1bcab](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). Its open premise is [`R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17). Find one NP language which meets the score bound for every polynomial-time request that lacks a qualifying matching. The language must be fixed before the request.
 
 **Evidence.** The [source map](research/41d1bcab/counting-map.json) identifies the 16 migrated files. Section 83 links all 16 current verdicts. The [earlier 28-file audit](checks/audit.log), the five §9 results, and §§43–78 concern historical sources. Changing a namespace requires a new check. Earlier R1 references to counting refer to the archived branch. The live R1 is @Zauberio's Karp–Lipton argument. Local R2 and R3 remain independent.
 
@@ -1994,6 +1994,219 @@ On 28 December 2026 the fifth check succeeded on unchanged inputs after the rese
 The seven conditional main theorems and nine step proofs together leave one premise in this particular subtree. In tracing it, the checker JSON's hypotheses list contains **statements**, so the child names must be reconstructed by position, starting with H1. A first diagnostic using statements as names gave spurious nodes. The [audit](tools/audit-local.py) now tests the arity, the attached step proofs and the unique remaining child. Its result is [`ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L16). This is a conditional chain to S.H1. No unconditional proof of S.H1 or the root follows from the 16 files.
 
 For reproduction, the pinned checker checkout under `.local/current` contains the public tools, data/catalog.json, data/statements.json, data/placeholders.json and this problem's reduction files, along with the public proofs used for source comparison. The formal-conjectures checkout and its build cache remain under `.oma-upstream/.oma/formal-conjectures`. With those checkouts and the local Lean toolchain available, `python tools/migrate-counting.py` reconstructs checker copies from the archive and verifies round trips. The [official wrapper](tools/check-local.ps1) accepts `-Current -Steps` with one or more relative IDs for fresh checks. The [saved-result audit](tools/audit-local.py) takes `--current`. Unpublished R2 and R3 experiments are independent of the R4 inputs.
+
+### 87. Publication boundary and a stopping-prefix criterion
+
+The verified migration was published to [cupidiky/OpenMaths at fe50577](https://github.com/cupidiky/OpenMaths/commit/fe50577e9287b933090f2cb1771dd789ba6e74fd). Local and remote main both pointed at 87153af before the normal push. A fresh remote query after the push returned fe50577e9287b933090f2cb1771dd789ba6e74fd. The 16 active and 16 archived source blobs were compared to their recorded hashes before committing. A trailing space check flagged formatting inherited from the historical decoder and a final empty line in a fault log. Their exact checked bytes were retained. The research below is a subsequent local extension.
+
+The new [reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) targets the last H1 in Appendix D. Call its node D. The earlier hypothesis requires a single budget before every finite batch. D.H1 allows the length of a successful prefix to be chosen **after** seeing an entire infinite stream. It does not require an effective stopping rule. It fixes a countable library of NP languages and prices c before any requests. It allows index i to pay c(i) per exception, with one extra unit of c(i) charged even for zero exceptions. The condition on c is exactly the finite load bound in D.H2.
+
+D.H1 uses the identical `wins` function in the last H1 of Appendix D. Its remaining text is
+
+```lean
+  ∃ library : ℕ → {L : DecisionProblem // L ∈ NP}, ∃ c : ℕ → ℕ,
+    (∀ i, i < c i) ∧ (∀ d : ℕ, (∑ i ∈ Finset.range d, d / c i) ≤ d) ∧
+    ∀ S : ℕ → (List Bool × List Bool → Bool) × Polynomial ℕ,
+      (∀ j, IsPolyTime (S j).1) →
+      ∃ d i : ℕ, ∃ E : Finset ℕ, c i * (E.card + 1) ≤ d ∧
+        ∀ j < d, j ∉ E → wins (library i).val (S j)
+```
+
+The [scheduling child](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) has the following statement.
+
+```lean
+def H2 : Prop :=
+  ∀ c : ℕ → ℕ, (∀ i, i < c i) →
+    ((∀ d : ℕ, (∑ i ∈ Finset.range d, d / c i) ≤ d) ↔
+      ∃ slot : (Σ _ : ℕ, ℕ) → ℕ, Function.Injective slot ∧
+        ∀ i j : ℕ, slot ⟨i,j⟩ < c i * (j+1))
+```
+
+**Why a variable stopping prefix suffices.** Suppose every index i has a losing request. Fix one by choice. In every slot assigned to i, present that same losing request. This gives one stream independent of where the response stops. If it stops with E exceptions, the first |E|+1 assigned jobs of the selected index have deadlines at most d. They occur at distinct positions below d. They would all have to belong to E. The contradiction extracts a single index winning every eligible request. In `main`, for any numbering of NP languages, choose the extracted language's code plus two as the original budget and use no exceptions. The Lean argument uses `choose`, `Function.invFun`, `Finset.card_image_of_injective`, `Finset.card_le_card`, and `omega`.
+
+**Why the scheduling condition is sharp.** Each job (i,j) has deadline c(i)(j+1). For a given d, only indices i < d can be due by d. The total number due is exactly the sum of the integer quotients appearing in H2. Necessity follows by injection into the first d slots. For sufficiency, rank every job by its deadline and break ties by the index. The rank counts only finitely many earlier jobs. It is strictly smaller than the number due by that deadline. Unlike the owners in §70, the resulting assignment is simultaneous for all prefixes. This is a feasibility theorem for schedules. Establishing that an NP library can meet the score tests in D.H1 is a separate mathematical obligation.
+
+### 88. Stopping-prefix diagnostics and numerical obstruction
+
+The first isolated run failed at `PrefixTimes.lean:146:9` and `147:2`. The parent concludes with a local definition of K, so `intro S ok` assigned S to the length and ok to the stream. The existential constructor was then applied before introducing the eligibility hypothesis. The repair was `intro K S ok`. At lines 209 and 228, unfolding the finite predecessor filter also required a decidability instance. The two local `classical` declarations match the one used to define `earlier`. On rerun D.main, diagonal, the scheduling proof and its five supporting lemmas elaborated with no dependencies beyond the standard three. The current linter accepted both targets. This was a diagnostic of the initial scheduling proof, before the extra results below.
+
+A [finite exercise](tools/test-prefix-schedules.py) enumerates all 720 price prefixes with i+1 ≤ c(i) ≤ 6 for indices 0 through 5. For each horizon d from 1 to 6 it checks whether ranking jobs satisfies all deadlines through d, and compares this with the corresponding cumulative bounds. At an overloaded deadline it examines every vector counting the first d indices, with residual positions allowed. If index i fails only on request i, its minimum number of exceptions is exactly that count. Every overloaded vector must admit a response although no index wins universally. The [results](checks/41d1bcab/prefix-schedules.log) give 3,353 schedulable horizons, 956 overloaded deadlines and 569,920 checked overload histograms. The first two counts need not add to 4,320 because an earlier violation can persist after the current load falls. For 4,097 integers d starting at zero, the dyadic load also matched d minus the number of ones in its binary expansion. These computations do not decide any NP language claim.
+
+### 89. Prefix reduction accepted and sharpness results
+
+The [prefix reduction verdict](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) was accepted after the two repairs in §88. The [compiler log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) gives `lint=0.61 prepare=1.10 stage=3.62 build=421.88 lean=623.26 audit=1.41 total=1051.89`. The separately audited main theorem is
+
+```lean
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
+```
+
+The [scheduling file](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) additionally proves the following statements under `OMA.Deadlines`.
+
+```lean
+def answers (c S : ℕ → ℕ) : Prop :=
+  ∃ d i : ℕ, ∃ E : Finset ℕ, c i * (E.card + 1) ≤ d ∧
+    ∀ j < d, j ∉ E → S j ≠ i
+
+lemma overload (c : ℕ → ℕ) (hc : ∀ i, i < c i) (d : ℕ)
+    (high : d < ∑ i ∈ range d, d / c i) (S : ℕ → ℕ) : answers c S
+
+lemma sharp (c : ℕ → ℕ) (hc : ∀ i, i < c i) :
+    (∀ S, answers c S) ↔ ¬ (∀ d : ℕ, (∑ i ∈ range d, d / c i) ≤ d)
+
+lemma dyadic_load (n d : ℕ) : (∑ i ∈ range n, d / 2^(i+1)) ≤ d
+
+lemma asymptotic (c : ℕ → ℕ) (hc : ∀ i, i < c i)
+    (h : ∀ k : ℕ, ∃ b : ℕ, ∀ n ≥ b,
+      k * (∑ i ∈ range n, n / c i) ≤ (k+1) * n) :
+    ∀ d : ℕ, (∑ i ∈ range d, d / c i) ≤ d
+```
+
+In the one-loss example, a prefix of length d has at most d total occurrences of the first d symbols. A load exceeding d forces some index to occur fewer than its quota. Taking precisely its occurrences as exceptions suffices. In the converse direction, the diagonal lemma would produce an index distinct from itself. The dyadic bound follows by induction on n with d replaced by floor(d/2) in the induction step. For the asymptotic result, one violation at d gives load at least t(d+1) at td for every positive t. Taking k = d+1 contradicts the eventual bound. In particular, changing the hypothesis to permit sublinear overload gives no extra room.
+
+The implementation uses `Finset.mem_sigma`, `card_sigma`, `card_lt_card`, `Nat.le_div_iff_mul_le`, `sum_comm`, `sum_range_succ'`, `omega` and `nlinarith`. Isolated elaboration of the expanded proof passed with one unused simplifier argument. Removing `← sum_filter` gave a clean rerun. This is an exact obstruction for an abstract game. It does not show that any eligible NP score game has the one-loss pattern.
+
+### 90. The scheduling theorem is checked
+
+The [official verdict](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) for D.H2 is accepted. Its [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) gives `lint=0.62 prepare=1.05 stage=3.47 build=952.48 lean=182.99 audit=1.21 total=1141.82`. The dependency audit passed. A module-docstring warning does not affect the result. The extra sharpness and asymptotic statements from §89 were in the checked file. D.H1 remains unproved.
+
+### 91. Partial positive witnesses and a repeated cover
+
+At [D.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean), denoted F, fix polynomial bounds qᵢ and polynomial-time predicates Vᵢ before the stream. Let T be the actual positive rows of the selected block B under the i-th verifier. In place of evaluating the whole table, exhibit a set A ⊆ T with positive certificates and bound the number of further positive rows. No negative certificates for individual unmarked rows are required. The bound needs evidence of mutual exclusion, which can itself be difficult to obtain.
+
+Each positive must occur in at least r > 0 of N indexed blocks. Each block contains at most one positive. Double counting the incidences proves r|T| ≤ N. Taking N ≤ r(|A|+e) leaves at most e extra positive rows. A disagreement multiplies a column weight by at most (m+1)/(m−1). The verified-label score on A therefore needs slack to absorb e such factors. This is a sufficient condition for a partial certificate, and the exact table corresponds to e = 0. No assumption of independence is needed.
+
+The [stability child](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) includes an arithmetic guarantee for balanced columns. When b ≥ 2(m+1)e, a column with b matches and b mismatches has enough room for e extra positive labels relative to m^(2b). Set v = (m+1)(m−1) and j = 2(m+1). The integer Bernoulli inequality (v+j)v^j ≤ v(v+1)^j gives v^j(m+1) ≤ m^(2j)(m−1). Raise to the e-th power and use v ≤ m² on the unused pairs. The general product bound splits off the changed rows in B ∩ (T ∖ A) and compares both products on their complement. The [incidence child](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) sums indicators of membership in blocks in the two possible orders.
+
+**Initial proof diagnostics.** Unrestricted rewriting by `mul_pow` expanded v inside a power before reaching the other side. Explicit arguments on both `mul_pow` and `pow_mul` resolved that mismatch. The library factorization here is `Finset.prod_sdiff`. The attempted name `prod_sdiff_mul_prod` is unknown. A global `simp` reduced a filtered sum to an intersection on just one side of the incidence identity. The repair was to use `sum_congr`, then `← sum_filter` for one fixed block. Isolated checking passed for F.main, pair_margin, product_bound and both auxiliary targets. The later reverse implication is a separate addition to the incidence child.
+
+### 92. Checked partial certificate reduction and its limitation
+
+The initial three inputs in F all passed the official checker. The [main log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) records 934.00 seconds and the [H2 log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) records 1208.30 seconds. The first H3 run used 1051.10 seconds, including a 494.07 second build and 550.27 seconds for Lean. Each initial verdict passed the guard and the saved-result audit. A later extension to H3 is tracked separately below. The [finite comparison script](tools/test-positive-cover.py) and [results](checks/41d1bcab/positive-cover.log) cover 167,958 product comparisons, including 2,898 equality cases with a positive number of added labels, and 16,432 cover comparisons. At n = 18 with z = 4 and m = 114, the arithmetic permits 141 extra labels on 64,980 rows when every column has exactly 32,490 provisional matches. This is a conditional calculation about scores.
+
+**Converse.** `OMA.ExclusiveRows.singletons` indexes one singleton block per positive by `Finset.equivFin`. In `complete_table`, choose one verifier and one polynomial for each language in the library. On a successful request take all actual positive rows as A, one copy of each singleton, and zero additional allowance. The acceptance specification identifies the two scores by `Finset.prod_congr` and `sum_congr`. This proves D.H1 → F.H1. The reverse follows from F.main with the two checked children. The formulation can use partial information without excluding any exact solution.
+
+**Necessary margin.** Let b = 3(n+1), m = 2b, u = z+1, and K = m²u. For each admissible advice column let y count provisional errors on the K rows. The checked lemma `column_obstruction` takes the earlier [exact mean](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) and [threshold estimate](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) as explicit premises. It gives
+
+```text
+(b−1) m u + e < y.
+```
+
+Indeed, at t = (b−1)mu errors one column alone costs at least 2^u m^K. If y ≤ t+e, the factor (m+1)^e allotted to the provisional score raises its relative cost at least to this threshold times (m−1)^e. This contradicts the strict bound |U| < 2^u. The lemma `reserve` formalizes the exponent comparison without division or real logarithms. For two complementary columns, the two error counts sum to K, so `complementary_cap` implies e < mu. The additional allowance must fit inside the error surplus of **every** column.
+
+### 93. A polynomial-time obstruction to exact balance
+
+The [original incidence proof](checks/41d1bcab/history/before-selector/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) and its [verdict](checks/41d1bcab/history/before-selector/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) were archived. The expanded [incidence proof](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) uses the address reader from the local [verified embedding](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H2.lean) through `end AddressMachine`. That source credits @NotoriousPyro for the underlying polynomial-time library at 0ef96307bebb118f2886696a0620199afdf0c5dc. The new parts are the [selector](tools/cover-selector.lean.inc) and the [strict cap](tools/cover-selector-cap.lean.inc). The working copy of H3 was briefly expanded during its first check, then restored from the unchanged checker input. Its full original hash and verdict were verified before saving the archive. The enlarged copy has its own check.
+
+Take p = X. With empty advice the selector always returns true. With the single bit false it always returns false. With advice true :: x it tests equality to x on inputs of the same length, by comparing the binary indices of the two tagged words. Polynomial time follows from composition, pair construction, a constant constructor, length, two natural comparisons and the earlier address machine. Uniqueness of the length-restricted address proves the singleton property. All three kinds of advice fit in (n+2)² bits.
+
+```lean
+lemma spot_time : IsPolyTime spot
+lemma imbalance (n b : ℕ) (hb : 0 < b) (B A : Finset Input)
+    (sub : A ⊆ B) (rows : ∀ y ∈ B, List.length y = n) (card : B.card = 2*b) :
+    ∃ a : Input, a.length ≤ (n+2)^2 ∧
+      (B.filter (fun y => spot (a,y) ≠ decide (y ∈ A))).card < b
+```
+
+If the provisional positives are a minority, choose the false column. If a majority, choose the true column. If they are exactly half, predict a singleton positive from A, with b−1 errors. Consequently a strategy demanding half or more errors **on every column** cannot solve F.H1. Applied to a stream repeating this single request, at least one position must be unexcepted since the price is positive and e.g. d ≥ |E|+1. Combining the strict improvement with §92 gives e+1 < m(z+1) on any successful certificate for this request. This does not disprove the aggregate score bound.
+
+**Diagnostics.** Combining two proof files without sections allowed an earlier `open Finset` to make `Nat` ambiguous in the imported address machine. The isolated driver now scopes each file. The list constructor needed an explicit typed pair for composition. Simplifying the negative assertion produced equality to false, so the corrected proof uses the original inequality directly. The arithmetic proof first tried rewriting a successor as a sum. It now uses `(b-1).succ = b`. A transitive strict inequality discarded the extra unit, while separate comparisons left two definitionally equal filtered cardinalities as distinct atoms in `omega`. Applying `Nat.succ_le_of_lt` before composing, then cancelling the common summand, proves the strict bound. The isolated rerun passed.
+
+### 94. Sampling pairs without replacement
+
+Write G for [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean), directly below F.H1. This is local work after [the verified migration](https://github.com/cupidiky/OpenMaths/commit/fe50577e9287b933090f2cb1771dd789ba6e74fd). Its [supporting proof](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) reuses the finite-verifier construction and the splice theorem from §63. The new parts are [ordered sampling](tools/ordered-sampling.lean.inc), [matching](tools/rare-pairs.lean.inc) and [the extension of the splice](tools/rare-splice.lean.inc). Check status is recorded separately below.
+
+For request t with polynomial p, fix n, m = 6(n+1), z = (p(n)+2)² and K = m²(z+1). Write Wins(L,t) for the exact score inequality on some K-row table at some n, with all advice of length at most z. A matching consists of W and an injection f on W × Bool into length-n words with L(f(w,b)) = b and 2|W| ≥ K. For column a let h(a,w) be the product of the two row factors m+1 for agreement or m−1 for disagreement. Paired(L,t) means some such matching satisfies ∑_w h(a,w) ≤ |W|m² for each eligible a. Define R and D in one column as the numbers of pairs predicted fully correctly and fully incorrectly. Then the exact condition is
+
+```
+2(m+1)R ≤ |W| + 2(m−1)D.
+```
+
+Indeed each split pair contributes m²−1, a fully correct one adds 2(m+1) to this baseline and a fully wrong one subtracts 2(m−1). The test permits some columns to recover complete pairs. A preliminary greedy draft required |W| ≥ K and 4(m+1)R ≤ |W| to retain the bound after deletions. It discarded D and demanded twice the needed supply. It was superseded before official checking.
+
+G.H2 is ∀ L t, Paired(L,t) → Wins(L,t). The sampling lemma chooses a single S ⊆ W of size r = K/2 with ∑_a ∏_{w∈S} h(a,w) ≤ |U|(m²)^r. Its bound is aggregate. The argument does not assert the selected subset preserves each column mean. Map S × Bool through f and use the exact labeling mean from §63. G.H1 asks for one L ∈ NP winning every polynomial-time t with ¬Paired(L,t). G.main splits on this predicate and uses the same language at every index, prices 2^(i+1), d = 2 and no exceptions. Full labels give a singleton cover. This is a sufficient strengthening of F.H1. The reverse implication has not been established.
+
+For weights f define mass(W,0)=1 and mass(W,n+1)=∑_{x∈W} f(x) mass(W∖{x},n). The sum over first deletions of the remaining n-sample masses equals (|W|−n) mass(W,n), with natural subtraction. Deleting a larger weight leaves a smaller or equal mass by induction. Summing the reversed-order product inequality over ordered pairs bounds the next moment by the mean times the previous moment times the remaining count. Applying the same recurrence to unit weights proves mass(W,n) ≤ mass₁(W,n) M^n if ∑ f ≤ |W|M. With a sum of such bounds over columns, select a first deletion whose weighted continuation still meets the target, and iterate. All calculations avoid division. The empty sample and exhausted pool are handled explicitly.
+
+### 95. Selector verdict and paired-row diagnostics
+
+The enlarged F.H3 [official verdict](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) and [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.log) give `lint=1.83 prepare=0.99 stage=3.44 build=465.57 lean=539.84 audit=1.31 total=1012.98`. The kernel accepted the selector and incidence file. The saved verdict audit passed. Warnings include unused simplification terms and multiple module docstrings in reused material. The dependencies are within propext, Classical.choice and Quot.sound.
+
+In the first isolated G check the extraction of parent types omitted the surrounding `open Finset` for `range` and the ancestor's H2 declaration for `column_mean`. Both were restored in the diagnostic only. The actual source error in `swap` was rewriting a dependent decidable condition with `rw [ne_comm]`. Splitting on x = y, substituting in one branch and simplifying with both inequalities in the other, fixed the motive. An unused decidable-equality parameter in `opposite` was omitted. Rechecking G.main, complete_table, select_rows, product_mean, signed_average, match_fits, many_windows, finite_plus_rare and OMA.solution reported only the three standard dependencies. Both files passed static lint. This run predates the extra margin results.
+
+In [the splice file](tools/rare-splice.lean.inc) a rise at suffix w means t(a,false::w) = false and t(a,true::w) = true. PolynomialRises asks for one polynomial q per request bounding the number of rises by q(k+1) at length k+1 separately for every eligible a. These sets need not be the same. For the splice that equals the first bit beyond N, take every suffix of length k as W. Choose n = k+1 > max(K₀,N) with 2^k ≥ m²(z+1)+2(m+1)q(n), using `room`. The matching is injective by list constructor injectivity. The signed criterion follows even after ignoring D. In particular, one verifier can accommodate any **fixed finite list** of arbitrary requests and all polynomial-rise requests. The latter win at arbitrarily late lengths. This does not extend to a sequence of finite lists with an unbounded cutoff. The determining test in §64 prevents such an inference. The selector in §93 has at most one rise per column. For nonempty advice, equality of the tagged index specifies at most one input of each length by address uniqueness. Empty advice gives a constant column.
+
+### 96. A necessary advantage for failure
+
+The [integer margin calculation](tools/excess-count.lean.inc) concerns the original exact score. Write r = K/2 and let c,d be the numbers of agreements and errors in one column. For m ≥ 1 and c+d=2r the checked bound is
+
+```
+2(m+1) max(c−r,0) ≤ r   ⇒   (m+1)^c (m−1)^d ≤ m^(2r).
+```
+
+For c ≤ r, raise the number of agreements to r to upper bound the product. Otherwise put e=c−r and b=2(m+1). Partition the factors into e blocks with b+1 agreements and b−1 errors and the remaining r−be balanced pairs. With x=(m+1)(m−1) and s=b−1, the binomial lower bound x^s(x+s+1) ≤ (x+1)^(s+1) pays for the extra agreement. Lean uses induction and `nlinarith`, then `pow_add`, `pow_mul` and product splitting on the agreement filter.
+
+Thus if no length works for one test, at **each** n and **each** table B of the required size, some admissible a must have agreement fraction strictly above 1/2 + 1/(4(m+1)). The advice may depend on B. At lengths with too few words for B the statement is vacuous. A one-agreement improvement on an even table is inadequate to produce this obstruction in the present parameters. A sufficient route to G.H1 is now to exhibit one L ∈ NP for which every eligible test has a length and table keeping all its columns below or at that threshold. This is sufficient only. The sum of products can still be small when some columns exceed the threshold.
+
+### 97. Official checks of G and the import timeout
+
+[G.main](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) was [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json). The [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.log) reports `lint=0.67 prepare=1.04 stage=3.25 build=417.92 lean=587.17 audit=1.35 total=1011.39`. The saved audit matched this input to its parent. The exact theorem is
+
+```lean
+theorem main : H1 → H2 → OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1_H1_R1.H1
+```
+
+The additional §96 calculation initially failed at line 1047 of the isolated file because after `← Nat.succ_mul` the term is `(b-1).succ`. Rewriting a sum with `Nat.sub_add_cancel` did not match. Proving the successor identity directly by `omega` fixed it. The expanded diagnostic now includes `uniform_barrier` and `singleton_patterns` and all eleven printed dependency lists contain only propext, Classical.choice and Quot.sound. The first official G.H2 attempt returned a [checker fault](checks/41d1bcab/history/before-20261228-093633-396/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json). The [timings](checks/41d1bcab/history/before-20261228-093633-396/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) report 1202.61 s building the parent and 1212.47 s total. The 1200-second import timeout occurred before running the proof. The retry uses the same source and unchanged checker limits.
+
+### 98. Checked matching theorem and remaining uniformity problem
+
+A second [import build fault](checks/41d1bcab/history/before-20261228-102247-569/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) took 1208.43 s in the build step. Both archived faults have the final proof's SHA-256. The separate [prebuild](checks/41d1bcab/paired-prebuild.log) finished 8,999 jobs. With one Lean worker, the [official G.H2 run](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) then reported `ACCEPTED: kernel accepted; axioms within propext, Classical.choice, Quot.sound`. Its [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.log) records `lint=1.20 prepare=0.93 stage=9.22 build=664.71 lean=623.40 audit=2.39 total=1301.84` with no warnings in the verdict. The standard checker time limits were unchanged.
+
+`python tools/audit-local.py --current --paired` yielded [23/23 saved results verified](checks/41d1bcab/audit-paired.log), comprising ten reductions and thirteen proofs. The seven additional inputs have 24 warnings, 46 in total including the migration. The finite tests in §§88 and 92 reproduced their logs. The route uses the checker and formal-conjectures revisions recorded in §85. The original 16-file audit remains separately available via `--current`.
+
+| Step | Official evidence | Logical result |
+| --- | --- | --- |
+| [D](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) | D.H1 and D.H2 imply the §86 premise |
+| [D.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) | Deadline schedule and sharpness |
+| [F](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) | F.H1 with F.H2 and F.H3 implies D.H1 |
+| [F.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) | Score control after changing labels |
+| [F.H3](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H3.json) | Cover bound and the selector obstruction |
+| [G](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.json) | G.H1 with G.H2 implies F.H1 |
+| [G.H2](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean) | [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.json) | Matching suffices by ordered sampling |
+
+**Exact open dependency.** [G.H1](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17) is the sole uncovered child on this selected path. [G.H2](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L47) has the [proof](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L967). For the exact auxiliary signatures see [select_rows](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L636), [signed_average](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L654), [match_fits](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L675), [failed_table](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L823), [uniform_barrier](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L857), [many_windows](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L909) and [finite_plus_rare](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H2.lean#L948). The lines below reproduce the open Lean type in the context of G.
+
+```lean
+def H1 : Prop :=
+  let wins := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6 * (n+1)
+      let z := (t.2.eval n + 2)^2
+      ∃ U B : Finset (List Bool),
+        (∀ a, a ∈ U ↔ a.length ≤ z) ∧ U.card < 2^(z+1) ∧
+        (∀ y ∈ B, y.length = n) ∧ B.card = m*m*(z+1) ∧
+        let score := fun (f : DecisionProblem) =>
+          ∑ a ∈ U, ∏ y ∈ B, if t.1 (a,y) = f y then m+1 else m-1
+        B.powerset.card * score L ≤
+          ∑ D ∈ B.powerset, score (fun y => decide (y ∈ D))
+  let paired := fun (L : DecisionProblem)
+      (t : (List Bool × List Bool → Bool) × Polynomial ℕ) =>
+    ∃ n : ℕ,
+      let m := 6*(n+1)
+      let z := (t.2.eval n+2)^2
+      ∃ W : Finset (List Bool), ∃ f : List Bool × Bool → List Bool,
+        m*m*(z+1) ≤ 2*W.card ∧
+        Set.InjOn f ↑(W ×ˢ (Finset.univ : Finset Bool)) ∧
+        (∀ w ∈ W, ∀ b, (f (w,b)).length = n ∧ L (f (w,b)) = b) ∧
+        ∀ a : List Bool, a.length ≤ z →
+          (∑ w ∈ W, (if t.1 (a,f (w,false)) = false then m+1 else m-1) *
+            (if t.1 (a,f (w,true)) = true then m+1 else m-1)) ≤ W.card*m^2
+  ∃ L : DecisionProblem, L ∈ NP ∧
+    ∀ t : (List Bool × List Bool → Bool) × Polynomial ℕ,
+      IsPolyTime t.1 → ¬ paired L t → wins L t
+```
+
+The failure of G.H1 would give, for **each** L ∈ NP, a single polynomial-time test and polynomial length bound forcing the §96 advantage at every size and table. The witnesses a may vary with B. Neither the finite-list splice nor the existence of different advice strings on different tables gives a fixed NP verifier winning all tests. This is the unresolved quantifier in the argument. No root proof was checked.
 
 ## Appendix A. Reduction inventory
 

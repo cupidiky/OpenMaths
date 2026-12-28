@@ -147,9 +147,13 @@ def trace_r2(records):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--current", action="store_true", help="audit the migrated counting route at 41d1bcab")
+    parser.add_argument("--paired", action="store_true",
+                        help="include the seven stopping-prefix, cover and paired-row files with --current")
     parser.add_argument("--with-upstream", action="store_true", help="also verify the pinned upstream files")
     parser.add_argument("steps", nargs="*")
     args = parser.parse_args()
+    if args.paired and (not args.current or args.steps):
+        parser.error("--paired requires --current without individual steps")
     if args.current:
         revision = subprocess.check_output(["git", "-C", str(up), "rev-parse", "HEAD"], text=True).strip()
         require(revision == pinned, "wrong checker revision")
@@ -160,8 +164,20 @@ if __name__ == "__main__":
         dep = subprocess.check_output(["git", "-C", str(fc), "rev-parse", "HEAD"], text=True).strip()
         require(dep == catalog["meta"]["upstreamCommit"], "wrong formal-conjectures revision")
         mapping = json.loads((root / "research" / pinned[:8] / "counting-map.json").read_bytes())
-        require(len(mapping) == len(files) == 16 and {row["path"] for row in mapping} == set(files.values()),
+        # Preserve the separate 16-file audit even when more local branches are in progress.
+        migrated = {Path(row["path"]).stem[len(prefix):] for row in mapping}
+        require(len(mapping) == len(migrated) == 16 and {row["path"] for row in mapping} <= set(files.values()),
                 "current file list differs from the migrated route")
+        if not args.steps:
+            scope = set(migrated)
+            if args.paired:
+                stop = "R2.H3.R2.H1.R4" + ".H1.R1" * 7
+                cover = stop + ".H1.R1"
+                pair = cover + ".H1.R1"
+                scope.update([stop, stop + ".H2", cover, cover + ".H2", cover + ".H3",
+                              pair, pair + ".H2"])
+                require(len(scope) == 23 and scope <= set(files), "missing paired-row route files")
+            files = {name: files[name] for name in sorted(scope)}
         for row in mapping:
             for path in (root, up):
                 require(sha256((path / row["path"]).read_bytes()).hexdigest() == row["sha256"],
@@ -185,14 +201,16 @@ if __name__ == "__main__":
     if current and not args.steps and passed == len(selected):
         reductions = {step: records[step] for step in files if records[step]["type"] == "reduction"}
         proved = {step for step in files if records[step]["type"] == "step"}
-        require(len(reductions) == 7 and len(proved) == 9, "unexpected R4 shape")
+        expected = (10, 13) if args.paired else (7, 9)
+        require((len(reductions), len(proved)) == expected, "unexpected R4 shape")
         goals = {step.rsplit(".", 1)[0] for step in reductions}
         children = {step + ".H" + str(i+1) for step, report in reductions.items()
                     for i in range(len(report["hypotheses"]))}
         require(goals - children == {"R2.H3.R2.H1"} and proved <= children,
                 "disconnected R4 inputs")
         missing = children - goals - proved
-        require(missing == {"R2.H3.R2.H1.R4" + ".H1.R1" * 6 + ".H1"}, "unexpected R4 premises")
+        depth = 9 if args.paired else 6
+        require(missing == {"R2.H3.R2.H1.R4" + ".H1.R1" * depth + ".H1"}, "unexpected R4 premises")
         print("Remaining premise of the audited R4 route:", prefix + next(iter(missing)))
     if args.with_upstream and not args.steps and passed == len(selected):
         trace_r2(records)
