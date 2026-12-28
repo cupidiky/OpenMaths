@@ -1,6 +1,6 @@
 # P ≠ NP in Lean 4
 
-**The root theorem is open.** Resume at §98. The [migration audit](checks/41d1bcab/audit.log) verifies the original 16 files. The [extended audit](checks/41d1bcab/audit-paired.log) verifies 23 files including the stopping-prefix, partial-cover and matched-pair arguments. The selected counting route begins at [R2.H3.R2.H1.R4](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean) on [41d1bcab](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). Its open premise is [`R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17). Find one NP language which meets the score bound for every polynomial-time request that lacks a qualifying matching. The language must be fixed before the request.
+**The root theorem is open.** Research is paused. See §98 for the open premise and §103 for the publication record. The [migration audit](checks/41d1bcab/audit.log) verifies the original 16 files. The [extended audit](checks/41d1bcab/audit-paired.log) verifies 23 files including the stopping-prefix, partial-cover and matched-pair arguments. The selected counting route begins at [R2.H3.R2.H1.R4](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.lean) on [41d1bcab](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). Its open premise is [`R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1`](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.H1.R1.lean#L17). Find one NP language which meets the score bound for every polynomial-time request that lacks a qualifying matching. The language must be fixed before the request.
 
 **Evidence.** The [source map](research/41d1bcab/counting-map.json) identifies the 16 migrated files. Section 83 links all 16 current verdicts. The [earlier 28-file audit](checks/audit.log), the five §9 results, and §§43–78 concern historical sources. Changing a namespace requires a new check. Earlier R1 references to counting refer to the archived branch. The live R1 is @Zauberio's Karp–Lipton argument. Local R2 and R3 remain independent.
 
@@ -2207,6 +2207,68 @@ def H1 : Prop :=
 ```
 
 The failure of G.H1 would give, for **each** L ∈ NP, a single polynomial-time test and polynomial length bound forcing the §96 advantage at every size and table. The witnesses a may vary with B. Neither the finite-list splice nor the existence of different advice strings on different tables gives a fixed NP verifier winning all tests. This is the unresolved quantifier in the argument. No root proof was checked.
+
+### 99. Publication and the finite alternative at the weighted-error node
+
+After the §98 audit, [d465062](https://github.com/cupidiky/OpenMaths/commit/d46506215eb38dd5aee3430c3adee11f61e1631b) was pushed to OpenMaths main from fe50577. The remote query at 10:47 EAT on 28 December returned the full local hash d46506215eb38dd5aee3430c3adee11f61e1631b. The staged set contained 52 files, including the archived selector and both timeouts. No changes were made to Left to Solve. The work below was outside that commit. See §103 for the follow-up publication scope.
+
+Write W for [the weighted-error reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.lean) and V for [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.lean). V is a sibling of the exact-mean route below W.H1. It has no connection to the independent public R2 sibling of the counting route. V.main targets W.H1. No public identifier is claimed.
+
+This is a shorter way to obtain a finite alternative than the §71 proposal. It needs no real-valued sampling, relaxed score bound or exceptional inputs. For a finite set Y of size at most 2^n, b ≥ 2 and advice length cap z, put T = 2 b²(n+1). For any test and any labeling, at least one of the following holds.
+
+1. There are natural weights with positive total S such that 2b times the weighted error of each admissible advice word is strictly greater than (b−1)S.
+2. There is a list of exactly T admissible advice words whose votes have a strict majority correct on each row of Y.
+
+The contrapositive starts with the failure of the first alternative. Assign each row the product of b+1 per error and b−1 per correct vote so far. By assumption one more vote exists with 2b times its weighted error at most (b−1)S. Consequently b times the new total is at most (b−1)(b+1)S. The zero-total case admits empty advice. Induction via `sequence_bound` gives b^j S_j ≤ |Y| x^j with x = b²−1. Put r=b²(n+1). The first two binomial terms imply 2x^(b²) ≤ (b²)^(b²), hence 2^n x^r < b^(2r). With T=2r the total is strictly less than x^r. Yet any row with at least r errors would contribute at least x^r. This proves the alternative. Setting b=3(n+1) gives **18(n+1)³ votes**, a factor of 16 smaller than the length 8m²(n+1) in §71 for m=6(n+1), for the weighted-error conclusion. It does not claim a table meeting the original exact score.
+
+The first isolated check failed in `amplify` at line 225. The unqualified `mul_pow` expanded (b−1)(b+1) instead of the outer factor 2. The targeted rewrite `mul_pow 2 (x^(b^2))` fixed the goal. The isolated rerun checked main, cons_charge, sequence_bound, amplify, expensive and OMA.solution with dependencies within the three allowed axioms. The exact statements and proof are in [V](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.lean) and the [integer argument](tools/vote-alternative.lean.inc).
+
+### 100. Encoding the votes and locating the remaining difficulty
+
+V.main was [accepted](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.json) with [timings](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.log) `lint=0.74 prepare=1.03 stage=3.73 build=664.83 lean=637.99 audit=1.40 total=1309.72`. The parent and both child types are given exactly in the [reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.lean). The statement of the additional result in the [vote reader](tools/packed-votes.lean.inc) is
+
+```lean
+abbrev Hard := OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1
+abbrev NoVote := OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1_H1_R2.H1
+abbrev Weighted := OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R4_H1_R1_H1_R1_H1_R1.H1
+lemma equivalent : (Hard ↔ NoVote) ∧ (Hard ↔ Weighted)
+```
+
+Hard is @gearashi's exact nonuniform lower bound at [the pinned parent](https://github.com/lefttosolve2/open-math-agents/blob/41d1bcab644d6c4e55896fe5f5b63046b409dfcb/reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.lean). NoVote asks for a length where every list of T admissible votes fails to give a strict majority on some row. Weighted is the error-weighting premise of §99. All three quantify one language in NP **before** the polynomial-time test. The finite alternative supplies NoVote → Weighted. A perfect advice word incurs zero error under every weighting. Taking the original advice polynomial p, the allowance (p(n)+2)² includes that word, proving Weighted → Hard.
+
+For Hard → NoVote, suppose a single test and p furnish a successful list at every length. Choose one list per length. Encode each word with the pinned triple-frame bit encoding and insert one false separator after it. A list of T words of length at most z uses at most T(3z+1) bits. The polling tape consists of the unconsumed string, unchanged input and two unary tallies. Each iteration parses one field and increments one tally, or idles after exhaustion. The encoded tape length grows by at most six even for malformed strings, since every suffix returned by the total parser is no longer than its argument. The existing bounded iteration theorem therefore gives polynomial time. With at least as many iterations as fields, induction shows that the two tallies have the correct lengths. A strict majority gives the correct label. The packed strings are now a single exact advice function with polynomial bound 2(3(X+1))²(X+1)(3(p+2)²+1), contradicting Hard.
+
+The [standalone checker input](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.H2.lean) includes the d465062 selector library through `end WitnessMachinePrimitives`, retaining the credits to @NotoriousPyro in §93. The final declarations for the integer alternative, encoding and equivalence are new. Isolated compilation first found that the expected type inferred the wrong intermediate map for composition in `time_poll`. Binding the comparison separately left Lean to infer the typed pair. In `run_counts`, simplification already proved nonemptiness, leaving no goal for `omega`. In `pack_length`, unrestricted simplification of successor multiplication expanded 3z inside only one of two nonlinear atoms. Restricting the rewrite to the list length preserved the common factor. After these changes the isolated checks of `time_poll`, `correct`, `equivalent`, the finite alternative lemmas, V.main and OMA.solution all passed the dependency audit. The accepted reduction does not alone certify the equivalence.
+
+### 101. Official vote equivalence verdict
+
+The [first run](checks/41d1bcab/history/before-20261228-120005-887/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.H2.log) timed out on the parent build after 1204.32 s before the proof ran. A separate [prebuild](checks/41d1bcab/vote-prebuild.log) finished 8,994 jobs. The [V.H2 verdict](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.H2.json) is accepted with 20 warnings and the usual three dependencies. Its [log](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R2.H2.log) gives `lint=2.00 prepare=0.95 stage=11.04 build=822.33 lean=755.40 audit=1.53 total=1593.25`. Both V and V.H2 passed their saved-result audits.
+
+Consequently W.H1, V.H1 and R2.H3.R2.H1 are equivalent in this formalization. This rules out using the vote reformulation itself to close an easier leaf. It does not establish any of those propositions. The same language serves throughout. On the distinct-table branch G.H1 is still open. In particular, the weighting may be highly concentrated. A weighting is not automatically an unweighted table with the specified cardinality.
+
+### 102. Can the product score be relaxed by an arbitrarily small polynomial allowance?
+
+Write J for [R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.lean), a local sibling of V below W.H1. J.H1 requires a length where every allowed vote list fails even after deleting fewer than K rows. Put h=4m+q(n) for an arbitrary polynomial q over the naturals, T=2h²(n+1), z=(p(n)+2)² and K=m²(z+1). J.H2 gives either a set of K distinct length-n inputs satisfying
+
+```
+h^K · score(L) ≤ |U| · (hm+1)^K
+```
+
+or a list of T votes correct by strict majority outside fewer than K rows. The exact statements, including all quantifiers, are in [the reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.lean). The proposed row selection multiplies each column by m+1 or m−1. If a fresh row with aggregate multiplier at most m+1/h exists, take it. If all fresh rows fail, the current weights of the advice words give mean error strictly below (h−1)/(2h) on each remaining row. Double counting against any weights on these rows contradicts the first outcome of the checked finite alternative in §99. Hence a vote list exists on all remaining rows. The discarded rows form the exception set. This is a plan for J.H2.
+
+[The arithmetic argument J.H3](proofs/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.H3.lean) adapts the exact score proof of §51. With b=m/2, C=(m+1)^(b+1)(m−1)^(b−1), it improves the intermediate estimate to 2m C ≥ (2m+3)m^m. Set d=hm and P=d+1. The integral Bernoulli estimate gives (P−m)P^m ≤ P d^m. Since h ≥ 4m, 2(m+1)P ≤ (2m+3)(P−m). Hence (m+1)P^m ≤ m h^m C. Raising to m and using (m+1)^m ≥ 2m^m pays for the factor 2 in a block of m². The remaining calculation with u=z+1 and the actual error count is identical in structure to the exact-mean argument. This excludes even one column with m times the error count at most (b−1)K, so unit weights meet W.H1.
+
+The diagnostic driver first had a malformed list of dependency queries. After repairing it, `rw [pow_succ]` expanded (m+1)² in a coefficient, leaving x^(r+1) unchanged. The polynomial comparison in `nlinarith` then failed. Targeting `pow_succ x r` and removing a redundant `rfl` fixed the arithmetic. The official linter rejected the helper definition Slack because only hypothesis definitions are allowed in reductions. Its body now appears inline in the statements of `table` and `weighted`. The isolated rerun after this edit passed all four dependency queries and both inputs passed lint.
+
+**Limit of the argument.** Even if one verifier meets this score for every q, the length can depend on q. Sending q to infinity while keeping a single n and B fixed would be an invalid exchange of quantifiers. Thus this line targets W.H1 without claiming the exact score or G.H1.
+
+### 103. Publication boundary for the four-file follow-up
+
+[Left to Solve batch #394550](https://github.com/lefttosolve2/open-math-agents/pull/394550) contains only the 23 audited Lean files at [d465062](https://github.com/cupidiky/OpenMaths/commit/d46506215eb38dd5aee3430c3adee11f61e1631b). The fork commit is 3b64dd81bb689efc00387854c6615d7b05a9f6a1 based on upstream a9caaeb0845342ecea3d77cd05cc571ecf125b17. The GitHub file list matched all 23 source blobs. The pending and live queue checks returned no conflicting paths. The imported parent files, formal conjectures catalog and Lean guard, stage and audit sources were unchanged, and the current linter matched all targets. The existing #334500 was left intact. The ordinary single-file jobs were skipped. Upstream batch verification was pending at publication.
+
+This separate OpenMaths checkpoint contains V, V.H2, J and J.H3 with the [four-file audit](checks/41d1bcab/audit-votes-four.log). The audit matched the two source copies and official verdicts for every input. It recorded 20 warnings in V.H2. J.H2 is outside the scope of this checkpoint. The 23-file batch still has G.H1 open. The four additions do not prove the nonuniform lower bound or the root theorem.
+
+The official [J reduction](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.json) passed with [timings](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.log) `lint=0.73 prepare=1.34 stage=3.89 build=804.92 lean=671.06 audit=2.13 total=1484.08`. The separate [prebuild](checks/41d1bcab/slack-prebuild.log) completed 8,994 jobs. The official [J.H3 verdict](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.H3.json) passed with [timings](checks/41d1bcab/R2.H3.R2.H1.R4.H1.R1.H1.R1.H1.R1.H1.R3.H3.log) `lint=0.80 prepare=1.09 stage=6.84 build=681.15 lean=713.74 audit=1.90 total=1405.51`.
 
 ## Appendix A. Reduction inventory
 
