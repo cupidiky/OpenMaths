@@ -27,7 +27,11 @@ files = {p.stem[len(prefix):]: p.relative_to(root).as_posix()
 originals = {name: ("proofs/" if name.rsplit(".", 1)[-1].startswith("H") else "reductions/")
              + prefix + name + ".lean" for name in ("R2", "R2.H1", "R2.H2", "R2.H3.R2")}
 if current:
-    files = {s: f for s, f in files.items() if s.startswith("R2.H3.R2.H1.R4")}
+    # R5 is independent of the R4 migration. Only explicitly named checks
+    # select its files. The default and --paired scopes are set below.
+    files = {s: f for s, f in files.items()
+             if s.startswith("R2.H3.R2.H1.R4")
+             or s in {"R2.H3.R2.H1.R5", "R2.H3.R2.H1.R5.H2"}}
     for name in ("R2.H3.R2.H2", "R2.H3.R2.H3", "R2.H3.R2.H1.R1",
                  "R2.H3.R2.H1.R1.H1", "R2.H3.R2.H1.R1.H2"):
         folder = "proofs" if name.split(".")[-1].startswith("H") else "reductions"

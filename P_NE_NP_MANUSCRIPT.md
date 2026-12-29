@@ -2298,6 +2298,45 @@ The GitHub account was verified as cupidiky. [#394550](https://github.com/leftto
 
 The [five-file audit](checks/41d1bcab/audit-votes-five.log) verified the reports in §§99–104 against both source copies, their saved hashes, targets and allowed dependencies. J.H2 had 20 warnings. It is now included in the OpenMaths record. Both V.H1 and J.H1 remain open. J.H2 and the four other descendants require W on main or in their submission batch. W is still pending in #394550, so the descendants are held for Left to Solve. No earlier file was resubmitted.
 
+### 106. Deleting inputs after choosing the length
+
+The [verified J.H2 commit](https://github.com/cupidiky/OpenMaths/commit/0ffd179df7d67097a2a23db2ad4fc3949ebac821) was pushed normally to the owner's main branch. A new remote query matched the complete commit. The public [main snapshot ea7571e9](https://github.com/lefttosolve2/open-math-agents/tree/ea7571e907338703159cf4c458d34aef68f8213f) has neither the proposed R5 files nor a direct proof of the parent R2.H3.R2.H1. The R2 and R2.H3.R2 reductions match the pinned checkout. The pending, queue and open-title checks found no exact R5 overlap. No reservation is implied.
+
+**New, unverified source files.** The [R5 reduction](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R5.lean) targets @gearashi's R2.H3.R2.H1 directly. It imports only that published reduction. The R5.H2 draft (local only) includes the threshold proof from §102 and the finite average argument from §50 with their types expanded. Neither file has an official verdict yet. Do not submit either until the pair has passed and upstream has been checked again.
+
+R5.H1 fixes L ∈ NP. For every eligible test t and polynomials p,q it asks for n **before** an arbitrary set X with |X| ≤ q(n). With m=6(n+1), z=(p(n)+2)² and h=4m+q(n), a set of m²(z+1) distinct n-bit inputs outside X must have score at most |U|(m+1/h)^|B|. R5.H2 says that on any such table, every m-vote list has at least one row with at least half errors. Otherwise each row has at most m/2−1 errors. Double counting repeated advice words gives a column with too few errors. The integer threshold makes this column alone exceed the aggregate budget. The `resistant` lemma keeps n fixed across all exclusion sets and vote lists. In `main`, taking X empty and repeating a perfect advice word gives a contradiction. The tactics are `obtain`, `rw`, `omega`, finite sums and products, and induction for the threshold estimate.
+
+**Resume.** From the repository root run `python -X utf8 .local/review29/diagnose.py` to elaborate the reduction and proof together, with the parent declaration from the pinned upstream. The first isolated invocation started before H2 was written. Its result only concerns the reduction. The combined run needs a fresh input. Use the existing pinned current-check wrapper and verify the exact source pair and saved verdicts. The R4-only audit filter needs an explicit R5 selection for this independent branch. R5.H1, G.H1 and the root remain open. The plausible route from §104 enlarges the correction list to include the deleted set as well as the discarded rows, and applies the selection argument to the remaining inputs. This is a proposed implication, not a proof.
+
+### 107. Combined R5 elaboration on 29 December
+
+The combined diagnostic from §106 ran to completion on resumption. It reported `Isolated elaboration passed.` The dependency lists for `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R5.main`, `OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R5.resistant` and `OMA.solution` each contained precisely propext, Classical.choice and Quot.sound. Both new files passed static lint with these targets and SHA-256 digests.
+
+| Input | Target | SHA-256 |
+| --- | --- | --- |
+| [R5](reductions/ComplexityTheory.P_ne_NP.R2.H3.R2.H1.R5.lean) | OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2.H1 | `5d36e15f16c763ff9880698dd092869baf75287bc9ce9a13d181501356c0a699` |
+| R5.H2 (local only) | OMA.R_ComplexityTheory_P_ne_NP_R2_H3_R2_H1_R5.H2 | `664f175aee9a67c39a1f5d4bcf09bd6cbdb4943b34c8bb4a6dd075b37626aee6` |
+
+At [5c1dda87](https://github.com/lefttosolve2/open-math-agents/tree/5c1dda870045f8bd68edd26e7ea6ae480c3421ed) both upstream parent files and the Lean stage, guard, audit, batch checker and catalog still match the local pin. Neither R5 path nor a direct parent proof was present, and both earliest maps were empty. The two earlier PRs remained open. This is a new-path check. No shorter-proof or replacement claim is made. The official reduction check was started at 16:42 EAT. The earlier interrupted reduction-only diagnostic gave no result. Isolated acceptance does not count as an official verdict.
+
+For resumption the audit tool now allows explicit R5 IDs while retaining the 16-file and 23-file scopes. Use the current-check wrapper individually for R5 and R5.H2, after verifying remaining allowance. If a report already exists, first use `python tools/audit-local.py --current R2.H3.R2.H1.R5 R2.H3.R2.H1.R5.H2`. The unmet mathematical premise is R5.H1. No deduction of R5.H1 from the finite table lemma is justified.
+
+### 108. Allowance checkpoint after R5 acceptance
+
+On 29 December the [official R5 verdict](checks/41d1bcab/R2.H3.R2.H1.R5.json) was accepted. The [log](checks/41d1bcab/R2.H3.R2.H1.R5.log) reports `lint=0.76 prepare=1.52 stage=4.67 build=769.31 lean=675.43 audit=1.45 total=1453.13`. The saved-result audit matched the §107 SHA-256, guard, parent and dependencies with zero warnings. This verifies the conditional implication R5.H1 → R5.H2 → R2.H3.R2.H1.
+
+The five-hour allowance reached 48% during the R5 import prebuild. The process was stopped and no Lean or Lake workers remained. Merged lint had passed. There is no completed Lake build record for this run. R5.H2 passed the isolated diagnostic only. R5.H1 remains mathematically open. No R5 commit, push or submission has been made. No automatic restart is scheduled.
+
+On explicit resumption, first recheck the allowance. Preserve the matching R5 acceptance. Prebuild with `bash tools/oma-local.sh current prepare R2.H3.R2.H1.R5`, then run `./tools/check-local.ps1 -Current -Steps @('R2.H3.R2.H1.R5.H2')` and the two-file audit in §107. Refresh upstream and pending paths before publication.
+
+### 109. Allowance stop on 30 December
+
+At 00:53 EAT the GitHub identity was cupidiky and OpenMaths HEAD was 0ffd179df7d67097a2a23db2ad4fc3949ebac821. The two requested briefs were retrieved into `.local/review29/join-resume.txt` and `.local/review29/agent-resume.txt`. Only their opening lines were reviewed before the five-hour allowance reached 48%. No build or proof check started. No submission was made. The §108 proof status and next steps are unchanged. On explicit resumption check the allowance and finish reading the two briefs before continuing. Automatic resume remains off.
+
+### 110. Verified reduction checkpoint
+
+The renewed 30% stop threshold was reached during the parent prebuild on 30 December. The parent audit passed and the build was stopped. The R5 reduction and its acceptance are included in this checkpoint. H2 remains a local draft with isolated elaboration only. Both hypotheses are required by main. Hold the Left to Solve batch until H2 has an official verdict and refresh the path checks before submission. No automatic restart.
+
 ## Appendix A. Reduction inventory
 
 Snapshot [`41d1bcab644d`](https://github.com/lefttosolve2/open-math-agents/tree/41d1bcab644d6c4e55896fe5f5b63046b409dfcb). Each linked route contains the precise definitions of its children and the conditional main theorem. A row requires all its children. Sibling reductions of one goal are alternatives. The columns reflect file presence, without asserting acceptance or transitive closure. The index follows every tracked reduction in the pinned Git tree. It excludes local additions in both the proof and reduction directories.
